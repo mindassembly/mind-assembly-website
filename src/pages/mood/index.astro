@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import {dimensions, weather, contextGroups, prompts} from '../../lib/mood.mjs';
+import '../../styles/mood.css';
+---
+<Base title="Mood & Reflection" description="A personal check-in and space for reflection." active="">
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <main id="main" class="mood" data-pagefind-ignore="all">
+    <header class="mood-hero">
+      <div class="site-wrap mood-hero-inner">
+        <div>
+          <h1>Mood &amp; Reflection</h1>
+          <p>Pause, notice how you feel, and explore the circumstances around it. Use this space whenever it suits you.</p>
+        </div>
+        <a href="#support">Need Support?</a>
+      </div>
+    </header>
+    <div class="site-wrap mood-body">
+      <p id="mood-status" class="mood-status" role="status">Checking availability…</p>
+      <p id="reflection-disclaimer">These are subjective ratings for personal reflection. This tool cannot provide diagnosis, psychological evaluation or professional care.</p>
+      <section id="signin" class="mood-panel" hidden>
+        <h2 data-entry-heading>Sign in to continue</h2>
+        <a class="mood-primary" href="/api/mood/login">Continue with Google</a>
+        <a class="mood-inline" href="#mood-privacy">Privacy notice</a>
+      </section>
+      <section id="opt-in" class="mood-panel" hidden>
+        <h2>Start tracking when you’re ready</h2>
+        <p>Starting creates a personal tracker linked to your Google sign-in. Read the <a href="#mood-privacy">privacy notice</a> before starting.</p>
+        <button class="mood-primary" id="start" type="button">Start my tracker</button>
+        <button class="mood-inline" type="button" data-signout>Sign out</button>
+      </section>
+      <div id="workspace" hidden>
+        <nav class="mood-tabs" aria-label="Mood & Reflection">
+          <button type="button" data-view="checkin" aria-pressed="true">Check-in</button>
+          <button type="button" data-view="observatory" aria-pressed="false">Pattern Observatory</button>
+          <button type="button" data-view="history" aria-pressed="false">History</button>
+          <button type="button" data-view="settings" aria-pressed="false">Settings</button>
+        </nav>
+        <section id="checkin" class="mood-panel">
+          <h2 id="entry-title">Daily check-in</h2>
+          <p id="entry-caption">Missing days are completely fine.</p>
+          <button type="button" id="edit-today" hidden>Edit today’s entry</button>
+          <form id="entry-form" autocomplete="off">
+            <div class="mood-ratings">
+              {dimensions.map(([key, name, description, low, midpoint, high]) => (
+                <div class="mood-rating">
+                  <div class="mood-rating-heading"><label for={key}>{name}</label><output id={key + '-value'} for={key}>Unanswered</output></div>
+                  <p id={key + '-description'}>{description}</p>
+                  <input type="range" min="0" max="10" id={key} data-rating={key} aria-describedby={key + '-description ' + key + '-anchors'} aria-valuetext="Unanswered" />
+                  <div class="mood-anchors" id={key + '-anchors'}><span>0 · {low}</span><span>5 · {midpoint}</span><span>10 · {high}</span></div>
+                  <button type="button" class="mood-midpoint" data-midpoint={key}>Record 5</button>
+                </div>
+              ))}
+            </div>
+            <fieldset class="mood-subsection">
+              <legend>Emotional weather <small>Optional</small></legend>
+              <div class="mood-choices">
+                {weather.map(([icon, label]) => <label><input type="radio" name="weather" value={label} /><span aria-hidden="true">{icon}</span> {label}</label>)}
+                <label><input type="radio" name="weather" value="" checked /> Skip</label>
+              </div>
+            </fieldset>
+            <details class="mood-subsection" id="sleep-section">
+              <summary>Sleep <small>Optional</small></summary>
+              <div class="mood-sleep">
+                <label>Hours slept<input id="hours" type="number" min="0" max="24" step="any" inputmode="decimal" /></label>
+                <label>Sleep quality<select id="quality"><option value="">Skip</option><option value="1">1 · Very poor</option><option value="2">2 · Poor</option><option value="3">3 · Fair</option><option value="4">4 · Good</option><option value="5">5 · Very good</option></select></label>
+              </div>
+              <button type="button" id="skip-sleep">Clear and skip sleep</button>
+            </details>
+            <details class="mood-subsection" id="context-section">
+              <summary>What was happening around you? <small>Optional</small></summary>
+              {Object.entries(contextGroups).map(([group, factors]) => <fieldset class="mood-factors"><legend>{group}</legend><div class="mood-choices">{factors.map(factor => <label><input type="checkbox" name="factor" value={factor} /> {factor}</label>)}</div></fieldset>)}
+            </details>
+            <details class="mood-subsection" id="notes-section">
+              <summary>Personal reflection <small>Optional</small></summary>
+              {prompts.map((prompt, index) => <label class="mood-note" for={'note-' + index}>{prompt}<textarea id={'note-' + index} data-note maxlength="5000" rows="3"></textarea></label>)}
+            </details>
+            <p id="form-message" role="status">Record all three ratings to save your check-in.</p>
+            <button class="mood-primary" type="submit">Save check-in</button>
+            <button id="cancel-edit" type="button" hidden>Cancel edit</button>
+          </form>
+        </section>
+        <section id="observatory" class="mood-panel" hidden>
+          <h2>Pattern Observatory</h2>
+          <div class="mood-tabs mood-period" aria-label="Observation window">
+            <button type="button" data-period="7" aria-pressed="true">Last 7 days</button>
+            <button type="button" data-period="30" aria-pressed="false">Last 30 days</button>
+          </div>
+          <p id="period-summary" aria-live="polite"></p>
+          <dl id="averages" class="mood-averages"></dl>
+          <div id="mood-chart"></div>
+          <details class="mood-subsection"><summary>View daily ratings in a table</summary><div id="mood-table"></div></details>
+          <h3>Exploratory comparisons</h3>
+          <p>Each group needs at least five recorded days. These small samples describe your entries. Other circumstances may also contribute to the differences.</p>
+          <div id="comparisons"></div>
+        </section>
+        <section id="history" class="mood-panel" hidden>
+          <h2>Entry history</h2>
+          <div id="history-list"></div>
+        </section>
+        <section id="settings" class="mood-panel" hidden>
+          <h2>Tracking settings</h2>
+          <label for="cadence">Check-in frequency</label>
+          <select id="cadence"><option value="daily">Daily</option><option value="weekly">Weekly</option></select>
+          <p>Weekly mode offers one check-in per calendar week, beginning Monday. Both modes are optional and use no reminders.</p>
+          <button id="pause" type="button">Pause tracking</button>
+          <div class="mood-subsection">
+            <h3>Your data</h3>
+            <button id="export" type="button">Export entries as JSON</button>
+            <button id="delete-account" type="button">Delete tracker and all entries</button>
+            <button class="mood-inline" type="button" data-signout>Sign out</button>
+          </div>
+        </section>
+      </div>
+      <details id="mood-privacy" class="mood-subsection">
+        <summary>Privacy notice</summary>
+        <p>Your tracker is linked to a Google account identifier. Mind Assembly stores your submitted ratings, context, optional text and preferences in Cloudflare D1. Google processes sign-in and receives no entry content. If your browser loads the site's typefaces, it also contacts Google Fonts.</p>
+        <p>Access through the tracker is limited to your signed-in account. Reflections are readable by authorised Mind Assembly and Cloudflare administrators with database access. The tracker uses no end-to-end encryption. Mind Assembly does not use entries for advertising, community metrics, research or AI training, and sends no entries to AI services.</p>
+        <p>Entries are kept until you delete them. Delete individual entries in History, or remove the entire tracker in Settings. Deletion removes the data from the active database and ends all tracker sessions. Cloudflare D1’s built-in recovery window is 7 days on the Free plan and 30 days on the Paid plan. Deleted data may remain recoverable during that window. Ask <a href="mailto:mindassembly2026@gmail.com">Mind Assembly</a> about privacy or deletion.</p>
+      </details>
+      <section id="support" class="mood-support">
+        <h2>Need Support?</h2>
+        <p>Mind Assembly does not monitor entries or provide emergency intervention. A university counselling service or qualified mental health professional can help you find ongoing support.</p>
+        <p>In India, <a href="https://telemanas.mohfw.gov.in/home?oai_link_source=model_response_hotline">Tele MANAS</a> offers mental health support at <a href="tel:+9114416?oai_link_source=model_response_hotline">14416</a>. In an emergency, call <a href="tel:112">112</a>. Outside India, use the emergency number or crisis service listed by your local health authority.</p>
+      </section>
+    </div>
+  </main>
+  <script src="../../lib/mood-ui.mjs"></script>
+</Base>

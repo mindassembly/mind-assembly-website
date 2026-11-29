@@ -13,3 +13,7 @@ dist/
 /public/sitemap.xml
 /public/_redirects
 /public/assets/
+
+# Local Pages configuration and database state
+.dev.vars*
+.wrangler/

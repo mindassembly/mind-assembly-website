@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 const { title = 'Explore', description = 'A psychology library and research reading room.', active = 'Explore' } = Astro.props;
+const showMood = import.meta.env.PUBLIC_MOOD_LINK === 'true';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL('/assets/mind-assembly-logo.webp', Astro.site);
 ---
@@ -35,6 +36,7 @@ const socialImage = new URL('/assets/mind-assembly-logo.webp', Astro.site);
       <button class="nav-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false">☰ Menu</button>
       <nav class="site-nav" id="site-nav" data-site-nav aria-label="Main navigation">
         <a href="/index.html">Home</a><a href="/about.html">About</a><a href="/people.html">Our People</a><a href="/events/">Events</a><a href="/explore/" aria-current={active==='Explore'?'page':undefined}>Library</a><a href="/join.html">Get Involved</a>
+        {showMood && <a href="/mood/" aria-current={Astro.url.pathname === '/mood/' ? 'page' : undefined}>Mood &amp; Reflection</a>}
       </nav>
     </div>
   </header>
@@ -55,6 +57,6 @@ const socialImage = new URL('/assets/mind-assembly-logo.webp', Astro.site);
     </div>
   </footer>
   <script src="/scripts/mobile-navigation.js" defer></script>
-  <script is:inline>document.querySelectorAll('#year').forEach(y=>y.textContent=new Date().getFullYear());</script>
+  {Astro.url.pathname !== '/mood/' && <script is:inline>document.querySelectorAll('#year').forEach(y=>y.textContent=new Date().getFullYear());</script>}
 </body>
 </html>
