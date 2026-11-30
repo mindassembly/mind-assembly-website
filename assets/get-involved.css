@@ -142,6 +142,7 @@
 }
 
 .involvement-next {
+  scroll-margin-top: 100px;
   padding-block: clamp(43px, 6vw, 80px);
   border-top: 1px solid var(--line);
   background: var(--paper2);
