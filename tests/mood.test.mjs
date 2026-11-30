@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {test} from 'node:test';
 import {onRequest} from '../functions/api/mood/index.js';
+import {guestRequest} from '../src/lib/mood-guest.mjs';
 import {calendar, comparisons, validateEntry} from '../src/lib/mood.mjs';
 
 const entry = (day, overrides = {}) => ({
@@ -124,4 +125,35 @@ test('comparisons need five entries in both groups and skip unreported context',
   assert.equal(result[0].firstMean, '6.0');
   assert.equal(result[0].secondMean, '4.0');
   assert.equal(result[1].secondCount, 5);
+});
+
+test('guest check-ins persist in their own browser storage and can be removed', () => {
+  function storage() {
+    const values = new Map();
+    return {
+      getItem: key => values.get(key) ?? null,
+      setItem: (key, value) => values.set(key, value),
+      removeItem: key => values.delete(key),
+    };
+  }
+  const browser = storage();
+  const run = (method = 'GET', data, query) => guestRequest(browser, method, data, query);
+  assert.deepEqual(run().entries, []);
+  const day = '2026-11-30';
+  assert.throws(() => run('PUT', entry(day, {mood:null})), /required ratings/);
+  run('PUT', entry(day, {notes:['Sample guest entry','','']}));
+  assert.equal(run().entries[0].notes[0], 'Sample guest entry');
+  assert.deepEqual(guestRequest(storage(), 'GET').entries, []);
+  run('PUT', entry(day, {edit:true, mood:7}));
+  assert.equal(run().entries[0].mood, 7);
+  run('PATCH', {paused:true,cadence:'weekly'});
+  assert.throws(() => run('PUT', entry('2026-12-07')), /tracking settings/);
+  run('PATCH', {paused:false,cadence:'weekly'});
+  assert.throws(() => run('PUT', entry('2026-12-06')), /already have an entry/);
+  run('PUT', entry('2026-12-07'));
+  run('DELETE', null, '?day=' + day);
+  assert.equal(run().entries.length, 1);
+  run('DELETE', null, '?account=true');
+  assert.deepEqual(run(), {entries:[],settings:{paused:false,cadence:'daily'}});
+  assert.throws(() => guestRequest({...browser,setItem() { throw new Error('Quota'); }}, 'PUT', entry(day)), /storage is available/);
 });

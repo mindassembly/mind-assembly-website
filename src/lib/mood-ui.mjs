@@ -1,4 +1,8 @@
 import {calendar, comparisons, dayKey, dimensions, mean} from './mood.mjs';
+import {guestRequest} from './mood-guest.mjs';
+
+const params = new URLSearchParams(location.search);
+const guest = params.get('guest') === '1';
 
 const byId = id => document.getElementById(id);
 const list = selector => [...document.querySelectorAll(selector)];
@@ -22,6 +26,13 @@ function element(tag, text) {
   return node;
 }
 async function request(method = 'GET', data, query = '') {
+  if (guest) {
+    let storage;
+    try { storage = window.localStorage; } catch {
+      throw Object.assign(new Error('This browser has blocked guest storage.'), {status:503});
+    }
+    return guestRequest(storage, method, data, query);
+  }
   const response = await fetch('/api/mood' + query, {
     method, cache:'no-store', credentials:'same-origin',
     ...(data ? {headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)} : {}),
@@ -253,7 +264,11 @@ function drawPatterns() {
 async function load() {
   ({settings, entries} = await request());
   byId('signin').hidden = true;
-  byId('opt-in').hidden = !!settings;
+  byId('opt-in').hidden = guest || !!settings;
+  byId('guest-notice').hidden = !guest;
+  byId('workspace-signout').hidden = guest;
+  byId('open-guest').hidden = guest;
+  byId('leave-guest').hidden = !guest;
   byId('workspace').hidden = !settings;
   status.textContent = '';
   if (settings) {
@@ -315,7 +330,7 @@ byId('delete-account').onclick = () => {
   if (!confirm('Permanently delete your tracker, settings and every entry? Download an export first if you want to keep a copy.')) return;
   void action(async () => {
     await request('DELETE', null, '?account=true');
-    window.location.replace('/mood/?deleted=true');
+    window.location.replace(guest ? '/mood/?guest=1&deleted=true' : '/mood/?deleted=true');
   });
 };
 form.onsubmit = event => {
@@ -343,11 +358,13 @@ form.onsubmit = event => {
 };
 
 resetForm();
-const params = new URLSearchParams(location.search);
 async function initialise() {
   try {
     await load();
+    if (params.has('deleted') && guest) status.textContent = 'Guest entries were deleted from this browser.';
   } catch (error) {
+    byId('signin').hidden = guest;
+    byId('guest-notice').hidden = !guest;
     if (error.status === 401) {
       status.textContent = params.has('deleted') ? 'Your tracker and entries were deleted.'
         : params.has('signin') ? 'Sign-in could not be completed. Please try again.' : '';
@@ -355,7 +372,7 @@ async function initialise() {
       status.textContent = error.status ? error.message : 'The tracker is currently unavailable.';
     }
   }
-  if (params.has('signin') || params.has('deleted')) history.replaceState(null, '', '/mood/');
+  if (params.has('signin') || params.has('deleted')) history.replaceState(null, '', guest ? '/mood/?guest=1' : '/mood/');
 }
 void initialise();
 window.addEventListener('pageshow', event => { if (event.persisted) window.location.reload(); });
