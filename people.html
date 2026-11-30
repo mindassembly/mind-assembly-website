@@ -327,59 +327,6 @@
       letter-spacing: -.04em;
     }
 
-    .members {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: clamp(32px, 6vw, 95px);
-    }
-
-    .member {
-      display: flex;
-      min-width: 0;
-      gap: 15px;
-      justify-content: space-between;
-      align-items: center;
-
-      padding: 29px 0;
-      min-height: 112px;
-
-      border-bottom: 1px solid var(--line);
-    }
-
-    .member h3 {
-      min-width: 0;
-      overflow-wrap: anywhere;
-      margin: 0;
-
-      font-family: var(--serif);
-      font-size: clamp(26px, 2.6vw, 36px);
-      font-weight: 500;
-      line-height: 1.25;
-      letter-spacing: -.035em;
-    }
-
-    .member h3 a {
-      text-decoration: none;
-    }
-
-    .member h3 a:hover {
-      color: var(--rust);
-    }
-
-    .linkedin {
-      flex-shrink: 0;
-      color: var(--rust);
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-      text-decoration: none;
-    }
-
-    .linkedin:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
     /* ==========================================
        GET INVOLVED
        ========================================== */
@@ -640,23 +587,6 @@
         font-size: 40px;
       }
 
-      .members {
-        grid-template-columns: 1fr;
-      }
-
-      .member {
-        min-height: 85px;
-        padding: 24px 0;
-      }
-
-      .member h3 {
-        font-size: clamp(25px, 6.5vw, 33px);
-      }
-
-      .linkedin {
-        font-size: 13px;
-      }
-
       .join {
         padding: 62px 0;
       }
@@ -687,13 +617,6 @@
         font-size: 50px;
       }
 
-      .member h3 {
-        font-size: 23px;
-      }
-
-      .linkedin {
-        font-size: 12px;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -707,6 +630,7 @@
     <link rel="canonical" href="https://mindassembly.in/people" />
     <meta property="og:url" content="https://mindassembly.in/people" />
       <link rel="stylesheet" href="/assets/collective.css" />
+      <link rel="stylesheet" href="/assets/member-portfolios.css" />
   <meta property="og:type" content="website" />
 <meta property="og:title" content="People — Mind Assembly" />
 <meta property="og:image" content="https://mindassembly.in/assets/mind-assembly-logo.webp" />
@@ -809,10 +733,6 @@
       <div class="container">
 
         <div class="directory-head">
-
-          <p class="directory-eyebrow">
-            Mind Assembly
-          </p>
 
           <h2 id="directory-title">
             The collective.

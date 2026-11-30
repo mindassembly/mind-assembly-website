@@ -1,38 +1,71 @@
 [
   {
     "name": "Aarohi Bhardwaj",
-    "profile": "https://www.linkedin.com/in/aarohi-bhardwaj-ab4812398"
+    "profile": "https://www.linkedin.com/in/aarohi-bhardwaj-ab4812398",
+    "slug": "aarohi-bhardwaj"
   },
   {
     "name": "Anamta Bee",
-    "profile": "https://www.linkedin.com/in/anamta-bee-a51902404"
+    "profile": "https://www.linkedin.com/in/anamta-bee-a51902404",
+    "slug": "anamta-bee"
   },
   {
-    "name": "Bharat"
+    "name": "Bharat",
+    "slug": "bharat"
   },
   {
     "name": "David",
-    "profile": "https://www.linkedin.com/in/david-daniel-866195389"
+    "profile": "https://www.linkedin.com/in/david-daniel-866195389",
+    "slug": "david"
   },
   {
-    "name": "Krishna"
+    "name": "Krishna",
+    "slug": "krishna"
   },
   {
-    "name": "Riddhi"
+    "name": "Riddhi",
+    "slug": "riddhi"
   },
   {
-    "name": "Rishab"
+    "name": "Rishab",
+    "slug": "rishab"
   },
   {
     "name": "Saloni",
-    "profile": "https://in.linkedin.com/in/saloni-saloni-521ab22a9"
+    "profile": "https://in.linkedin.com/in/saloni-saloni-521ab22a9",
+    "slug": "saloni"
   },
   {
-    "name": "Sara Aijaz",
-    "profile": "https://www.linkedin.com/in/sara-aijaz-363528204"
+    "name": "Sara Aijaz Mir",
+    "profile": "https://www.linkedin.com/in/sarah-mir-363528204",
+    "slug": "sara-aijaz",
+    "photo": "/assets/sara-aijaz-mir.webp",
+    "role": "Research scholar · Speaker · Communication trainer",
+    "bio": "Sara is a PhD research scholar in Extension & Communication at the University of Kashmir. She studies how AI and digital platforms shape adolescent identity and peer relationships. She also coaches students in public speaking and has facilitated academic and community discussions on youth development.",
+    "interests": "Adolescent identity and digital life, cyber safety, youth leadership, and communication for sustainable development.",
+    "work": [
+      {
+        "title": "Cyber crime awareness and prevention",
+        "description": "Speaking engagements on digital safety and the role of communication in prevention."
+      },
+      {
+        "title": "Digital identity formation and intelligent technologies",
+        "description": "Talks on how young people develop a sense of self in environments shaped by digital platforms and AI."
+      },
+      {
+        "title": "Youth leadership and community agency",
+        "description": "A webinar she contributed to as a speaker and facilitator."
+      },
+      {
+        "title": "Localising the Sustainable Development Goals",
+        "description": "A research presentation at a University of Kashmir departmental seminar."
+      }
+    ],
+    "portfolioPdf": "/assets/sara-aijaz-mir-portfolio.pdf"
   },
   {
     "name": "Shana Khatun",
-    "profile": "https://www.linkedin.com/in/shana-khatun-93687a34a"
+    "profile": "https://www.linkedin.com/in/shana-khatun-93687a34a",
+    "slug": "shana-khatun"
   }
 ]

@@ -1,0 +1,94 @@
+.members {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 22px;
+  margin-top: 28px;
+}
+
+.member {
+  min-width: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d6c9b8;
+}
+
+[data-ink="0"] { --print-paper: #263c36; --print-ink: #f2dab1; }
+[data-ink="1"] { --print-paper: #dec2a6; --print-ink: #5b3528; }
+[data-ink="2"] { --print-paper: #d4ddcf; --print-ink: #2e4c43; }
+[data-ink="3"] { --print-paper: #783c34; --print-ink: #fae3c9; }
+[data-ink="4"] { --print-paper: #eddcb8; --print-ink: #483b5a; }
+
+.member-print {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 152px;
+  background: var(--print-paper);
+  color: var(--print-ink);
+}
+
+.member-print::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 9%;
+  border: 1px solid currentColor;
+  opacity: .26;
+}
+
+.member-print::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 128%;
+  aspect-ratio: 1;
+  top: 19%;
+  left: 31%;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 14px var(--print-paper), 0 0 0 15px currentColor, 0 0 0 29px var(--print-paper), 0 0 0 30px currentColor;
+  opacity: .24;
+}
+
+.member-print span {
+  font: 500 clamp(54px, 8vw, 116px)/1 var(--serif);
+  letter-spacing: -.075em;
+  padding-right: .075em;
+}
+
+.portfolio-card { display: block; color: inherit; text-decoration: none; }
+.portfolio-card h3 {
+  margin: 12px 0 4px;
+  font: 500 clamp(21px, 3vw, 35px)/1.14 var(--serif);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.portfolio-card-action, .member .linkedin {
+  font-size: .875rem;
+  font-weight: 700;
+  text-underline-offset: .24em;
+}
+.portfolio-card-action { color: #843925; }
+.portfolio-card:hover .portfolio-card-action, .portfolio-card:focus-visible .portfolio-card-action { text-decoration: underline; }
+.member .linkedin { display: inline-block; color: #55483c; margin-top: 12px; }
+.portfolio-card:focus-visible, .member .linkedin:focus-visible { outline: 2px solid #843925; outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .member-print { min-height: 122px; }
+}
+@media (max-width: 330px) {
+  .members { grid-template-columns: 1fr; }
+}
+
+.member-print:has(img) { aspect-ratio: 5 / 3; }
+.member-print img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+.profile-header .member-print.has-portrait { aspect-ratio: 4 / 5; }
