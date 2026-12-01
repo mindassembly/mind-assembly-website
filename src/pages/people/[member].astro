@@ -38,7 +38,7 @@ const initials = member.name.split(' ').map(part => part[0]).slice(0, 2).join(''
         <h1>{member.name}</h1>
         {member.role && <p class="member-role">{member.role}</p>}
         {member.bio && <p class="bio">{member.bio}</p>}
-        {member.portfolioPdf && <p><a class="profile-link" href={member.portfolioPdf}>View full speaker portfolio (PDF)</a></p>}
+        {member.portfolioPdf && <p><a class="profile-link" href={member.portfolioPdf}>View full portfolio (PDF)</a></p>}
         {member.profile && <a class="profile-link" href={member.profile} target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>}
       </div>
     </header>
