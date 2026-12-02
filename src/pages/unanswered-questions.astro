@@ -8,54 +8,71 @@ const questionEmail = 'mailto:mindassembly2026@gmail.com?subject=The%20Unanswere
 <Base title={title} description="Explore a psychology question and write a blog post or short research brief with Mind Assembly." active="Projects">
   <main id="main">
     <section class="project-hero">
-      <div class="site-wrap">
-        <a class="back" href="/projects/">Projects and research</a>
-        <h1>The Unanswered<br class="wide-break" /> Questions Project</h1>
-        <h2>What’s a question psychology has left you with?</h2>
-        <p>Maybe it came up in class, in a paper you read, or in a conversation you kept thinking about.</p>
+      <div class="site-wrap hero-grid">
+        <div class="hero-copy">
+          <a class="back" href="/projects/">Projects and research</a>
+          <h1>The <em>Unanswered</em> Questions Project</h1>
+          <p class="lede">What’s a question psychology has left you with?</p>
+          <p>Maybe it came up in class, in a paper you read, or in a conversation you kept thinking about.</p>
+          <a class="button hero-action" href="#contribute">Share your question</a>
+        </div>
+        <img class="hero-image" src="/assets/unanswered-questions-notebook.webp"
+          alt="Layered notebook pages and a pencil on a desk in afternoon light"
+          width="1440" height="960" fetchpriority="high" />
       </div>
     </section>
-    <div class="site-wrap project-body">
-      <section aria-labelledby="examples">
-        <h2 id="examples">Questions you could explore</h2>
+
+    <section class="examples" aria-labelledby="examples-title">
+      <div class="site-wrap">
+        <h2 id="examples-title">Questions you could explore</h2>
         <ul>
           <li>What makes it easier for a student to tell a friend they’re struggling than to book a counselling appointment?</li>
           <li>When does scrolling feel like a break, and when does it leave us more tired?</li>
         </ul>
-      </section>
-      <section class="contribute" aria-labelledby="contribute">
-        <h2 id="contribute">Share the question you’d like to explore</h2>
-        <p>Pick one question you’re curious about. With Mind Assembly, you’ll explore what researchers have found, where they disagree, and what remains unanswered. You can turn your question into a <strong>blog post</strong> or a <strong>short research brief</strong> for the Mind Assembly website.</p>
-        <p>A single sentence is enough to start.</p>
-        <div class="submission-options">
-          <a class="submit" href={questionForm}>Send a question without signing in</a>
-          <a class="email" href={questionEmail}>Email us your question</a>
+      </div>
+    </section>
+
+    <section class="contribute" id="contribute" aria-labelledby="contribute-title">
+      <div class="site-wrap contribute-grid">
+        <div>
+          <h2 id="contribute-title">Have a question of your own?</h2>
+          <p>Pick one question you’re curious about. With Mind Assembly, you’ll explore what researchers have found, where they disagree, and what remains unanswered. You can turn your question into a <strong>blog post</strong> or a <strong>short research brief</strong> for the Mind Assembly website.</p>
         </div>
-        <p class="form-help">In the form, add your question in the last field. You can use a nickname and leave your contact details blank.</p>
-      </section>
-    </div>
+        <div class="submission">
+          <p>A single sentence is enough to start.</p>
+          <a class="button" href={questionForm}>Send a question without signing in</a>
+          <a class="email" href={questionEmail}>Email us your question</a>
+          <p class="form-help">In the form, add your question in the last field. You can use a nickname and leave your contact details blank.</p>
+        </div>
+      </div>
+    </section>
   </main>
 </Base>
 
 <style>
-  .project-hero { background: #ebe2d5; border-bottom: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 5.5rem); }
-  .back { color: #843b22; font-weight: 700; text-underline-offset: .2em; }
-  h1 { margin: .35em 0 .42em; font: 500 clamp(2.65rem, 7vw, 6rem)/1.05 var(--serif); letter-spacing: -.05em; }
-  h2 { margin: 0 0 1rem; font: 500 clamp(1.55rem, 3vw, 2.25rem)/1.22 var(--serif); }
+  .project-hero { padding-block: clamp(2rem, 5vw, 5rem); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); }
+  .hero-image { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; background: #dfd1bf; border: 1px solid var(--line); }
+  .back, .email { color: #843b22; font-weight: 700; text-underline-offset: .2em; }
+  h1 { margin: .25em 0 .38em; font: 500 clamp(2.65rem, 5.3vw, 5.25rem)/1.04 var(--serif); letter-spacing: -.055em; }
+  h1 em { color: #843b22; font-weight: 500; }
+  h2 { margin: 0 0 1rem; font: 500 clamp(1.8rem, 3.6vw, 3rem)/1.16 var(--serif); letter-spacing: -.025em; }
   p { max-width: 60ch; margin: 0 0 1rem; line-height: 1.7; }
-  .project-hero p { font-size: 1.125rem; }
-  .project-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2.5rem, 6vw, 5rem); }
-  ul { list-style: none; padding: 0; margin: 0; }
-  li { padding: 1rem 0; border-top: 1px solid var(--line); font: 500 1.2rem/1.5 var(--serif); }
-  .contribute { padding: clamp(1.25rem, 4vw, 2.5rem); background: var(--paper); border: 1px solid var(--line); }
-  .submission-options { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
-  .email { color: #843b22; font-weight: 700; text-underline-offset: .2em; }
-  .form-help { margin: .75rem 0 0; font-size: .95rem; }
-  .submit { display: inline-flex; align-items: center; min-height: 44px; padding: .65rem 1rem; background: var(--ink); color: white; font-weight: 700; text-decoration: none; }
-  .submit:hover { background: #843b22; }
+  .lede { font: 500 clamp(1.25rem, 2.3vw, 1.65rem)/1.4 var(--serif); }
+  .button { display: inline-flex; align-items: center; min-height: 44px; padding: .7rem 1rem; background: var(--ink); color: white; font-weight: 700; text-decoration: none; }
+  .button:hover { background: #843b22; }
+  .hero-action { margin-top: .35rem; }
+  .examples { background: var(--paper); border-block: 1px solid var(--line); padding-block: clamp(2.35rem, 5vw, 4.5rem); }
+  ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  li { border-top: 2px solid #a25a3c; background: #f3ebdf; padding: clamp(1.2rem, 3vw, 2rem); font: 500 clamp(1.2rem, 2.35vw, 1.75rem)/1.42 var(--serif); }
+  .contribute { scroll-margin-top: 1rem; padding-block: clamp(2.35rem, 5vw, 4.5rem); }
+  .contribute-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .72fr); gap: clamp(1.2rem, 5vw, 4rem); align-items: start; }
+  .submission { background: var(--paper); border: 1px solid var(--line); padding: clamp(1.1rem, 3vw, 2rem); }
+  .email { display: block; width: fit-content; margin-top: .85rem; }
+  .form-help { margin: .85rem 0 0; }
   a:focus-visible { outline: 2px solid #843b22; outline-offset: 4px; }
-  @media (max-width: 700px) {
-    .project-body { grid-template-columns: 1fr; }
-    .wide-break { display: none; }
+  @media (max-width: 740px) {
+    .hero-grid, .contribute-grid, ul { grid-template-columns: 1fr; }
+    .hero-image { aspect-ratio: 3 / 2; }
   }
 </style>
