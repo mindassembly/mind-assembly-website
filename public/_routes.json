@@ -4,7 +4,8 @@
     "/api/enquiries",
     "/api/mood",
     "/api/mood/*",
-    "/api/unanswered-questions"
+    "/api/unanswered-questions",
+    "/api/ear-requests"
   ],
   "exclude": []
 }

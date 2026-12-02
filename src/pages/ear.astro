@@ -11,7 +11,7 @@ import Base from '../layouts/Base.astro';
           <p>Sometimes you just want someone to hear you. You can talk at your own pace and share as much or as little as you want.</p>
           <a class="ear-button" href="#request">Request a conversation</a>
         </div>
-        <img src="/assets/unanswered-questions-notebook.webp" width="1440" height="960" alt="A pencil resting on notebook pages in warm afternoon light" />
+        <img src="/assets/ear-listening-room.webp" width="1440" height="960" alt="Two chairs angled toward each other in a quiet room" />
       </div>
     </section>
 
@@ -20,35 +20,38 @@ import Base from '../layouts/Base.astro';
         <h2 id="expect">What to expect</h2>
         <p>You’ll speak one-to-one with Rishab, an MSc Clinical Psychology student and the organiser of Ear at Mind Assembly. I’ll listen without judging, offering advice, or trying to fix what you share.</p>
         <p>Choose voice or live text when you request a conversation. I’ll reply by email to arrange a time and send a Google Meet link. You can keep your camera off. If you choose text, you can type in the meeting chat.</p>
-        <p>Ear is for listening. It does not offer therapy, counselling, diagnosis, medical advice, or emergency support. Email is for arranging the conversation and is not monitored for urgent help.</p>
+        <p>Ear is for listening. It does not offer therapy, counselling, diagnosis, medical advice, or emergency support. This form is for arranging the conversation and is not monitored for urgent help.</p>
         <p>You can use a nickname, skip anything you don’t want to discuss, or end the conversation whenever you want.</p>
       </section>
       <section aria-labelledby="privacy">
         <h2 id="privacy">Privacy and safety</h2>
-        <p>Ear does not record conversations. Your request goes to the Mind Assembly email address and includes only the details you choose to send and your consent confirmations. Your email address is used to arrange the conversation. Please leave the details of what you want to talk about out of the request.</p>
+        <p>Ear does not record conversations. Mind Assembly stores your contact details, format preference, and consent confirmations so Rishab can arrange the conversation. Your email address is used to arrange the conversation. Please leave the details of what you want to talk about out of the request.</p>
         <p>Email and Google Meet have their own privacy settings and may retain messages or account information. If there’s a serious and immediate safety concern or a legal obligation to share information, privacy may be limited. If you’re in immediate danger, contact your local emergency service.</p>
       </section>
       <section class="ear-request" id="request" aria-labelledby="request-title">
         <h2 id="request-title">Request a conversation</h2>
-        <p>After you confirm the points below, the form opens a draft in your email app. You can review it before sending. Rishab will reply to arrange a time.</p>
+        <p>Send your request here. Rishab will reply to your email address to arrange a time.</p>
         <form id="ear-consent">
           <label class="ear-field" for="ear-name">First name or nickname (optional)</label>
-          <input id="ear-name" type="text" maxlength="80" />
+          <input id="ear-name" name="name" type="text" maxlength="80" />
+          <label class="ear-field" for="ear-email">Reply email</label>
+          <input id="ear-email" name="email" type="email" autocomplete="email" maxlength="254" required />
           <label class="ear-field" for="ear-format">How would you like to talk?</label>
-          <select id="ear-format" required>
+          <select id="ear-format" name="format" required>
             <option value="">Choose one</option>
             <option value="Voice">Voice</option>
             <option value="Live text">Live text</option>
           </select>
           <fieldset>
             <legend>Before you continue</legend>
-            <label><input type="checkbox" required /> <span>I confirm that I am 18 years old or older.</span></label>
-            <label><input type="checkbox" required /> <span>I understand Ear offers listening only and does not provide therapy, advice, or emergency support.</span></label>
-            <label><input type="checkbox" required /> <span>I understand how my request will be used and agree to be contacted by email to arrange the conversation.</span></label>
+            <label><input name="adult" type="checkbox" required /> <span>I confirm that I am 18 years old or older.</span></label>
+            <label><input name="scope" type="checkbox" required /> <span>I understand Ear offers listening only and does not provide therapy, advice, or emergency support.</span></label>
+            <label><input name="contact" type="checkbox" required /> <span>I understand how my request will be used and agree to be contacted by email to arrange the conversation.</span></label>
           </fieldset>
-          <button class="ear-button" type="submit" disabled>Open email draft</button>
+          <div id="ear-turnstile"></div>
+          <button class="ear-button" type="submit" disabled>Send request</button>
           <p id="ear-status" role="status"></p>
-          <noscript><p>Enable JavaScript to prepare your consent email.</p></noscript>
+          <noscript><p>Enable JavaScript to send your request.</p></noscript>
         </form>
       </section>
     </div>
@@ -56,30 +59,7 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('#ear-consent');
-  const button = form?.querySelector<HTMLButtonElement>('button');
-  if (form && button) {
-    button.disabled = false;
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      const name = form.querySelector<HTMLInputElement>('#ear-name')?.value.trim() || '';
-      const format = form.querySelector<HTMLSelectElement>('#ear-format')?.value;
-      const body = [
-        'I’d like to request an Ear conversation.',
-        name ? 'Name or nickname: ' + name : '',
-        'Preferred format: ' + format,
-        '',
-        'I confirm that I am 18 or older.',
-        'I understand Ear is for listening only and does not provide therapy, advice, or emergency support.',
-        'I understand how my request will be used and agree to be contacted by email to arrange the conversation.',
-      ].filter(Boolean).join('\r\n');
-      const status = document.querySelector('#ear-status');
-      if (status) status.textContent = 'Review and send the draft in your email app to complete your request.';
-      window.location.href = 'mailto:mindassembly2026@gmail.com?subject=' +
-        encodeURIComponent('Ear conversation request') + '&body=' + encodeURIComponent(body);
-    });
-  }
+  import '../scripts/ear-request-form.js';
 </script>
 
 <style>
@@ -95,13 +75,14 @@ import Base from '../layouts/Base.astro';
   .ear-content .ear-request { padding: clamp(1rem, 4vw, 2.25rem); background: var(--paper); border: 1px solid var(--line); }
   form { max-width: 38rem; }
   .ear-field { display: block; font-weight: 700; margin: .8rem 0 .35rem; }
-  input[type="text"], select { width: 100%; min-height: 44px; padding: .55rem; border: 1px solid #82776c; background: white; color: var(--ink); font: inherit; }
+  input[type="text"], input[type="email"], select { width: 100%; min-height: 44px; padding: .55rem; border: 1px solid #82776c; background: white; color: var(--ink); font: inherit; }
   fieldset { margin: 1.2rem 0; border: 1px solid var(--line); padding: .85rem; }
   legend { font-weight: 700; padding-inline: .3rem; }
   fieldset label { display: flex; gap: .65rem; align-items: start; padding: .4rem 0; line-height: 1.5; }
   fieldset input { flex: none; margin-top: .3em; }
   .ear-button { display: inline-flex; min-height: 44px; align-items: center; padding: .65rem 1rem; border: 0; background: var(--ink); color: white; text-decoration: none; font: 700 1rem var(--sans); }
   .ear-button:hover { background: #843b22; }
+  #ear-turnstile { margin-bottom: .85rem; }
   .ear-button:disabled { opacity: .65; }
   @media (max-width: 740px) { .ear-grid { grid-template-columns: 1fr; } }
 </style>
