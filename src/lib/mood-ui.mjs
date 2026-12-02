@@ -1,4 +1,4 @@
-import {calendar, comparisons, dayKey, dimensions, mean} from './mood.mjs';
+import {calendar, comparisons, dayKey, dimensions, mean, prompts} from './mood.mjs';
 import {guestRequest} from './mood-guest.mjs';
 
 const params = new URLSearchParams(location.search);
@@ -317,15 +317,56 @@ for (const id of ['pause','cadence']) {
     });
   });
 }
-byId('export').onclick = () => action(async () => {
-  const data = await request();
-  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}));
+function downloadHistory(text, type, suffix) {
+  const url = URL.createObjectURL(new Blob([text], {type}));
   const link = element('a');
   link.href = url;
-  link.download = 'mind-assembly-mood-' + dayKey() + '.json';
+  link.download = 'mind-assembly-mood-' + dayKey() + suffix;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+byId('export').onclick = () => action(async () => {
+  downloadHistory(JSON.stringify(await request(), null, 2), 'application/json', '.json');
 });
+byId('export-readable').onclick = () => action(async () => {
+  const tracker = await request();
+  const rows = [...tracker.entries].sort((a, b) => b.day.localeCompare(a.day)).map(entry => [
+    entry.day,
+    'Mood: ' + entry.mood + ' / 10',
+    'Energy: ' + entry.energy + ' / 10',
+    'Inner load: ' + entry.load + ' / 10',
+    entry.emotion && 'Emotion: ' + entry.emotion,
+    entry.hours != null && 'Sleep: ' + entry.hours + ' hours',
+    entry.quality != null && 'Sleep quality: ' + entry.quality,
+    entry.factors.length && 'Context: ' + entry.factors.join(', '),
+    ...entry.notes.map((note, index) => note && prompts[index] + '\n' + note),
+  ].filter(Boolean).join('\n'));
+  downloadHistory('Mood & Reflection history\n\n' + rows.join('\n\n'), 'text/plain;charset=utf-8', '.txt');
+});
+const importFile = byId('import-mood-file');
+byId('import-history').hidden = !guest;
+byId('import-mood').onclick = () => { if (guest) importFile.click(); };
+importFile.onchange = () => {
+  const file = importFile.files[0];
+  importFile.value = '';
+  if (!guest || !file) return;
+  const resultStatus = byId('import-mood-status');
+  void action(async () => {
+    if (file.size > 50 * 1024 * 1024) {
+      resultStatus.textContent = 'This backup is too large to import.';
+      return;
+    }
+    let backup;
+    try { backup = JSON.parse(await file.text()); }
+    catch {
+      resultStatus.textContent = 'Choose a valid Mood & Reflection JSON backup.';
+      return;
+    }
+    const {added, skipped} = await request('IMPORT', backup);
+    await load();
+    resultStatus.textContent = 'Entries added: ' + added + '. Existing dates kept: ' + skipped + '.';
+  }, resultStatus);
+};
 byId('delete-account').onclick = () => {
   if (!confirm('Permanently delete your tracker, settings and every entry? Download an export first if you want to keep a copy.')) return;
   void action(async () => {

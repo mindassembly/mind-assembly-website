@@ -16,6 +16,21 @@ export function guestRequest(storage, method, data, query) {
     };
     const {settings, entries} = tracker;
     if (method === 'GET') return tracker;
+    if (method === 'IMPORT') {
+      if (!Array.isArray(data?.entries)) fail('Choose a Mood & Reflection JSON backup.');
+      const incoming = data.entries.map(validateEntry);
+      if (incoming.some(entry => !entry)) fail('The backup contains an invalid entry. Nothing was imported.');
+      const byDay = new Map(entries.map(entry => [entry.day, entry]));
+      let added = 0;
+      for (const entry of incoming) {
+        if (byDay.has(entry.day)) continue;
+        byDay.set(entry.day, entry);
+        added++;
+      }
+      tracker.entries = [...byDay.values()].sort((a, b) => b.day.localeCompare(a.day));
+      storage.setItem(key, JSON.stringify(tracker));
+      return { added, skipped: incoming.length - added };
+    }
     if (method === 'PATCH') {
       if (typeof data?.paused !== 'boolean' || !['daily','weekly'].includes(data.cadence)) fail('Invalid tracking settings.');
       tracker.settings = {paused:data.paused, cadence:data.cadence};
