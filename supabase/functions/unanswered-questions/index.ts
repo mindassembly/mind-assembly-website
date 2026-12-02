@@ -3,7 +3,7 @@ const allowedOrigins = new Set(
 );
 const interests = new Set(['question', 'blog', 'brief']);
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
-const unavailable = 'The form is temporarily unavailable. You can still use Google Forms or email.';
+const unavailable = 'The form is temporarily unavailable. You can still use email.';
 
 async function readBody(request: Request) {
   if (request.headers.get('content-type')?.split(';')[0] !== 'application/json') return null;

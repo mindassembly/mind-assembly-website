@@ -33,7 +33,7 @@ async function setup() {
     'expired-callback': () => setToken(),
     'error-callback': () => {
       setToken();
-      status.textContent = 'The spam check could not load. You can still use Google Forms or email.';
+      status.textContent = 'The spam check could not load. You can still use email.';
     },
   });
   form.addEventListener('submit', async event => {
@@ -58,7 +58,7 @@ async function setup() {
       id = crypto.randomUUID();
       status.textContent = 'Question received. Thank you.';
     } catch {
-      status.textContent = 'We could not confirm the save. Please retry or use Google Forms or email.';
+      status.textContent = 'We could not confirm the save. Please retry or use email.';
     } finally {
       sending = false;
       setToken();

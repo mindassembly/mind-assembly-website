@@ -1,6 +1,6 @@
 const interests = new Set(['question', 'blog', 'brief']);
 const statuses = new Set(['new', 'in_review', 'followed_up']);
-const unavailable = 'The submission form is temporarily unavailable. You can still use Google Forms or email.';
+const unavailable = 'The submission form is temporarily unavailable. You can still use email.';
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 function json(data, status = 200) {

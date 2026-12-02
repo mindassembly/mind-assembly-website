@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 
 const title = 'The Unanswered Questions Project';
-const questionForm = 'https://docs.google.com/forms/d/e/1FAIpQLSfyhHFLrPUK3D8l3hltvSPqlzSte8_LXNxWU0HCWZZ23CIkPg/viewform?usp=pp_url&entry.442451131=Write%20or%20create%20something';
 const questionEmail = 'mailto:mindassembly2026@gmail.com?subject=The%20Unanswered%20Questions%20Project&body=My%20question%3A%20';
 ---
 <Base title={title} description="Explore a psychology question and write a blog post or short research brief with Mind Assembly." active="Projects">
@@ -58,9 +57,7 @@ const questionEmail = 'mailto:mindassembly2026@gmail.com?subject=The%20Unanswere
             <button class="button" type="submit" disabled>Submit question</button>
             <p id="question-status" role="status"></p>
           </form>
-          <a class="button" href={questionForm}>Send via Google Forms without signing in</a>
           <a class="email" href={questionEmail}>Email us your question</a>
-          <p class="form-help">In the form, add your question in the last field. You can use a nickname and leave your contact details blank.</p>
         </div>
       </div>
     </section>
@@ -96,7 +93,6 @@ const questionEmail = 'mailto:mindassembly2026@gmail.com?subject=The%20Unanswere
   form p { margin-top: .65rem; }
   button:disabled { opacity: .6; cursor: default; }
   #question-turnstile { min-width: 0; margin-bottom: .75rem; }
-  .form-help { margin: .85rem 0 0; }
   a:focus-visible { outline: 2px solid #843b22; outline-offset: 4px; }
   @media (max-width: 740px) {
     .hero-grid, .contribute-grid, ul { grid-template-columns: 1fr; }
