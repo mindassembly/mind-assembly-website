@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Unanswered Questions Inbox" description="Mind Assembly team inbox" active="Projects">
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <main id="main" class="site-wrap inbox">
+    <h1>Unanswered Questions Inbox</h1>
+    <form id="inbox-access">
+      <label for="inbox-key">Team access key</label>
+      <input id="inbox-key" type="password" required minlength="32" maxlength="256" autocomplete="off" />
+      <button type="submit">Open inbox</button>
+    </form>
+    <p id="inbox-status" role="status"></p>
+    <div id="inbox-entries"></div>
+    <div id="inbox-navigation" hidden>
+      <button id="inbox-previous" type="button">Previous</button>
+      <button id="inbox-next" type="button">Next</button>
+      <button id="inbox-lock" type="button">Lock inbox</button>
+    </div>
+  </main>
+</Base>
+<script>
+  import "../scripts/unanswered-question-inbox.js";
+</script>
+<style>
+  .inbox { padding-block: 3rem; }
+  h1 { font-family: var(--serif); }
+  label, input, button { margin: .25rem .35rem .25rem 0; }
+  input, button { padding: .65rem; }
+  #inbox-entries :global(article) { border-top: 1px solid var(--line); padding-block: 1rem; }
+  #inbox-entries :global(p) { overflow-wrap: anywhere; white-space: pre-wrap; }
+</style>

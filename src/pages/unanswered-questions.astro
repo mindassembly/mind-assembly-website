@@ -40,7 +40,25 @@ const questionEmail = 'mailto:mindassembly2026@gmail.com?subject=The%20Unanswere
         </div>
         <div class="submission">
           <p>A single sentence is enough to start.</p>
-          <a class="button" href={questionForm}>Send a question without signing in</a>
+          <form id="question-submission" hidden>
+            <label for="question">Your question</label>
+            <textarea id="question" name="question" rows="4" maxlength="3000" required></textarea>
+            <label for="interest">How would you like to contribute?</label>
+            <select id="interest" name="interest">
+              <option value="question">Just share a question</option>
+              <option value="blog">Write a blog post</option>
+              <option value="brief">Write a research brief</option>
+            </select>
+            <label for="contributor-name">Name or nickname (optional)</label>
+            <input id="contributor-name" name="name" autocomplete="name" maxlength="100" />
+            <label for="reply-email">Reply email (optional)</label>
+            <input id="reply-email" name="email" type="email" autocomplete="email" maxlength="254" />
+            <p>Mind Assembly uses your email to follow up if you share it. <a href="/privacy/">Privacy information</a></p>
+            <div id="question-turnstile"></div>
+            <button class="button" type="submit" disabled>Submit question</button>
+            <p id="question-status" role="status"></p>
+          </form>
+          <a class="button" href={questionForm}>Send via Google Forms without signing in</a>
           <a class="email" href={questionEmail}>Email us your question</a>
           <p class="form-help">In the form, add your question in the last field. You can use a nickname and leave your contact details blank.</p>
         </div>
@@ -48,6 +66,9 @@ const questionEmail = 'mailto:mindassembly2026@gmail.com?subject=The%20Unanswere
     </section>
   </main>
 </Base>
+<script>
+  import "../scripts/unanswered-question-form.js";
+</script>
 
 <style>
   .project-hero { padding-block: clamp(2rem, 5vw, 5rem); }
@@ -69,6 +90,12 @@ const questionEmail = 'mailto:mindassembly2026@gmail.com?subject=The%20Unanswere
   .contribute-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .72fr); gap: clamp(1.2rem, 5vw, 4rem); align-items: start; }
   .submission { background: var(--paper); border: 1px solid var(--line); padding: clamp(1.1rem, 3vw, 2rem); }
   .email { display: block; width: fit-content; margin-top: .85rem; }
+  form { margin-bottom: 1.25rem; }
+  form label { display: block; margin-block: .85rem .35rem; font-weight: 700; }
+  form input, form textarea, form select { width: 100%; padding: .6rem; border: 1px solid #847c72; background: white; color: var(--ink); font: inherit; }
+  form p { margin-top: .65rem; }
+  button:disabled { opacity: .6; cursor: default; }
+  #question-turnstile { min-width: 0; margin-bottom: .75rem; }
   .form-help { margin: .85rem 0 0; }
   a:focus-visible { outline: 2px solid #843b22; outline-offset: 4px; }
   @media (max-width: 740px) {
