@@ -74,3 +74,16 @@
 @media (forced-colors:active) {
   .mood-rating input { appearance:auto; }
 }
+
+#mood-print-report { display: none; }
+@media print {
+  body:has(#mood-print-report:not([hidden])) > :not(#main),
+  #main:has(#mood-print-report:not([hidden])) > :not(#mood-print-report) { display: none !important; }
+  body:has(#mood-print-report:not([hidden])), #main:has(#mood-print-report:not([hidden])) {
+    background: white !important; color: black !important; padding: 0 !important;
+  }
+  #mood-print-report:not([hidden]) { display: block; font: 11pt/1.5 Georgia, serif; color: black; }
+  #mood-print-report section { border-top: 1px solid #bbb; padding: 0.7rem 0; }
+  #mood-print-report h2, #mood-print-report h3 { break-after: avoid; }
+  #mood-print-report p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.25rem 0 0.65rem; }
+}

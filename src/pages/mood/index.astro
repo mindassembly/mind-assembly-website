@@ -109,14 +109,18 @@ import '../../styles/mood.css';
           <button id="pause" type="button">Pause tracking</button>
           <div class="mood-subsection">
             <h3>Your data</h3>
-            <button id="export" type="button">Download a backup</button>
-            <button id="export-readable" type="button">Download readable history</button>
-            <div id="import-history" hidden>
-              <p>Bring a Mood &amp; Reflection JSON backup from another device. If an entry already exists for a date, the entry on this device is kept.</p>
-              <input id="import-mood-file" type="file" accept=".json,application/json" hidden />
-              <button id="import-mood" type="button">Import a backup</button>
-              <p id="import-mood-status" role="status"></p>
-            </div>
+            <button id="export-pdf" type="button">Save history as PDF</button>
+            <p>Choose Save as PDF in your browser’s print dialog.</p>
+            <details class="mood-subsection">
+              <summary>Backup and restore</summary>
+              <button id="export" type="button">Download JSON backup</button>
+              <div id="import-history" hidden>
+                <p>Use your JSON backup to move entries to another device. Entries already saved for the same date are kept.</p>
+                <input id="import-mood-file" type="file" accept=".json,application/json" hidden />
+                <button id="import-mood" type="button">Import a backup</button>
+                <p id="import-mood-status" role="status"></p>
+              </div>
+            </details>
             <button id="delete-account" type="button">Delete tracker and all entries</button>
             <a id="open-guest" class="mood-inline" href="/mood/">Use this browser</a>
             <button id="workspace-signout" class="mood-inline" type="button" data-signout>Sign out</button>
@@ -137,6 +141,7 @@ import '../../styles/mood.css';
         <p>In India, <a href="https://telemanas.mohfw.gov.in/home?oai_link_source=model_response_hotline">Tele MANAS</a> offers mental health support at <a href="tel:+9114416?oai_link_source=model_response_hotline">14416</a>. In an emergency, call <a href="tel:112">112</a>. Outside India, use the emergency number or crisis service listed by your local health authority.</p>
       </section>
     </div>
+    <section id="mood-print-report" hidden></section>
   </main>
   <script src="../../lib/mood-ui.mjs"></script>
 </Base>

@@ -328,20 +328,33 @@ function downloadHistory(text, type, suffix) {
 byId('export').onclick = () => action(async () => {
   downloadHistory(JSON.stringify(await request(), null, 2), 'application/json', '.json');
 });
-byId('export-readable').onclick = () => action(async () => {
+const printReport = byId('mood-print-report');
+byId('export-pdf').onclick = () => action(async () => {
   const tracker = await request();
-  const rows = [...tracker.entries].sort((a, b) => b.day.localeCompare(a.day)).map(entry => [
-    entry.day,
-    'Mood: ' + entry.mood + ' / 10',
-    'Energy: ' + entry.energy + ' / 10',
-    'Inner load: ' + entry.load + ' / 10',
-    entry.emotion && 'Emotion: ' + entry.emotion,
-    entry.hours != null && 'Sleep: ' + entry.hours + ' hours',
-    entry.quality != null && 'Sleep quality: ' + entry.quality,
-    entry.factors.length && 'Context: ' + entry.factors.join(', '),
-    ...entry.notes.map((note, index) => note && prompts[index] + '\n' + note),
-  ].filter(Boolean).join('\n'));
-  downloadHistory('Mood & Reflection history\n\n' + rows.join('\n\n'), 'text/plain;charset=utf-8', '.txt');
+  printReport.replaceChildren(element('h1', 'Mood & Reflection history'));
+  const ordered = [...tracker.entries].sort((a, b) => b.day.localeCompare(a.day));
+  if (!ordered.length) printReport.append(element('p', 'You have no saved entries yet.'));
+  for (const entry of ordered) {
+    const section = element('section');
+    section.append(
+      element('h2', dateFormatter.format(new Date(entry.day + 'T00:00:00Z'))),
+      element('p', 'Mood: ' + entry.mood + '/10 · Energy: ' + entry.energy + '/10 · Inner load: ' + entry.load + '/10'),
+    );
+    if (entry.emotion) section.append(element('p', 'Emotion: ' + entry.emotion));
+    if (entry.hours != null) section.append(element('p', 'Sleep: ' + entry.hours + ' hours'));
+    if (entry.quality != null) section.append(element('p', 'Sleep quality: ' + entry.quality + '/5'));
+    if (entry.factors.length) section.append(element('p', 'Context: ' + entry.factors.join(', ')));
+    entry.notes.forEach((note, index) => {
+      if (note) section.append(element('h3', prompts[index]), element('p', note));
+    });
+    printReport.append(section);
+  }
+  printReport.hidden = false;
+  window.print();
+});
+window.addEventListener('afterprint', () => {
+  printReport.hidden = true;
+  printReport.replaceChildren();
 });
 const importFile = byId('import-mood-file');
 byId('import-history').hidden = !guest;
