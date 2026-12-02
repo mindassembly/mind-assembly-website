@@ -6,8 +6,11 @@ function json(data, status = 200) {
   return Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
-function ready(env) {
-  return env.ENQUIRIES_DB && env.EAR_TURNSTILE_SITE_KEY && env.EAR_TURNSTILE_SECRET_KEY;
+function turnstileKeys(env) {
+  if (env.EAR_TURNSTILE_SITE_KEY && env.EAR_TURNSTILE_SECRET_KEY) {
+    return { siteKey: env.EAR_TURNSTILE_SITE_KEY, secret: env.EAR_TURNSTILE_SECRET_KEY };
+  }
+  return { siteKey: env.TURNSTILE_SITE_KEY, secret: env.TURNSTILE_SECRET_KEY };
 }
 
 async function readBody(request) {
@@ -38,17 +41,19 @@ function sameOrigin(request) {
 }
 
 export async function onRequestGet({ env }) {
-  if (!ready(env)) return json({ error: unavailable }, 503);
+  const { siteKey, secret } = turnstileKeys(env);
+  if (!env.ENQUIRIES_DB || !siteKey || !secret) return json({ error: unavailable }, 503);
   try {
     await env.ENQUIRIES_DB.prepare('SELECT id FROM ear_requests LIMIT 1').first();
-    return json({ siteKey: env.EAR_TURNSTILE_SITE_KEY });
+    return json({ siteKey });
   } catch {
     return json({ error: unavailable }, 503);
   }
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!ready(env)) return json({ error: unavailable }, 503);
+  const { siteKey, secret } = turnstileKeys(env);
+  if (!env.ENQUIRIES_DB || !siteKey || !secret) return json({ error: unavailable }, 503);
   if (!sameOrigin(request)) return json({ error: 'Submit from the Ear page.' }, 403);
   const data = await readBody(request);
   const field = key => typeof data?.[key] === 'string' ? data[key].trim() : '';
@@ -66,7 +71,7 @@ export async function onRequestPost({ request, env }) {
   try {
     const check = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
-      body: new URLSearchParams({ secret: env.EAR_TURNSTILE_SECRET_KEY, response: token }),
+      body: new URLSearchParams({ secret, response: token }),
       signal: AbortSignal.timeout(5000)
     });
     if (!check.ok) return json({ error: unavailable }, 503);
