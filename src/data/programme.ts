@@ -12,9 +12,10 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: 'Body image and digital life',
-    description: 'A discussion about appearance-based comparison and body-image concerns in online environments.',
-    category: 'Discussion topic',
-    status: 'Proposed'
+    description: 'How an ordinary scroll can turn into comparing, checking and worrying about how we look.',
+    category: 'Article',
+    status: 'Published',
+    outputs: [{ title: 'Read the article and watch the video', url: '/projects/body-image-and-digital-life/' }]
   },
   {
     title: 'Unspoken emotional signalling',
