@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'The Unanswered Questions Project';
+const questionEmail = 'mailto:mindassembly2026@gmail.com?subject=The%20Unanswered%20Questions%20Project&body=My%20question%3A%20';
+---
+<Base title={title} description="Explore a psychology question and write a blog post or short research brief with Mind Assembly." active="Projects">
+  <main id="main">
+    <section class="project-hero">
+      <div class="site-wrap">
+        <a class="back" href="/projects/">Projects and research</a>
+        <h1>The Unanswered<br class="wide-break" /> Questions Project</h1>
+        <h2>What’s a question psychology has left you with?</h2>
+        <p>Maybe it came up in class, in a paper you read, or in a conversation you kept thinking about.</p>
+      </div>
+    </section>
+    <div class="site-wrap project-body">
+      <section aria-labelledby="examples">
+        <h2 id="examples">Questions you could explore</h2>
+        <ul>
+          <li>What makes it easier for a student to tell a friend they’re struggling than to book a counselling appointment?</li>
+          <li>When does scrolling feel like a break, and when does it leave us more tired?</li>
+        </ul>
+      </section>
+      <section class="contribute" aria-labelledby="contribute">
+        <h2 id="contribute">Share the question you’d like to explore</h2>
+        <p>Pick one question you’re curious about. With Mind Assembly, you’ll explore what researchers have found, where they disagree, and what remains unanswered. You can turn your question into a <strong>blog post</strong> or a <strong>short research brief</strong> for the Mind Assembly website.</p>
+        <p>A single sentence is enough to start.</p>
+        <a class="submit" href={questionEmail}>Email us your question</a>
+      </section>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .project-hero { background: #ebe2d5; border-bottom: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 5.5rem); }
+  .back { color: #843b22; font-weight: 700; text-underline-offset: .2em; }
+  h1 { margin: .35em 0 .42em; font: 500 clamp(2.65rem, 7vw, 6rem)/1.05 var(--serif); letter-spacing: -.05em; }
+  h2 { margin: 0 0 1rem; font: 500 clamp(1.55rem, 3vw, 2.25rem)/1.22 var(--serif); }
+  p { max-width: 60ch; margin: 0 0 1rem; line-height: 1.7; }
+  .project-hero p { font-size: 1.125rem; }
+  .project-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2.5rem, 6vw, 5rem); }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { padding: 1rem 0; border-top: 1px solid var(--line); font: 500 1.2rem/1.5 var(--serif); }
+  .contribute { padding: clamp(1.25rem, 4vw, 2.5rem); background: var(--paper); border: 1px solid var(--line); }
+  .submit { display: inline-flex; align-items: center; min-height: 44px; padding: .65rem 1rem; background: var(--ink); color: white; font-weight: 700; text-decoration: none; }
+  .submit:hover { background: #843b22; }
+  a:focus-visible { outline: 2px solid #843b22; outline-offset: 4px; }
+  @media (max-width: 700px) {
+    .project-body { grid-template-columns: 1fr; }
+    .wide-break { display: none; }
+  }
+</style>
