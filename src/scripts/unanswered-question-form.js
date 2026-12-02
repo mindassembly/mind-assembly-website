@@ -2,7 +2,10 @@ const form = document.querySelector('#question-submission');
 const status = document.querySelector('#question-status');
 
 async function setup() {
-  const config = await fetch('/api/unanswered-questions', { signal: AbortSignal.timeout(5000) });
+  const settings = await fetch('/unanswered-questions-config.json', { signal: AbortSignal.timeout(5000) });
+  const { submissionEndpoint } = settings.ok ? await settings.json() : {};
+  const endpoint = submissionEndpoint || '/api/unanswered-questions';
+  const config = await fetch(endpoint, { signal: AbortSignal.timeout(5000) });
   if (!config.ok) return;
   const { siteKey } = await config.json();
   if (!siteKey) return;
@@ -40,7 +43,7 @@ async function setup() {
     button.disabled = true;
     status.textContent = 'Sending your question…';
     try {
-      const response = await fetch('/api/unanswered-questions', {
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), token, id }),
