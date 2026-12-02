@@ -18,9 +18,10 @@ export const projects: Project[] = [
   },
   {
     title: 'Unspoken emotional signalling',
-    description: 'A discussion about what liking and sharing posts can communicate about emotional states.',
-    category: 'Discussion topic',
-    status: 'Proposed'
+    description: 'When a friend likes a sad reel, what do we notice, and what do we do next?',
+    category: 'Essay',
+    status: 'Published',
+    outputs: [{ title: 'Read the essay', url: '/projects/unspoken-emotional-signalling/' }]
   }
 ];
 
