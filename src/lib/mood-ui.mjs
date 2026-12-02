@@ -2,7 +2,7 @@ import {calendar, comparisons, dayKey, dimensions, mean} from './mood.mjs';
 import {guestRequest} from './mood-guest.mjs';
 
 const params = new URLSearchParams(location.search);
-const guest = params.get('guest') === '1';
+const guest = params.get('guest') === '1' || (params.get('account') !== '1' && !params.has('signin'));
 
 const byId = id => document.getElementById(id);
 const list = selector => [...document.querySelectorAll(selector)];
@@ -330,7 +330,7 @@ byId('delete-account').onclick = () => {
   if (!confirm('Permanently delete your tracker, settings and every entry? Download an export first if you want to keep a copy.')) return;
   void action(async () => {
     await request('DELETE', null, '?account=true');
-    window.location.replace(guest ? '/mood/?guest=1&deleted=true' : '/mood/?deleted=true');
+    window.location.replace(guest ? '/mood/?deleted=true' : '/mood/?account=1&deleted=true');
   });
 };
 form.onsubmit = event => {
@@ -361,7 +361,7 @@ resetForm();
 async function initialise() {
   try {
     await load();
-    if (params.has('deleted') && guest) status.textContent = 'Guest entries were deleted from this browser.';
+    if (params.has('deleted') && guest) status.textContent = 'Entries were deleted from this browser.';
   } catch (error) {
     byId('signin').hidden = guest;
     byId('guest-notice').hidden = !guest;
@@ -372,7 +372,7 @@ async function initialise() {
       status.textContent = error.status ? error.message : 'The tracker is currently unavailable.';
     }
   }
-  if (params.has('signin') || params.has('deleted')) history.replaceState(null, '', guest ? '/mood/?guest=1' : '/mood/');
+  if (params.has('signin') || params.has('deleted')) history.replaceState(null, '', guest ? '/mood/' : '/mood/?account=1');
 }
 void initialise();
 window.addEventListener('pageshow', event => { if (event.persisted) window.location.reload(); });

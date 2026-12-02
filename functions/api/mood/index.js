@@ -59,7 +59,7 @@ async function signIn(request, env, url, db) {
     ? db.prepare('DELETE FROM mood_sessions WHERE expires <= ? OR token_hash = ?').bind(now, await digest(previous))
     : db.prepare('DELETE FROM mood_sessions WHERE expires <= ?').bind(now);
   await db.batch([cleanup, db.prepare('INSERT INTO mood_sessions VALUES (?, ?, ?)').bind(await digest(session), 'google:' + sub, now + sessionSeconds)]);
-  return redirect('/mood/', cookie(sessionCookie, session, sessionSeconds), cookie(stateCookie, '', 0));
+  return redirect('/mood/?account=1', cookie(sessionCookie, session, sessionSeconds), cookie(stateCookie, '', 0));
 }
 
 export async function onRequest({request, env}) {

@@ -19,10 +19,10 @@ import '../../styles/mood.css';
       <p id="mood-status" class="mood-status" role="status">Checking availability…</p>
       <p id="reflection-disclaimer">These are subjective ratings for personal reflection. This tool cannot provide diagnosis, psychological evaluation or professional care.</p>
       <section id="signin" class="mood-panel" hidden>
-        <h2 data-entry-heading>Choose how to use the tracker</h2>
+        <h2 data-entry-heading>Open your Google tracker</h2>
         <a class="mood-primary" href="/api/mood/login">Continue with Google</a>
-        <a class="mood-primary" href="/mood/?guest=1">Continue as guest</a>
-        <p>Use Google to sync entries across devices. Guest entries stay in this browser.</p>
+        <a class="mood-primary" href="/mood/">Use this browser</a>
+        <p>This option gives you access to entries you saved with Google.</p>
         <a class="mood-inline" href="#mood-privacy">Privacy notice</a>
       </section>
       <section id="opt-in" class="mood-panel" hidden>
@@ -31,7 +31,7 @@ import '../../styles/mood.css';
         <button class="mood-primary" id="start" type="button">Start my tracker</button>
         <button class="mood-inline" type="button" data-signout>Sign out</button>
       </section>
-      <p id="guest-notice" hidden><strong>Guest mode.</strong> Entries stay in this browser and can be seen by anyone using the same browser profile. Clearing site data can erase them. <a href="/mood/">Back to account options</a></p>
+      <p id="guest-notice" hidden><strong>Saved in this browser.</strong> Your entries stay on this browser profile. Clearing its site data can erase them. You can export a copy in Settings. <a href="/mood/?account=1">Open your Google tracker</a></p>
       <div id="workspace" hidden>
         <nav class="mood-tabs" aria-label="Mood & Reflection">
           <button type="button" data-view="checkin" aria-pressed="true">Check-in</button>
@@ -111,15 +111,15 @@ import '../../styles/mood.css';
             <h3>Your data</h3>
             <button id="export" type="button">Export entries as JSON</button>
             <button id="delete-account" type="button">Delete tracker and all entries</button>
-            <a id="open-guest" class="mood-inline" href="/mood/?guest=1">Use guest mode</a>
+            <a id="open-guest" class="mood-inline" href="/mood/">Use this browser</a>
             <button id="workspace-signout" class="mood-inline" type="button" data-signout>Sign out</button>
-            <a id="leave-guest" class="mood-inline" href="/mood/" hidden>Exit guest mode</a>
+            <a id="leave-guest" class="mood-inline" href="/mood/?account=1" hidden>Open Google tracker</a>
           </div>
         </section>
       </div>
       <details id="mood-privacy" class="mood-subsection">
         <summary>Privacy notice</summary>
-        <p><strong>Guest mode.</strong> Your entries and settings stay in this browser. The tracker sends no guest entries to the server. This browser profile can read them, and clearing site data can erase them. You can export or delete them in Settings. Guest entries stay separate from your Google account.</p>
+        <p><strong>Browser storage.</strong> Your entries and settings stay in this browser. The tracker sends no browser-only entries to the server. This browser profile can read them, and clearing site data can erase them. You can export or delete them in Settings. Guest entries stay separate from your Google account.</p>
         <p><strong>Google sign-in.</strong> Your tracker is linked to a Google account identifier. Mind Assembly stores your submitted ratings, context, optional text and preferences in Cloudflare D1. Google processes sign-in and receives no entry content. If your browser loads the site's typefaces, it also contacts Google Fonts.</p>
         <p>Access through the tracker is limited to your signed-in account. Reflections are readable by authorised Mind Assembly and Cloudflare administrators with database access. The tracker uses no end-to-end encryption. Mind Assembly does not use entries for advertising, community metrics, research or AI training, and sends no entries to AI services.</p>
         <p>Entries are kept until you delete them. Delete individual entries in History, or remove the entire tracker in Settings. Deletion removes the data from the active database and ends all tracker sessions.</p>
