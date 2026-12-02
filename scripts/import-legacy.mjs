@@ -2,6 +2,7 @@
 // Run from the ROOT of the existing GitHub repository after adding Astro files there.
 import fs from 'node:fs';
 import path from 'node:path';
+import { renderSiteHeader } from '../src/layouts/site-header.mjs';
 
 const cwd = process.cwd();
 const out = path.join(cwd, 'public');
@@ -16,7 +17,21 @@ let copied = 0;
 for (const file of pages) {
   const source = path.join(cwd, file);
   if (fs.existsSync(source) && fs.statSync(source).isFile()) {
-    fs.copyFileSync(source, path.join(out, file));
+    const destination = path.join(out, file);
+    if (file.endsWith('.html')) {
+      let html = fs.readFileSync(source, 'utf8');
+      if (/<header\b[\s\S]*?aria-label="Main navigation"[\s\S]*?<\/header>/.test(html)) {
+        const header = renderSiteHeader('/' + file);
+        html = html.replace(/<header\b[\s\S]*?<\/header>/, () => header);
+        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/site-header.css">\n<script src="/scripts/mobile-navigation.js" defer></script>\n</head>');
+        if (file === 'join.html') {
+          html = html.replace(/(<div class="announcement">[\s\S]*?<\/div>\s*<\/div>)\s*(<header class="ma-header">[\s\S]*?<\/header>)/, '$2\n$1');
+        }
+      }
+      fs.writeFileSync(destination, html);
+    } else {
+      fs.copyFileSync(source, destination);
+    }
     copied++;
   }
 }

@@ -1,0 +1,33 @@
+const links = [
+  ['/', 'Home'],
+  ['/about.html', 'About'],
+  ['/people.html', 'Our People'],
+  ['/events/', 'Events'],
+  ['/explore/', 'Library'],
+  ['/join.html', 'Get Involved'],
+  ['/mood/', 'Mood &amp; Reflection'],
+];
+
+export function renderSiteHeader(pathname) {
+  const normalized = pathname === '/index.html' ? '/' : pathname;
+  const nav = links.map(([href, label]) => {
+    const current = normalized === href;
+    const section = !current && href !== '/' &&
+      (href.endsWith('/') ? normalized.startsWith(href) :
+        href === '/people.html' && normalized.startsWith('/people/'));
+    const marker = current ? ' aria-current="page"' : section ? ' data-current-section' : '';
+    return `<a href="${href}"${marker}>${label}</a>`;
+  }).join('\n');
+  return `<header class="ma-header">
+    <div class="ma-header__inner">
+      <a class="ma-header__brand" href="/" aria-label="Mind Assembly homepage">
+        <img src="/assets/mind-assembly-icon.png" width="42" height="42" alt="" />
+        <span>MIND ASSEMBLY</span>
+      </a>
+      <button class="ma-header__toggle" type="button" data-menu-toggle aria-controls="ma-site-navigation" aria-expanded="false">Menu</button>
+      <nav class="ma-header__nav" id="ma-site-navigation" data-site-nav aria-label="Main navigation">
+        ${nav}
+      </nav>
+    </div>
+  </header>`;
+}

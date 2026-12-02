@@ -1,0 +1,76 @@
+.ma-header {
+  position: relative;
+  z-index: 20;
+  background: #f5f0e7;
+  color: #162638;
+  border-bottom: 1px solid #dcd2c5;
+}
+.ma-header .ma-header__inner {
+  width: min(1340px, calc(100% - 104px));
+  min-height: 91px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.ma-header .ma-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: inherit;
+  font: 600 19px/1.2 "Playfair Display", Georgia, serif;
+  letter-spacing: .21em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ma-header .ma-header__brand img { width: 42px; height: 42px; object-fit: contain; }
+.ma-header .ma-header__nav { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 34px); }
+.ma-header .ma-header__nav a {
+  color: inherit;
+  font: 500 14px/1.4 "DM Sans", Arial, sans-serif;
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ma-header .ma-header__nav a:hover,
+.ma-header .ma-header__nav a[aria-current],
+.ma-header .ma-header__nav a[data-current-section] { color: #963e23; border-color: currentColor; }
+.ma-header a:focus-visible, .ma-header button:focus-visible { outline: 2px solid #963e23; outline-offset: 4px; }
+.ma-header .ma-header__toggle { display: none; }
+
+@media (max-width: 1080px) {
+  .ma-header .ma-header__inner { width: calc(100% - 48px); }
+  .ma-header .ma-header__nav { gap: 14px; }
+}
+
+@media (max-width: 960px) {
+  .ma-header .ma-header__inner { width: calc(100% - 32px); min-height: 70px; gap: .75rem; }
+  .ma-header .ma-header__brand { font-size: 15px; letter-spacing: .1em; gap: 8px; }
+  .ma-header .ma-header__brand img { width: 32px; height: 32px; }
+  .ma-header .ma-header__toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 .75rem;
+    color: inherit;
+    background: transparent;
+    border: 1px solid #aa9e90;
+    font: 600 14px/1.4 "DM Sans", Arial, sans-serif;
+    cursor: pointer;
+  }
+  .ma-header .ma-header__nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: .5rem 1rem;
+    background: #f5f0e7;
+    border-bottom: 1px solid #dcd2c5;
+  }
+  .ma-header .ma-header__nav[data-open="true"] { display: flex; }
+  .ma-header .ma-header__nav a { display: flex; align-items: center; min-height: 44px; }
+}

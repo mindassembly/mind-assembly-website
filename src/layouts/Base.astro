@@ -1,7 +1,7 @@
 ---
 import '../styles/site.css';
+import { renderSiteHeader } from './site-header.mjs';
 const { title = 'Explore', description = 'A psychology library and research reading room.', active = 'Explore' } = Astro.props;
-const showMood = import.meta.env.PUBLIC_MOOD_LINK === 'true';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL('/assets/mind-assembly-logo.webp', Astro.site);
 ---
@@ -23,23 +23,12 @@ const socialImage = new URL('/assets/mind-assembly-logo.webp', Astro.site);
   <meta property="og:description" content={description} />
   <meta property="og:image" content={socialImage} />
   <meta property="og:type" content={Astro.url.pathname.startsWith('/library/') || Astro.url.pathname.startsWith('/research/') ? 'article' : 'website'} />
+  <link rel="stylesheet" href="/assets/site-header.css" />
   <slot name="head" />
 </head>
 <body>
   <a class="screenreader" href="#main">Skip to main content</a>
-  <header class="site-header">
-    <div class="site-wrap site-navline">
-      <a class="site-logo" href="/index.html" aria-label="Mind Assembly homepage">
-        <img src="/assets/mind-assembly-icon.png" alt="" class="site-logo-mark" />
-<span>MIND ASSEMBLY</span>
-      </a>
-      <button class="nav-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false">☰ Menu</button>
-      <nav class="site-nav" id="site-nav" data-site-nav aria-label="Main navigation">
-        <a href="/index.html">Home</a><a href="/about.html">About</a><a href="/people.html">Our People</a><a href="/events/">Events</a><a href="/explore/" aria-current={active==='Explore'?'page':undefined}>Library</a><a href="/join.html">Get Involved</a>
-        {showMood && <a href="/mood/" aria-current={Astro.url.pathname === '/mood/' ? 'page' : undefined}>Mood &amp; Reflection</a>}
-      </nav>
-    </div>
-  </header>
+  <Fragment set:html={renderSiteHeader(Astro.url.pathname)} />
   <slot />
   <footer class="library-footer">
     <div class="site-wrap">
