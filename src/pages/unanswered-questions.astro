@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 
 const title = 'The Unanswered Questions Project';
+const questionForm = 'https://docs.google.com/forms/d/e/1FAIpQLSfyhHFLrPUK3D8l3hltvSPqlzSte8_LXNxWU0HCWZZ23CIkPg/viewform?usp=pp_url&entry.442451131=Write%20or%20create%20something';
 const questionEmail = 'mailto:mindassembly2026@gmail.com?subject=The%20Unanswered%20Questions%20Project&body=My%20question%3A%20';
 ---
 <Base title={title} description="Explore a psychology question and write a blog post or short research brief with Mind Assembly." active="Projects">
@@ -26,7 +27,11 @@ const questionEmail = 'mailto:mindassembly2026@gmail.com?subject=The%20Unanswere
         <h2 id="contribute">Share the question you’d like to explore</h2>
         <p>Pick one question you’re curious about. With Mind Assembly, you’ll explore what researchers have found, where they disagree, and what remains unanswered. You can turn your question into a <strong>blog post</strong> or a <strong>short research brief</strong> for the Mind Assembly website.</p>
         <p>A single sentence is enough to start.</p>
-        <a class="submit" href={questionEmail}>Email us your question</a>
+        <div class="submission-options">
+          <a class="submit" href={questionForm}>Send a question without signing in</a>
+          <a class="email" href={questionEmail}>Email us your question</a>
+        </div>
+        <p class="form-help">In the form, add your question in the last field. You can use a nickname and leave your contact details blank.</p>
       </section>
     </div>
   </main>
@@ -43,6 +48,9 @@ const questionEmail = 'mailto:mindassembly2026@gmail.com?subject=The%20Unanswere
   ul { list-style: none; padding: 0; margin: 0; }
   li { padding: 1rem 0; border-top: 1px solid var(--line); font: 500 1.2rem/1.5 var(--serif); }
   .contribute { padding: clamp(1.25rem, 4vw, 2.5rem); background: var(--paper); border: 1px solid var(--line); }
+  .submission-options { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
+  .email { color: #843b22; font-weight: 700; text-underline-offset: .2em; }
+  .form-help { margin: .75rem 0 0; font-size: .95rem; }
   .submit { display: inline-flex; align-items: center; min-height: 44px; padding: .65rem 1rem; background: var(--ink); color: white; font-weight: 700; text-decoration: none; }
   .submit:hover { background: #843b22; }
   a:focus-visible { outline: 2px solid #843b22; outline-offset: 4px; }
