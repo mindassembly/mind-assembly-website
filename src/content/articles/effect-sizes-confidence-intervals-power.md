@@ -1,10 +1,10 @@
 ---
-title: "Effect sizes, confidence intervals and statistical power"
+title: "Effect sizes, confidence intervals and statistical power in psychology"
 section: library
 category: Research methods
 level: Foundation
 minutes: 4
-excerpt: "Read an estimate for its magnitude and precision, then ask what the study was designed to detect."
+excerpt: "Learn to interpret effect magnitude, precision and statistical power when reading psychology research."
 reviewStatus: Editorial sample — requires human review
 sources:
 - label: "Greenland et al. (2016) — Statistical tests, P values, confidence intervals, and power"

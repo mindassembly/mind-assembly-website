@@ -1,11 +1,11 @@
 ---
-title: A questionnaire can be reliable and still miss the point
+title: "Reliability vs validity in psychological questionnaires"
 section: library
 category: Research methods
 level: Methods
 minutes: 7
 featured: false
-excerpt: Reliability, validity, content coverage and population fit are different questions about a scale.
+excerpt: "Understand how reliability, validity, content coverage and population fit differ when evaluating a psychological questionnaire."
 reviewStatus: Editorial sample — requires human review
 sources:
 - label: COSMIN guideline, version 2.0

@@ -1,10 +1,10 @@
 ---
-title: "P-hacking, publication bias and preregistration"
+title: "P-hacking, publication bias and preregistration in psychology"
 section: library
 category: Research methods
 level: Foundation
 minutes: 4
-excerpt: "How selective analysis and selective publication can make the evidence look stronger, and what a time-stamped plan can clarify."
+excerpt: "Understand how selective analyses and publication bias influence research evidence, and what preregistration can and cannot address."
 reviewStatus: Editorial sample — requires human review
 sources:
 - label: "Simmons, Nelson, & Simonsohn (2011) — False-positive psychology"

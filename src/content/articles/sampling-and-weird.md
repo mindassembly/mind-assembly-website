@@ -1,10 +1,10 @@
 ---
-title: "Sampling and the WEIRD problem"
+title: "WEIRD samples in psychology: why sampling matters"
 section: library
 category: Research methods
 level: Foundation
 minutes: 3
-excerpt: "Who took part, who was missing, and how far can the findings travel?"
+excerpt: "What WEIRD means in psychology, who is underrepresented in research samples, and why generalising findings requires caution."
 reviewStatus: Editorial sample — requires human review
 sources:
 - label: "Henrich, Heine, & Norenzayan (2010) — The weirdest people in the world?"

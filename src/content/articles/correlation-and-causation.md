@@ -1,11 +1,11 @@
 ---
-title: Why an association is not an explanation
+title: "Correlation and causation in psychology: why association is not explanation"
 section: research
 category: Research methods
 level: Research perspective
 minutes: 6
 featured: false
-excerpt: Confounding, reverse direction and design choices change what can reasonably be concluded.
+excerpt: "Learn how confounding, reverse causation and study design affect whether psychological research supports a causal conclusion."
 reviewStatus: Editorial sample — requires human review
 sources:
 - label: OpenStax — Approaches to Research

@@ -23,6 +23,10 @@ const socialImage = new URL('/assets/mind-assembly-logo.webp', Astro.site);
   <meta property="og:description" content={description} />
   <meta property="og:image" content={socialImage} />
   <meta property="og:type" content={Astro.url.pathname.startsWith('/library/') || Astro.url.pathname.startsWith('/research/') ? 'article' : 'website'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={`${title} — Mind Assembly`} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={socialImage} />
   <link rel="stylesheet" href="/assets/site-header.css" />
   <slot name="head" />
 </head>

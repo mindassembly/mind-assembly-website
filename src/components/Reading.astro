@@ -12,6 +12,8 @@ const structuredData = {
   '@type': 'Article',
   headline: article.data.title,
   description: article.data.excerpt,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  publisher: { '@type': 'Organization', name: 'Mind Assembly', url: Astro.site?.href },
   ...(author && { author: { '@type': 'Person', name: author } }),
   ...(published && { datePublished: published.toISOString() }),
   ...(updated && { dateModified: updated.toISOString() })

@@ -7,7 +7,7 @@ const articles = all.sort((a, b) => Number(b.data.featured) - Number(a.data.feat
 const categoryCounts = Object.fromEntries(subjects.map(s=>[s, articles.filter(a=>a.data.category === s).length]));
 const route = (a) => `/${a.data.section}/${a.id}/`;
 ---
-<Base active="Explore" title="The Psychology Library" description="Psychology learning articles and research perspectives, arranged by subject and linked to sources.">
+<Base active="Explore" title="Psychology Library: Research Methods, Theories & Studies" description="Explore psychology concepts, classic studies and research methods with source-linked readings for psychology students and curious readers.">
   <main id="main">
     <section class="explore-hero">
       <div class="site-wrap hero-inner">

@@ -1,10 +1,10 @@
 ---
-title: "How to read a methods section"
+title: "How to read a psychology research methods section"
 section: library
 category: Research methods
 level: Foundation
 minutes: 4
-excerpt: "Follow the path from the research question to the actual sample, measures, procedure and analysis."
+excerpt: "A student-friendly guide to assessing the research question, sample, measures, procedure and analysis in a psychology paper."
 reviewStatus: Editorial sample — requires human review
 sources:
 - label: "Appelbaum et al. (2018) — APA reporting standards for quantitative research"
