@@ -22,11 +22,16 @@ async function setup() {
     token = value;
     button.disabled = sending || !token;
   };
+  status.textContent = 'Loading spam verification…';
+  const verificationTimer = setTimeout(() => {
+    if (!token && !sending) status.textContent = 'Spam verification is taking longer than expected. Please refresh if it does not finish.';
+  }, 15000);
   const widget = window.turnstile.render('#ear-turnstile', {
     sitekey: siteKey,
     size: 'flexible',
+    appearance: 'always',
     action: 'ear_request',
-    callback: setToken,
+    callback: value => { clearTimeout(verificationTimer); setToken(value); status.textContent = ''; },
     'expired-callback': () => setToken(),
     'error-callback': () => {
       setToken();
@@ -47,13 +52,14 @@ async function setup() {
         signal: AbortSignal.timeout(12000),
       });
       const result = await response.json();
-      if (!response.ok || result.saved !== true) {
+      if (!response.ok || result.saved !== true || result.receipt !== id) {
         status.textContent = result.error || 'Your request could not be saved. Please try again.';
         return;
       }
+      const receipt = id;
       form.reset();
       id = crypto.randomUUID();
-      status.textContent = 'Request received. Look for a reply at the email address you entered.';
+      status.textContent = `Request received. Reference: ${receipt}. Look for a reply at the email address you entered.`;
     } catch {
       status.textContent = 'We could not confirm your request was saved. Please try again.';
     } finally {

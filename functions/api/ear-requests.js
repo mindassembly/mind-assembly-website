@@ -82,7 +82,12 @@ export async function onRequestPost({ request, env }) {
     const saved = await env.ENQUIRIES_DB.prepare(
       'INSERT INTO ear_requests (id, nickname, reply_email, format, consent_version) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING'
     ).bind(id, name || null, email, format, 'ear-v1').run();
-    return saved.success ? json({ saved: true }, 201) : json({ error: unavailable }, 503);
+    if (!saved.success) return json({ error: unavailable }, 503);
+    const confirmed = await env.ENQUIRIES_DB.prepare(
+      'SELECT id FROM ear_requests WHERE id = ? AND reply_email = ? AND format = ?'
+    ).bind(id, email, format).first();
+    if (!confirmed || confirmed.id !== id) return json({ error: 'Your request could not be confirmed. Please try again.' }, 503);
+    return json({ saved: true, receipt: id }, 201);
   } catch {
     return json({ error: unavailable }, 503);
   }
