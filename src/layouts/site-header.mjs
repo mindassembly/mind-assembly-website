@@ -27,10 +27,19 @@ export function renderSiteHeader(pathname) {
         <img src="/assets/mind-assembly-icon.png" width="42" height="42" alt="" />
         <span>MIND ASSEMBLY</span>
       </a>
+      <a class="ma-search-trigger" href="/explore/" data-search-open>Search</a>
       <button class="ma-header__toggle" type="button" data-menu-toggle aria-controls="ma-site-navigation" aria-expanded="false">Menu</button>
       <nav class="ma-header__nav" id="ma-site-navigation" data-site-nav aria-label="Main navigation">
         ${nav}
       </nav>
     </div>
-  </header>`;
+  </header>
+  <dialog class="ma-search-dialog" id="ma-search-dialog" aria-labelledby="ma-search-title">
+    <div class="ma-dialog-head"><h2 id="ma-search-title">Search the library</h2><button type="button" data-search-close>Close</button></div>
+    <label for="ma-search-input">Search articles</label>
+    <input id="ma-search-input" type="search" autocomplete="off" placeholder="Title, topic or keyword">
+    <p id="ma-search-count" role="status" aria-live="polite"></p>
+    <ul id="ma-search-results"></ul>
+    <a href="/explore/">Browse the full library</a>
+  </dialog>`;
 }

@@ -17,6 +17,7 @@ const articles = defineCollection({
     published: z.coerce.date().optional(),
     updated: z.coerce.date().optional(),
     excerpt: z.string(),
+    tags: z.array(z.string()).optional(),
     reviewStatus: z.string(),
     sources: z.array(z.object({ label: z.string(), url: z.string().url() }))
   })

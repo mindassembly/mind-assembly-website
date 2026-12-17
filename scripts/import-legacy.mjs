@@ -23,7 +23,7 @@ for (const file of pages) {
       if (/<header\b[\s\S]*?aria-label="Main navigation"[\s\S]*?<\/header>/.test(html)) {
         const header = renderSiteHeader('/' + file);
         html = html.replace(/<header\b[\s\S]*?<\/header>/, () => header);
-        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/site-header.css">\n<script src="/scripts/mobile-navigation.js" defer></script>\n</head>');
+        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/site-header.css">\n<script src="/scripts/mobile-navigation.js" defer></script><script src="/scripts/library-search.js" defer></script>\n</head>');
         if (file === 'join.html') {
           html = html.replace(/(<div class="announcement">[\s\S]*?<\/div>\s*<\/div>)\s*(<header class="ma-header">[\s\S]*?<\/header>)/, '$2\n$1');
         }
