@@ -25,7 +25,7 @@ const route = a => `/${a.data.section}/${a.id}/`;
   <main id="main">
     <progress class="reading-progress" id="reading-progress" max="100" value="0" aria-label="Reading progress" hidden></progress>
     <header class="article-hero"><div class="site-wrap"><a href="/explore/" class="article-breadcrumb">← Back to Explore</a><div class="mini-rule" style="margin-top:31px">{article.data.section==='library'?'PSYCHOLOGY LIBRARY':'RESEARCH & PERSPECTIVES'} / {article.data.category}</div><h1>{article.data.title}</h1><p class="article-summary">{subtitle ?? article.data.excerpt}</p><div class="article-meta"><span>{article.data.level}</span><span>{article.data.minutes} minute read</span>{author && <span>By {author}</span>}
-      {article.data.sources.length > 0 && <a href="#sources-title">{article.data.sources.length} sources</a>}
+      <button type="button" data-save-reading={route(article)} data-save-title={article.data.title} aria-pressed="false" hidden>Save</button>{article.data.sources.length > 0 && <a href="#sources-title">{article.data.sources.length} sources</a>}
       {reviewer && <span>Reviewed by {reviewer}</span>}
       {published && <time datetime={published.toISOString()}>Published {dateLabel(published)}</time>}
       {updated && <time datetime={updated.toISOString()}>Updated {dateLabel(updated)}</time>}

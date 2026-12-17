@@ -50,7 +50,7 @@ const socialImage = new URL('/assets/mind-assembly-logo.webp', Astro.site);
     </div>
   </footer>
   <script src="/scripts/mobile-navigation.js" defer></script>
-  <script src="/scripts/library-search.js" defer></script>
+  <script src="/scripts/library-search.js" defer></script><script src="/scripts/saved-readings.js" defer></script>
   {Astro.url.pathname !== '/mood/' && <script is:inline>document.querySelectorAll('#year').forEach(y=>y.textContent=new Date().getFullYear());</script>}
 </body>
 </html>

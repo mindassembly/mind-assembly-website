@@ -20,6 +20,7 @@ export function renderSiteHeader(pathname) {
       <div class="ma-header__menu">${links.map(renderLink).join('\n')}</div>
     </details>`),
     renderLink(['/join.html', 'Get Involved']),
+    '<button type="button" class="ma-saved-trigger" data-saved-open hidden>Saved</button>',
   ].join('\n');
   return `<header class="ma-header">
     <div class="ma-header__inner">
@@ -41,5 +42,12 @@ export function renderSiteHeader(pathname) {
     <p id="ma-search-count" role="status" aria-live="polite"></p>
     <ul id="ma-search-results"></ul>
     <a href="/explore/">Browse the full library</a>
+  </dialog>
+  <dialog class="ma-search-dialog" id="ma-saved-dialog" aria-labelledby="ma-saved-title">
+    <div class="ma-dialog-head"><h2 id="ma-saved-title">Saved readings</h2><button type="button" data-saved-close>Close</button></div>
+    <p>Saved on this device only.</p>
+    <p role="status" id="ma-saved-status"></p>
+    <ul id="ma-saved-list"></ul>
+    <button type="button" data-saved-clear>Clear all</button>
   </dialog>`;
 }
