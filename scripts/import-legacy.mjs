@@ -75,3 +75,28 @@ if (!existing.includes('/explore.html')) {
   fs.writeFileSync(redirects, existing.replace(/\s*$/, '\n') + '/explore.html /explore/ 301\n');
 }
 console.log(`Legacy pages imported (${copied} source entries); the published homepage stays the current one.`);
+
+// Generate homepage counts and latest dated Library entry from repository content.
+// Dates are optional; no date is inferred from file order or modification time.
+const articleFiles = fs.readdirSync(path.join(cwd, 'src/content/articles')).filter(name => name.endsWith('.md'));
+const libraryEntries = articleFiles.map(name => {
+  const source = fs.readFileSync(path.join(cwd, 'src/content/articles', name), 'utf8');
+  const front = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const fields = Object.fromEntries((front?.[1] || '').split(/\r?\n/).flatMap(line => {
+    const match = /^(title|section|published|updated):\s*(.+)$/.exec(line);
+    if (!match) return [];
+    return [[match[1], match[2].replace(/^(['"])(.*)\1$/, '$2')]];
+  }));
+  return { id: name.slice(0, -3), ...fields };
+});
+const dated = libraryEntries.filter(a => a.section === 'library' && (a.published || a.updated))
+  .map(a => ({...a, date: new Date(a.published || a.updated)}))
+  .filter(a => Number.isFinite(a.date.valueOf())).sort((a,b) => b.date - a.date);
+const latest = dated[0];
+const latestMarkup = latest
+  ? `<small><strong>Latest Library article</strong> · <time datetime="${latest.date.toISOString().slice(0,10)}">${latest.date.toLocaleDateString('en-GB',{dateStyle:'medium',timeZone:'UTC'})}</time> · <a href="/library/${encodeURIComponent(latest.id)}/">${escapeHtml(latest.title)}</a></small><br />`
+  : '';
+const home = path.join(out, 'index.html');
+fs.writeFileSync(home, fs.readFileSync(home, 'utf8')
+  .replace('<!-- HOME_COUNTS -->', `<a href="/people.html">${members.length} members</a> · <a href="/explore/">${libraryEntries.length} library entries</a>`)
+  .replace('<!-- HOME_LATEST -->', latestMarkup));
