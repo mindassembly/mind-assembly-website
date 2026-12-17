@@ -48,7 +48,7 @@ import '../../styles/mood.css';
               {dimensions.map(([key, name, description, low, midpoint, high]) => (
                 <div class="mood-rating">
                   <div class="mood-rating-heading"><label for={key}>{name}</label><output id={key + '-value'} for={key}>Unanswered</output></div>
-                  <p id={key + '-description'}>{description}</p>
+                  <p id={key + '-description'}>{key === "mood" ? "How are you feeling today?" : description}</p>
                   <input type="range" min="0" max="10" id={key} data-rating={key} aria-describedby={key + '-description ' + key + '-anchors'} aria-valuetext="Unanswered" />
                   <div class="mood-anchors" id={key + '-anchors'}><span>0 · {low}</span><span>5 · {midpoint}</span><span>10 · {high}</span></div>
                   <button type="button" class="mood-midpoint" data-midpoint={key}>Record 5</button>
