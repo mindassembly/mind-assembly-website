@@ -651,3 +651,12 @@ main > .site-wrap article h3 {
   font-style: italic;
   color: var(--ma-ink-soft);
 }
+
+/* Legacy homepage link specificity must not override button contrast. */
+.editorial-home .mn-btn--primary,
+.editorial-home .mn-btn--ghost:hover { color: var(--ma-paper); }
+.editorial-home .mn-btn--ghost,
+.editorial-home .mn-btn--light { color: var(--ma-ink); }
+.editorial-home .mn-btn--primary:hover,
+.editorial-home .mn-btn--light:hover { color: #fff; }
+.editorial-home .mn-btn--ghost:hover { color: var(--ma-paper); }
