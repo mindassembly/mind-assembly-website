@@ -90,6 +90,7 @@ console.log(`Legacy pages imported (${copied} source entries); Dialogue masthead
 
 // Generate homepage counts and latest dated Library entry from repository content.
 const articleFiles = fs.readdirSync(path.join(cwd, 'src/content/articles')).filter(name => name.endsWith('.md'));
+const interactiveStudios = ['power-studio', 'correlation-studio', 'stroop-studio'];
 const libraryEntries = articleFiles.map(name => {
   const source = fs.readFileSync(path.join(cwd, 'src/content/articles', name), 'utf8');
   const front = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -109,5 +110,5 @@ const latestMarkup = latest
   : '';
 const home = path.join(out, 'index.html');
 fs.writeFileSync(home, fs.readFileSync(home, 'utf8')
-  .replace('<!-- HOME_COUNTS -->', `<a href="/people.html">${members.length} members</a> · <a href="/explore/">${libraryEntries.length} library entries</a> · <a href="/studios/">3 interactive studios</a>`)
+  .replace('<!-- HOME_COUNTS -->', `<a href="/people.html">${members.length} members</a> · <a href="/explore/">${libraryEntries.length} library entries</a> · <a href="/studios/">${interactiveStudios.length} interactive ${interactiveStudios.length === 1 ? 'studio' : 'studios'}</a>`)
   .replace('<!-- HOME_LATEST -->', latestMarkup));

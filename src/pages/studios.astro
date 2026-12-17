@@ -60,7 +60,8 @@ import Base from '../layouts/Base.astro';
               <div><b id="pwr-beta">—</b><span>Missed effect risk (β)</span></div>
               <div><b id="pwr-overlap">—</b><span>Distribution overlap</span></div>
             </div>
-            <p class="studio-insight" id="pwr-insight" role="status"></p>
+            <p class="studio-insight" id="pwr-insight" role="status" aria-live="polite"></p>
+            <p class="studio-meta-small">Note: uses a normal approximation to the two-sample <em>t</em>-test; exact <em>t</em>-based power is slightly lower at small <em>n</em>.</p>
           </div>
         </div>
         <p class="studio-footnote">Illustrative normal approximation for two independent, equally sized groups; not a substitute for an exact power analysis. Related reading: <a href="/library/effect-sizes-confidence-intervals-power/">Effect sizes, confidence intervals &amp; power →</a></p>
@@ -81,6 +82,7 @@ import Base from '../layouts/Base.astro';
           <button type="button" class="mini-btn" data-corr-preset="confound" aria-pressed="false">Ice cream &amp; sunburn (confounded)</button>
           <button type="button" class="mini-btn" data-corr-preset="null" aria-pressed="false">Pure noise (null)</button>
           <button type="button" class="mini-btn" data-corr-preset="outlier" aria-pressed="false">One-outlier illusion</button>
+          <button type="button" class="mini-btn" id="corr-confound-toggle" aria-pressed="false" hidden>Colour by season (3rd variable)</button>
           <button type="button" class="mini-btn" id="corr-reset">Reset points</button>
         </div>
 
@@ -94,8 +96,15 @@ import Base from '../layouts/Base.astro';
               <div><b id="corr-r">0.00</b><span>Pearson r</span></div>
               <div><b id="corr-r2">0%</b><span>Shared variance (r²)</span></div>
             </div>
-            <p class="studio-insight" id="corr-insight" role="status"></p>
+            <p class="studio-insight" id="corr-insight" role="status" aria-live="polite"></p>
             <p class="studio-meta-small">Observations: <strong id="corr-count">0</strong> · Slope: <strong id="corr-slope">0.00</strong></p>
+            <div class="corr-add-row" aria-label="Add observation using keyboard">
+              <label class="ctrl-inline"><span>X</span><input id="corr-x" type="number" min="0.2" max="9.8" step="0.2" value="5.0" /></label>
+              <label class="ctrl-inline"><span>Y</span><input id="corr-y" type="number" min="0.2" max="9.8" step="0.2" value="5.0" /></label>
+              <button type="button" class="mini-btn" id="corr-add-pt">Add point</button>
+              <button type="button" class="mini-btn" id="corr-remove-pt">Remove last</button>
+            </div>
+            <p id="corr-sr-summary" class="dl-sr-only" aria-live="polite"></p>
           </div>
         </div>
         <p class="studio-footnote">Related reading: <a href="/research/correlation-and-causation/">Correlation and causation →</a></p>
@@ -108,7 +117,7 @@ import Base from '../layouts/Base.astro';
             <span class="mini-rule" style="color:var(--accent)">STUDIO 03 / COGNITION</span>
             <h2 id="stroop-heading">Stroop Interference Mini-Demo</h2>
           </div>
-          <p class="studio-desc">Select the <strong>ink colour</strong> — not the word it spells. This 8-trial educational demo illustrates why automatic reading competes with controlled attention. Not a clinical or diagnostic test.</p>
+          <p class="studio-desc">Select the <strong>ink colour</strong> — not the word it spells. This 8-trial educational demo (4 congruent, 4 incongruent — illustrative only) shows why automatic reading competes with controlled attention. Because colour perception varies (including colour-vision deficiency), results reflect visual timing rather than ability. Not a clinical or diagnostic test.</p>
         </div>
 
         <div class="stroop-stage" id="stroop-stage">
@@ -118,7 +127,8 @@ import Base from '../layouts/Base.astro';
 
           <div id="stroop-run" hidden>
             <div class="stroop-progress">Trial <strong id="stroop-idx">1</strong> of 8</div>
-            <div class="stroop-word" id="stroop-word" aria-live="polite">BLUE</div>
+            <div class="stroop-word" id="stroop-word">BLUE</div>
+            <p id="stroop-sr-status" class="dl-sr-only" aria-live="polite"></p>
             <div class="stroop-buttons">
               <button type="button" class="stroop-btn" data-color="red" style="--c:#B83227">Red (1)</button>
               <button type="button" class="stroop-btn" data-color="blue" style="--c:#254E7A">Blue (2)</button>
@@ -170,12 +180,12 @@ import Base from '../layouts/Base.astro';
   .studio-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.9fr); gap: 24px; align-items: start; }
   .studio-canvas-wrap { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
   .studio-canvas-wrap canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: #FFFFFF; cursor: crosshair; }
-  .canvas-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font: 500 11px/1 var(--mono); color: var(--muted); }
+  .canvas-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font: 500 14px/1 var(--mono); color: var(--muted); }
   .canvas-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-  .canvas-hint { margin: 8px 0 0; font: 400 11.5px/1.3 var(--mono); color: var(--muted); }
+  .canvas-hint { margin: 8px 0 0; font: 400 14px/1.3 var(--mono); color: var(--muted); }
 
   .studio-controls { display: grid; gap: 14px; }
-  .ctrl { display: grid; gap: 6px; font: 500 13px/1.3 var(--sans); color: var(--ink); }
+  .ctrl { display: grid; gap: 6px; font: 500 14px/1.3 var(--sans); color: var(--ink); }
   .ctrl input[type="range"] { width: 100%; accent-color: var(--cerulean); min-height: 32px; }
   .ctrl select { min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(20, 33, 46, 0.22); background: var(--bg); }
 
@@ -183,16 +193,19 @@ import Base from '../layouts/Base.astro';
   .studio-readout--two { grid-template-columns: repeat(2, 1fr); }
   .studio-readout > div { padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
   .studio-readout b { display: block; font: 600 22px/1 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }
-  .studio-readout span { display: block; font: 500 10px/1.3 var(--mono); color: var(--muted); text-transform: uppercase; margin-top: 5px; }
+  .studio-readout span { display: block; font: 500 14px/1.3 var(--mono); color: var(--muted); text-transform: uppercase; margin-top: 5px; }
 
-  .studio-insight { margin: 0; padding: 12px 14px; border-left: 3px solid var(--cerulean); background: var(--cerulean-soft); border-radius: 0 8px 8px 0; font-size: 13.5px; line-height: 1.55; color: var(--ink); }
-  .studio-meta-small { margin: 0; font: 500 12px/1 var(--mono); color: var(--muted); }
-  .studio-footnote { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line-soft); font-size: 13px; color: var(--muted); }
+  .studio-insight { margin: 0; padding: 12px 14px; border-left: 3px solid var(--cerulean); background: var(--cerulean-soft); border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.55; color: var(--ink); }
+  .corr-add-row { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+  .ctrl-inline { display: grid; gap: 4px; font: 500 14px/1 var(--mono); color: var(--muted); }
+  .ctrl-inline input { width: 76px; min-height: 44px; padding: 0 8px; border: 1px solid rgba(20, 33, 46, 0.22); border-radius: 8px; background: var(--bg); font: 500 14px/1 var(--mono); color: var(--ink); }
+  .studio-meta-small { margin: 0; font: 500 14px/1 var(--mono); color: var(--muted); }
+  .studio-footnote { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line-soft); font-size: 14px; color: var(--muted); }
   .studio-footnote a { color: var(--accent); font-weight: 600; text-decoration: none; }
 
   /* Stroop */
   .stroop-stage { padding: 28px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; text-align: center; }
-  .stroop-progress { font: 500 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+  .stroop-progress { font: 500 14px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
   .stroop-word { font: 700 clamp(44px, 7vw, 72px)/1.1 var(--sans); letter-spacing: 0.04em; margin: 12px 0 28px; }
   .stroop-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .stroop-btn {
@@ -201,7 +214,7 @@ import Base from '../layouts/Base.astro';
   }
   .stroop-btn:hover { background: var(--c); color: #FFFFFF; }
   .stroop-bars { display: grid; gap: 12px; max-width: 520px; margin: 0 auto 18px; text-align: left; }
-  .sbar { display: grid; grid-template-columns: 140px 1fr 70px; gap: 12px; align-items: center; font: 500 12.5px/1 var(--mono); }
+  .sbar { display: grid; grid-template-columns: 140px 1fr 70px; gap: 12px; align-items: center; font: 500 14px/1 var(--mono); }
   .sbar div { height: 14px; background: rgba(20, 33, 46, 0.09); border-radius: 999px; overflow: hidden; }
   .sbar i { display: block; height: 100%; width: 0%; background: var(--sage); border-radius: 999px; transition: width 0.3s ease; }
 

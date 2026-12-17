@@ -56,13 +56,13 @@ export function renderDialogueOverlays() {
     <div class="dl-cmd-bg" data-cmd-backdrop></div>
     <div class="dl-cmd-box">
       <div class="dl-cmd-head">
-        <label id="dl-cmd-label" class="screenreader" for="dl-cmd-input">Search Mind Assembly</label>
+        <label id="dl-cmd-label" class="dl-sr-only" for="dl-cmd-input">Search Mind Assembly</label>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="dl-cmd-input" class="dl-cmd-input" data-cmd-input type="search" autocomplete="off" placeholder="Search concepts, studios, members, or pages (typos OK)…" />
+        <input id="dl-cmd-input" class="dl-cmd-input" data-cmd-input type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dl-cmd-results" autocomplete="off" placeholder="Search concepts, studios, members, or pages (typos OK)…" />
         <button type="button" class="dl-esc" data-cmd-close aria-label="Close search">ESC</button>
       </div>
       <div class="dl-cmd-status" data-cmd-status role="status" aria-live="polite">QUICK JUMP</div>
-      <ul class="dl-cmd-results" data-cmd-results role="listbox"></ul>
+      <ul id="dl-cmd-results" class="dl-cmd-results" data-cmd-results role="listbox" aria-label="Search results"></ul>
       <div class="dl-cmd-foot">
         <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
         <span><kbd>↵</kbd> open</span>
@@ -70,7 +70,7 @@ export function renderDialogueOverlays() {
       </div>
     </div>
   </div>
-  <aside class="dl-col" data-col-drawer role="dialog" aria-modal="true" aria-labelledby="dl-col-title" hidden>
+  <div class="dl-col" data-col-drawer role="dialog" aria-modal="true" aria-labelledby="dl-col-title" hidden>
     <div class="dl-col-bg" data-col-backdrop></div>
     <div class="dl-col-panel">
       <div class="dl-col-head">
@@ -91,5 +91,5 @@ export function renderDialogueOverlays() {
         <button type="button" class="dl-btn dl-btn--quiet" data-col-clear>Clear all</button>
       </div>
     </div>
-  </aside>`;
+  </div>`;
 }

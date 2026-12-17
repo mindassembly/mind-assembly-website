@@ -41,8 +41,10 @@
         text: card.dataset.search || ''
       });
     }
+    const q = query.toLocaleLowerCase();
     const hay = `${card.dataset.title} ${card.dataset.category} ${card.dataset.search}`.toLocaleLowerCase();
-    return hay.includes(query.toLocaleLowerCase()) ? 1 : 0;
+    if (q.length < 3) return hay.split(/[^a-z0-9]+/).some(w => w.startsWith(q)) ? 1 : 0;
+    return hay.includes(q) ? 1 : 0;
   }
 
   function syncUrl() {

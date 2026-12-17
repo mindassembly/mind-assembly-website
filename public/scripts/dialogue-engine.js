@@ -12,6 +12,8 @@
   function activateOverlay(overlay) {
     if (activeOverlay === overlay) return;
     if (activeOverlay) {
+      activeOverlay.querySelector('[data-cmd-input]')?.setAttribute('aria-expanded', 'false');
+      activeOverlay.querySelector('[data-cmd-input]')?.removeAttribute('aria-activedescendant');
       activeOverlay.hidden = true;
       activeOverlay.removeAttribute('data-open');
     } else overlayOpener = document.activeElement;
@@ -100,40 +102,89 @@
     const title = String(fields.title || '').toLocaleLowerCase();
     const cat = String(fields.category || '').toLocaleLowerCase();
     const body = String(fields.text || '').toLocaleLowerCase();
-    const all = `${title} ${cat} ${body}`;
+    const type = String(fields.type || '').toLocaleLowerCase();
+    const url = String(fields.url || '').toLocaleLowerCase();
+    const all = `${title} ${cat} ${type} ${body}`;
+
+    const tokenize = s => s.split(/[^a-z0-9]+/).filter(Boolean);
+    const titleWords = tokenize(title);
+    const catWords = tokenize(cat);
+    const allWords = tokenize(all);
+    const qTokens = tokenize(q);
+    if (!qTokens.length) return 0;
 
     let score = 0;
-    if (title === q) score += 120;
-    else if (title.includes(q)) score += 60;
-    else if (cat.includes(q)) score += 35;
-    else if (all.includes(q)) score += 20;
+    if (title === q) score += 160;
+    else if (titleWords[0] === q) score += 95;
+    else if (title.includes(q) && q.length >= 3) score += 55;
+    else if (cat.includes(q) && q.length >= 3) score += 30;
+    else if (all.includes(q) && q.length >= 3) score += 16;
 
-    const qTokens = q.split(/\s+/).filter(Boolean);
-    const words = all.split(/[^a-z0-9]+/).filter(w => w.length >= 2);
+    // Normalize hyphenated terms like "p-hacking" vs "p hacking"
+    if (qTokens.length > 1) {
+      const joined = qTokens.join('');
+      const hyphened = qTokens.join('-');
+      if (title.includes(hyphened) || title.includes(joined)) score += 50;
+      else if (all.includes(hyphened) || all.includes(joined)) score += 20;
+    }
+
+    // Boost exact primary destination matches (e.g. "ear" -> /ear/, "stroop" -> /studios/)
+    if (url === `/${q}/` || url === `/${q}.html` || url.endsWith(`/${q}/`)) score += 120;
+    if (type.includes('studio') && titleWords.some(w => w.startsWith(q) && q.length >= 3)) score += 60;
+    if (type.includes('studio') && allWords.includes(q) && q.length >= 3) score += 45;
+
     let matchedTokens = 0;
-
     for (const qt of qTokens) {
+      if (qt.length < 3) {
+        if (titleWords.some(w => w === qt)) {
+          score += 36;
+          matchedTokens++;
+        } else if (titleWords.some(w => w.startsWith(qt))) {
+          score += 24;
+          matchedTokens++;
+        } else if (allWords.some(w => w === qt || w.startsWith(qt))) {
+          score += 12;
+          matchedTokens++;
+        }
+        continue;
+      }
+
+      if (titleWords.includes(qt)) {
+        score += 52;
+        matchedTokens++;
+        continue;
+      }
+      if (titleWords.some(w => w.startsWith(qt))) {
+        score += 32;
+        matchedTokens++;
+        continue;
+      }
       if (title.includes(qt)) {
-        score += 24;
+        score += 20;
+        matchedTokens++;
+        continue;
+      }
+      if (catWords.includes(qt) || allWords.includes(qt)) {
+        score += 16;
         matchedTokens++;
         continue;
       }
       if (all.includes(qt)) {
-        score += 12;
+        score += 10;
         matchedTokens++;
         continue;
       }
       if (qt.length >= 4) {
         const maxDist = qt.length >= 7 ? 2 : 1;
         let bestDist = 99;
-        for (const w of words) {
-          if (Math.abs(w.length - qt.length) > maxDist) continue;
+        for (const w of allWords) {
+          if (w.length < 3 || Math.abs(w.length - qt.length) > maxDist) continue;
           const d = levenshtein(qt, w);
           if (d < bestDist) bestDist = d;
           if (d === 1) break;
         }
         if (bestDist <= maxDist) {
-          score += bestDist === 1 ? 10 : 6;
+          score += bestDist === 1 ? 11 : 6;
           matchedTokens++;
         }
       }
@@ -156,6 +207,7 @@
   // =========================================================
   // 2. LOCAL READING COLLECTION (Zero Server Sync)
   // =========================================================
+
   function getCollection() {
     const legacy = loadJSON('ma-saved-readings-v1', []);
     const raw = loadJSON(COL_KEY, null);
@@ -199,7 +251,7 @@
     if (footer) footer.hidden = false;
 
     container.innerHTML = list.map(item => `
-      <li class="dl-col-item" style="--dot:${esc(item.color || '#B84327')}">
+      <li class="dl-col-item" data-dot-color="${esc(item.color || '#B84327')}">
         <div class="dl-col-top">
           <a class="dl-col-title" href="${esc(item.url)}">${esc(item.title)}</a>
           <button type="button" class="dl-col-rm" data-col-remove="${esc(item.url)}" aria-label="Remove ${esc(item.title)}">×</button>
@@ -213,6 +265,9 @@
         </div>
       </li>
     `).join('');
+    container.querySelectorAll('[data-dot-color]').forEach(el => {
+      el.style.setProperty('--dot', el.getAttribute('data-dot-color') || '#B84327');
+    });
   }
 
   function toggleCollectionItem(payload) {
@@ -249,14 +304,14 @@
       syncCollectionUI();
       activateOverlay(drawer);
       drawer.hidden = false;
-      requestAnimationFrame(() => drawer.setAttribute('data-open', 'true'));
+      drawer.setAttribute('data-open', 'true');
       document.body.classList.add('dl-locked');
       drawer.querySelector('[data-col-close]')?.focus();
     } else {
       drawer.removeAttribute('data-open');
       deactivateOverlay(drawer);
       if (!activeOverlay) document.body.classList.remove('dl-locked');
-      setTimeout(() => { if (!drawer.hasAttribute('data-open')) drawer.hidden = true; }, 190);
+      drawer.hidden = true;
     }
   }
 
@@ -275,6 +330,8 @@
             score: fuzzyScore(q, {
               title: item.title,
               category: item.category,
+              type: item.type,
+              url: item.url,
               text: `${item.code || ''} ${item.excerpt || ''} ${(item.tags || []).join(' ')}`
             })
           }))
@@ -285,49 +342,58 @@
       : items.slice(0, 8);
 
     activeCmdIdx = ranked.length ? 0 : -1;
+    const input = document.querySelector('[data-cmd-input]');
     if (status) status.textContent = q ? `${ranked.length} ${ranked.length === 1 ? 'MATCH' : 'MATCHES'} (TYPO-TOLERANT)` : 'QUICK JUMP';
 
     if (!ranked.length) {
-      ul.innerHTML = `<li class="dl-cmd-empty">No matches for “${esc(q)}”. Try a broader term or visit the <a href="/explore/">Library</a>.</li>`;
+      if (input) input.removeAttribute('aria-activedescendant');
+      ul.innerHTML = `<li class="dl-cmd-empty" role="presentation">No matches for “${esc(q)}”. Try a broader term or visit the Library.</li>`;
       return;
     }
 
     ul.innerHTML = ranked.map((item, i) => `
-      <li role="option" data-cmd-idx="${i}" data-cmd-url="${esc(item.url)}" aria-selected="${i === 0 ? 'true' : 'false'}">
-        <a href="${esc(item.url)}" class="dl-cmd-row" style="--dot:${esc(item.color || '#B84327')}">
+      <li id="dl-cmd-opt-${i}" role="option" data-cmd-idx="${i}" data-cmd-url="${esc(item.url)}" aria-selected="${i === 0 ? 'true' : 'false'}">
+        <div class="dl-cmd-row" data-dot-color="${esc(item.color || '#B84327')}">
           <span class="dl-dot" aria-hidden="true"></span>
           <span class="dl-cmd-main">
             <strong>${esc(item.title)}</strong>
             <small>${esc(item.type)} · ${esc(item.category)}${item.minutes ? ` · ${esc(item.minutes)} min` : ''}</small>
           </span>
           <span class="dl-cmd-arrow" aria-hidden="true">↗</span>
-        </a>
+        </div>
       </li>
     `).join('');
+    ul.querySelectorAll('[data-dot-color]').forEach(el => {
+      el.style.setProperty('--dot', el.getAttribute('data-dot-color') || '#B84327');
+    });
+    if (input) input.setAttribute('aria-activedescendant', 'dl-cmd-opt-0');
   }
 
-  async function setCmdOpen(open) {
+  async function setCmdOpen(open, restoreFocus = true) {
     const dlg = document.querySelector('[data-cmd-dialog]');
     if (!dlg) return;
+    const input = dlg.querySelector('[data-cmd-input]');
     if (open) {
       activateOverlay(dlg);
       dlg.hidden = false;
-      requestAnimationFrame(() => dlg.setAttribute('data-open', 'true'));
+      dlg.setAttribute('data-open', 'true');
       document.body.classList.add('dl-locked');
-      const input = dlg.querySelector('[data-cmd-input]');
       if (input) {
+        input.setAttribute('aria-expanded', 'true');
         input.focus();
         input.select();
       }
       const status = dlg.querySelector('[data-cmd-status]');
       if (status) status.textContent = 'LOADING INDEX…';
       const data = await ensureIndex();
-      renderCmdResults(input?.value || '', data.items || []);
+      if (activeOverlay === dlg) renderCmdResults(input?.value || '', data.items || []);
     } else {
       dlg.removeAttribute('data-open');
       deactivateOverlay(dlg);
       if (!activeOverlay) document.body.classList.remove('dl-locked');
-      setTimeout(() => { if (!dlg.hasAttribute('data-open')) dlg.hidden = true; }, 160);
+      dlg.hidden = true;
+      input?.setAttribute('aria-expanded', 'false');
+      input?.removeAttribute('aria-activedescendant');
     }
   }
 
@@ -399,28 +465,28 @@
     const html = document.documentElement;
 
     function applyPrefs() {
-      html.dataset.readerFont = prefs.font;
-      html.dataset.readerFocus = String(Boolean(prefs.focus));
+      html.dataset.readerFontPref = prefs.font;
+      html.dataset.readerFocusPref = String(Boolean(prefs.focus));
       prose.style.setProperty('--reader-size', `${prefs.size}px`);
-      document.querySelectorAll('[data-reader-font]').forEach(b => {
+      document.querySelectorAll('button[data-reader-font]').forEach(b => {
         b.setAttribute('aria-pressed', String(prefs.font === 'sans'));
         b.textContent = prefs.font === 'serif' ? 'Sans' : 'Serif';
       });
-      document.querySelectorAll('[data-reader-focus]').forEach(b => {
+      document.querySelectorAll('button[data-reader-focus]').forEach(b => {
         b.setAttribute('aria-pressed', String(Boolean(prefs.focus)));
       });
     }
     applyPrefs();
 
-    document.querySelectorAll('[data-reader-font]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('button[data-reader-font]').forEach(b => b.addEventListener('click', () => {
       prefs.font = prefs.font === 'serif' ? 'sans' : 'serif';
       saveJSON(READER_KEY, prefs); applyPrefs();
     }));
-    document.querySelectorAll('[data-reader-focus]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('button[data-reader-focus]').forEach(b => b.addEventListener('click', () => {
       prefs.focus = !prefs.focus;
       saveJSON(READER_KEY, prefs); applyPrefs();
     }));
-    document.querySelectorAll('[data-reader-size]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('button[data-reader-size]').forEach(b => b.addEventListener('click', () => {
       const delta = Number(b.dataset.readerSize || 0);
       prefs.size = Math.max(16, Math.min(23, prefs.size + delta));
       saveJSON(READER_KEY, prefs); applyPrefs();
@@ -460,6 +526,8 @@
     const t = e.target;
     if (!(t instanceof Element)) return;
 
+    const cmdOpt = t.closest('[data-cmd-results] [role="option"]');
+    if (cmdOpt && cmdOpt.dataset.cmdUrl) { window.location.href = cmdOpt.dataset.cmdUrl; return; }
     if (t.closest('[data-cmd-open]')) { e.preventDefault(); setCmdOpen(true); return; }
     if (t.closest('[data-cmd-close]') || t.closest('[data-cmd-backdrop]')) { setCmdOpen(false); return; }
     if (t.closest('[data-col-open]')) { e.preventDefault(); setDrawerOpen(true); return; }
@@ -517,9 +585,12 @@
       setCmdOpen(true);
       return;
     }
+    const drawer = document.querySelector('[data-col-drawer]');
+    const isDrawerOpen = drawer && !drawer.hidden;
+    if (e.key === 'Tab') return;
     if (e.key === 'Escape') {
       if (isCmdOpen) setCmdOpen(false);
-      setDrawerOpen(false);
+      if (isDrawerOpen) setDrawerOpen(false);
       return;
     }
     if (isCmdOpen && e.target === cmdInput && ['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) {
@@ -533,6 +604,9 @@
         return;
       }
       rows.forEach((r, i) => r.setAttribute('aria-selected', String(i === activeCmdIdx)));
+      const activeId = rows[activeCmdIdx]?.id;
+      const inputEl = dlg.querySelector('[data-cmd-input]');
+      if (inputEl && activeId) inputEl.setAttribute('aria-activedescendant', activeId);
       rows[activeCmdIdx]?.scrollIntoView({ block: 'nearest' });
     }
   });

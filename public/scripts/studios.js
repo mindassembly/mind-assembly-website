@@ -1,6 +1,14 @@
 (() => {
   'use strict';
 
+  function debounce(fn, ms) {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn(...args), ms);
+    };
+  }
+
   // =========================================================
   // STUDIO 01: Effect Size & Statistical Power Simulator
   // =========================================================
@@ -23,6 +31,8 @@
     const nInput = document.getElementById('pwr-n');
     const aInput = document.getElementById('pwr-a');
 
+    const updatePwrInsight = debounce(msg => { const el = document.getElementById('pwr-insight'); if (el) el.textContent = msg; }, 600);
+
     function drawPower() {
       const d = Number(dInput.value);
       const n = Number(nInput.value);
@@ -40,12 +50,10 @@
       document.getElementById('pwr-beta').textContent = `${Math.round(beta * 100)}%`;
       document.getElementById('pwr-overlap').textContent = `${Math.round(overlap * 100)}%`;
 
-      const insight = document.getElementById('pwr-insight');
-      if (power >= 0.8) {
-        insight.textContent = `Well-powered (${Math.round(power * 100)}%): If an effect of d = ${d.toFixed(2)} is real, a study with n = ${n}/group detects it roughly ${Math.round(power * 10)} out of 10 times.`;
-      } else {
-        insight.textContent = `Underpowered (${Math.round(power * 100)}%): A study this size would miss a real effect of d = ${d.toFixed(2)} about ${Math.round(beta * 100)}% of the time. Try increasing n or inspecting larger effects.`;
-      }
+      const pwrMsg = power >= 0.8
+        ? `Well-powered (${Math.round(power * 100)}%): If an effect of d = ${d.toFixed(2)} is real, a study with n = ${n}/group detects it roughly ${Math.round(power * 10)} out of 10 times.`
+        : `Underpowered (${Math.round(power * 100)}%): A study this size would miss a real effect of d = ${d.toFixed(2)} about ${Math.round(beta * 100)}% of the time. Try increasing n or inspecting larger effects.`;
+      updatePwrInsight(pwrMsg);
 
       const w = pCanvas.width, h = pCanvas.height;
       const padL = 28, padR = 20, padT = 20, padB = 34;
@@ -128,24 +136,28 @@
     const cCtx = cCanvas.getContext('2d');
     const presets = {
       signal: {
-        note: 'Moderate positive relationship: as X rises, Y tends to rise, though substantial individual variance remains.',
-        pts: [[1.2,2.1],[2.0,2.8],[2.4,2.2],[3.1,3.9],[3.8,3.6],[4.5,4.9],[5.0,4.1],[5.6,5.8],[6.2,5.4],[6.9,6.7],[7.4,6.1],[8.1,7.6],[8.6,7.0]]
+        note: 'Moderate positive relationship (r ≈ 0.45): as X rises, Y tends to rise, with substantial scatter around the line.',
+        pts: [[1.1,2.0],[1.8,6.2],[2.4,3.1],[3.0,7.5],[3.7,2.4],[4.3,5.8],[4.9,8.1],[5.4,3.3],[6.0,6.7],[6.7,4.0],[7.2,8.4],[7.9,5.1],[8.5,6.9]]
       },
       confound: {
-        note: 'Strong positive r — yet ice cream does not cause sunburn. A third variable (temperature / sunlight) drives both.',
-        pts: [[1.0,1.4],[1.8,2.1],[2.7,2.9],[3.5,3.4],[4.2,4.6],[5.1,5.0],[5.9,6.2],[6.8,6.7],[7.5,7.9],[8.2,8.1],[9.0,8.9]]
+        note: 'Strong positive r — yet ice cream does not cause sunburn. A third variable (season / temperature) drives both. Toggle season colouring to see the hidden clustering.',
+        pts: [[1.0,1.4,0],[1.8,2.1,0],[2.7,2.9,0],[3.5,3.4,0],[4.2,4.6,1],[5.1,5.0,1],[5.9,6.2,1],[6.8,6.7,2],[7.5,7.9,2],[8.2,8.1,2],[9.0,8.9,2]]
       },
       null: {
-        note: 'Virtually zero linear correlation: knowing X tells you almost nothing about Y. Click the top-right corner to see how one outlier invents a trend.',
+        note: 'Near-zero linear correlation: knowing X tells you very little about Y. Add a point near (9.5, 9.5) to see how one outlier invents a trend.',
         pts: [[1.2,7.1],[2.0,2.5],[2.9,6.2],[3.4,4.1],[4.1,7.8],[4.8,2.2],[5.5,5.3],[6.1,3.0],[6.8,6.9],[7.4,2.8],[8.2,5.9],[8.7,3.7]]
       },
       outlier: {
-        note: 'Nearly flat cluster except for one extreme point at (9.2, 9.2). Remove or balance it mentally — correlation alone can be fragile.',
+        note: 'Nearly flat cluster except for one extreme point at (9.2, 9.2). Click "Remove last" to watch the correlation collapse.',
         pts: [[1.2,2.4],[1.9,2.8],[2.3,2.0],[2.8,2.6],[3.2,2.3],[3.6,2.9],[4.0,2.2],[4.4,2.5],[4.8,2.7],[9.2,9.2]]
       }
     };
+    const seasonColors = ['#254E7A', '#A36A15', '#B84327'];
     let activePreset = 'signal';
+    let colorByConfound = false;
     let points = presets.signal.pts.map(p => [...p]);
+    const confoundBtn = document.getElementById('corr-confound-toggle');
+    const updateCorrInsight = debounce(msg => { const el = document.getElementById('corr-insight'); if (el) el.textContent = msg; }, 600);
 
     function stats(pts) {
       const n = pts.length;
@@ -185,7 +197,10 @@
       document.getElementById('corr-r2').textContent = `${Math.round(r2 * 100)}%`;
       document.getElementById('corr-count').textContent = String(points.length);
       document.getElementById('corr-slope').textContent = slope.toFixed(2);
-      document.getElementById('corr-insight').textContent = presets[activePreset].note;
+      updateCorrInsight(presets[activePreset].note);
+      if (confoundBtn) confoundBtn.hidden = activePreset !== 'confound';
+      const sr = document.getElementById('corr-sr-summary');
+      if (sr) sr.textContent = `${points.length} observations, Pearson r equals ${r.toFixed(2)}, shared variance ${Math.round(r2 * 100)} percent.`;
 
       // Best-fit line
       cCtx.strokeStyle = '#B84327';
@@ -196,8 +211,11 @@
       cCtx.stroke();
 
       // Points
-      for (const [x, y] of points) {
-        cCtx.fillStyle = '#1E5C52';
+      for (const pt of points) {
+        const [x, y, grp] = pt;
+        cCtx.fillStyle = (activePreset === 'confound' && colorByConfound && typeof grp === 'number')
+          ? seasonColors[grp % seasonColors.length]
+          : '#1E5C52';
         cCtx.beginPath();
         cCtx.arc(xToPx(x), yToPx(y), 6, 0, Math.PI * 2);
         cCtx.fill();
@@ -227,6 +245,26 @@
     document.getElementById('corr-reset')?.addEventListener('click', () => {
       points = presets[activePreset].pts.map(p => [...p]);
       drawCorr();
+    });
+    confoundBtn?.addEventListener('click', () => {
+      colorByConfound = !colorByConfound;
+      confoundBtn.setAttribute('aria-pressed', String(colorByConfound));
+      drawCorr();
+    });
+    document.getElementById('corr-add-pt')?.addEventListener('click', () => {
+      const xEl = document.getElementById('corr-x');
+      const yEl = document.getElementById('corr-y');
+      const x = Math.max(0.2, Math.min(9.8, Number(xEl?.value ?? 5)));
+      const y = Math.max(0.2, Math.min(9.8, Number(yEl?.value ?? 5)));
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+      points.push([x, y]);
+      drawCorr();
+    });
+    document.getElementById('corr-remove-pt')?.addEventListener('click', () => {
+      if (points.length > 2) {
+        points.pop();
+        drawCorr();
+      }
     });
 
     drawCorr();
@@ -264,7 +302,11 @@
         const ink = colors[(i + 1 + (i % 2)) % 4];
         list.push({ word: w.label, ink: ink.key, hex: ink.hex, congruent: false, rt: 0, ok: false });
       }
-      return list.sort(() => Math.random() - 0.5);
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      return list;
     }
 
     function showTrial() {
@@ -283,7 +325,7 @@
         document.getElementById('sbar-i').style.width = `${(iMs / max) * 100}%`;
         const delta = iMs - cMs;
         document.getElementById('stroop-summary').textContent = (cMs && iMs)
-          ? `Your Stroop interference difference was ${delta > 0 ? `+${delta}` : delta} ms (${trials.filter(t => t.ok).length}/8 accurate). Incongruent trials typically slow down because automatic reading competes with naming the ink colour.`
+          ? `Illustrative 4-trial-per-condition difference: ${delta > 0 ? `+${delta}` : delta} ms (${trials.filter(t => t.ok).length}/8 accurate). With only 4 trials per condition, timing noise is large — this is for demonstration, not a reliable personal score. Incongruent trials typically slow down because automatic reading competes with naming the ink colour.`
           : 'Complete all trials accurately to compare congruent vs. incongruent timing.';
         return;
       }
@@ -291,6 +333,8 @@
       sIdx.textContent = String(current + 1);
       sWord.textContent = tr.word;
       sWord.style.color = tr.hex;
+      const srSt = document.getElementById('stroop-sr-status');
+      if (srSt) srSt.textContent = `Trial ${current + 1} of ${trials.length} ready.`;
       t0 = performance.now();
     }
 

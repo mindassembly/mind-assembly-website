@@ -1,5 +1,6 @@
 /* Mind Assembly — DIALOGUE / SALON PRESS Header & Overlays */
 .dl-locked { overflow: hidden; }
+.dl-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 .ma-header {
   position: sticky;
@@ -31,8 +32,8 @@
 }
 .ma-header__brand img { width: 32px; height: 32px; border-radius: 6px; display: block; }
 .ma-brand-text { display: flex; flex-direction: column; gap: 2px; }
-.ma-brand-name { font: 700 13px/1 "Instrument Sans", system-ui, sans-serif; letter-spacing: 0.12em; }
-.ma-brand-tag { font: italic 400 11.5px/1.1 "Fraunces", Georgia, serif; color: #B84327; }
+.ma-brand-name { font: 700 14px/1 "Instrument Sans", system-ui, sans-serif; letter-spacing: 0.12em; }
+.ma-brand-tag { font: italic 400 12.5px/1.15 "Fraunces", Georgia, serif; color: #B84327; }
 
 .ma-header__nav {
   display: flex;
@@ -50,7 +51,7 @@
   padding: 0 12px;
   border-radius: 8px;
   color: #14212E;
-  font: 500 13.5px/1 "Instrument Sans", system-ui, sans-serif;
+  font: 500 14px/1 "Instrument Sans", system-ui, sans-serif;
   text-decoration: none;
   transition: background 0.14s ease, color 0.14s ease;
 }
@@ -84,7 +85,7 @@
   border-radius: 7px;
   color: #14212E;
   text-decoration: none;
-  font: 500 13.5px/1.2 "Instrument Sans", system-ui, sans-serif;
+  font: 500 14px/1.2 "Instrument Sans", system-ui, sans-serif;
 }
 .ma-header__menu a:hover { background: #F6F4EF; color: #B84327; }
 .ma-header__menu a[aria-current="page"] { background: rgba(184, 67, 39, 0.10); color: #B84327; font-weight: 600; }
@@ -103,12 +104,13 @@
   border: 1px solid rgba(20, 33, 46, 0.16);
   background: #FFFFFF;
   color: #14212E;
-  font: 500 12.5px/1 "Instrument Sans", system-ui, sans-serif;
+  font: 500 14px/1 "Instrument Sans", system-ui, sans-serif;
   cursor: pointer;
+  text-decoration: none;
 }
 .ma-tool-btn:hover, .ma-header__toggle:hover { border-color: #B84327; color: #B84327; }
 .ma-kbd {
-  font: 500 10px/1 "IBM Plex Mono", monospace;
+  font: 500 14px/1 "IBM Plex Mono", monospace;
   padding: 3px 5px;
   border-radius: 4px;
   background: #F6F4EF;
@@ -118,7 +120,7 @@
 .ma-col-badge {
   background: #B84327;
   color: #FFFFFF;
-  font: 600 10px/1 "IBM Plex Mono", monospace;
+  font: 600 14px/1 "IBM Plex Mono", monospace;
   padding: 3px 6px;
   border-radius: 999px;
 }
@@ -145,6 +147,7 @@
 }
 
 /* Command Palette */
+.dl-cmd[hidden], .dl-col[hidden] { display: none !important; }
 .dl-cmd { position: fixed; inset: 0; z-index: 120; display: grid; place-items: start center; padding: 10vh 16px 16px; }
 .dl-cmd-bg { position: fixed; inset: 0; background: rgba(20, 33, 46, 0.48); backdrop-filter: blur(5px); }
 .dl-cmd-box {
@@ -166,21 +169,21 @@
   border: 1px solid rgba(20, 33, 46, 0.16);
   background: #F6F4EF;
   color: #4B5866;
-  font: 500 10px/1 "IBM Plex Mono", monospace;
+  font: 500 14px/1 "IBM Plex Mono", monospace;
   cursor: pointer;
 }
-.dl-cmd-status { padding: 8px 16px; font: 500 10px/1 "IBM Plex Mono", monospace; letter-spacing: 0.1em; color: #4B5866; background: #F6F4EF; border-bottom: 1px solid rgba(20, 33, 46, 0.08); }
+.dl-cmd-status { padding: 8px 16px; font: 500 14px/1 "IBM Plex Mono", monospace; letter-spacing: 0.1em; color: #4B5866; background: #F6F4EF; border-bottom: 1px solid rgba(20, 33, 46, 0.08); }
 .dl-cmd-results { list-style: none; margin: 0; padding: 6px; max-height: 360px; overflow-y: auto; }
-.dl-cmd-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #14212E; }
+.dl-cmd-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #14212E; cursor: pointer; }
 .dl-cmd-results [aria-selected="true"] .dl-cmd-row, .dl-cmd-row:hover { background: #F6F4EF; }
 .dl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, #B84327); flex-shrink: 0; }
 .dl-cmd-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .dl-cmd-main strong { font-size: 14px; font-weight: 600; color: #14212E; }
-.dl-cmd-main small { font: 400 11px/1.2 "IBM Plex Mono", monospace; color: #4B5866; }
+.dl-cmd-main small { font: 400 14px/1.2 "IBM Plex Mono", monospace; color: #4B5866; }
 .dl-cmd-arrow { color: #B84327; }
 .dl-cmd-empty { padding: 20px 16px; font-size: 14px; color: #4B5866; text-align: center; }
 .dl-cmd-empty a { color: #B84327; font-weight: 600; }
-.dl-cmd-foot { display: flex; gap: 14px; padding: 9px 16px; border-top: 1px solid rgba(20, 33, 46, 0.08); background: #F6F4EF; font: 400 11px/1 "IBM Plex Mono", monospace; color: #4B5866; }
+.dl-cmd-foot { display: flex; gap: 14px; padding: 9px 16px; border-top: 1px solid rgba(20, 33, 46, 0.08); background: #F6F4EF; font: 400 14px/1 "IBM Plex Mono", monospace; color: #4B5866; }
 .dl-cmd-foot kbd { padding: 2px 5px; border: 1px solid rgba(20, 33, 46, 0.16); border-radius: 4px; background: #FFFFFF; margin-right: 3px; }
 
 /* Collection Drawer */
@@ -201,9 +204,9 @@
   color: #14212E;
 }
 .dl-col-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
-.dl-kicker { display: block; font: 500 10px/1 "IBM Plex Mono", monospace; letter-spacing: 0.12em; color: #B84327; }
+.dl-kicker { display: block; font: 500 14px/1 "IBM Plex Mono", monospace; letter-spacing: 0.12em; color: #B84327; }
 .dl-col-head h2 { margin: 6px 0 0; font: 600 24px/1.15 "Fraunces", Georgia, serif; }
-.dl-col-note { margin: 0; font-size: 13px; color: #4B5866; line-height: 1.5; }
+.dl-col-note { margin: 0; font-size: 14px; color: #4B5866; line-height: 1.5; }
 .dl-col-empty { padding: 24px; border: 1px dashed rgba(20, 33, 46, 0.22); border-radius: 10px; text-align: center; color: #4B5866; font-size: 14px; }
 .dl-col-empty a { color: #B84327; font-weight: 600; }
 .dl-col-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
@@ -212,9 +215,9 @@
 .dl-col-title { color: #14212E; font-weight: 600; font-size: 14px; text-decoration: none; }
 .dl-col-title:hover { color: #B84327; }
 .dl-col-rm { border: 0; background: transparent; color: #4B5866; font-size: 20px; line-height: 1; min-width: 32px; min-height: 32px; cursor: pointer; }
-.dl-col-meta { display: flex; align-items: center; gap: 7px; margin-top: 8px; font: 400 11px/1 "IBM Plex Mono", monospace; color: #4B5866; }
-.dl-col-status { margin-left: auto; border: 1px solid rgba(20, 33, 46, 0.18); border-radius: 6px; padding: 4px 6px; background: #FFFFFF; color: #14212E; font: 500 11px/1 "Instrument Sans", sans-serif; }
+.dl-col-meta { display: flex; align-items: center; gap: 7px; margin-top: 8px; font: 400 14px/1 "IBM Plex Mono", monospace; color: #4B5866; }
+.dl-col-status { margin-left: auto; border: 1px solid rgba(20, 33, 46, 0.18); border-radius: 6px; padding: 4px 6px; background: #FFFFFF; color: #14212E; font: 500 14px/1 "Instrument Sans", sans-serif; }
 .dl-col-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(20, 33, 46, 0.10); display: flex; gap: 8px; }
-.dl-btn { min-height: 44px; padding: 0 14px; border-radius: 8px; font: 600 13px/1 "Instrument Sans", sans-serif; cursor: pointer; }
+.dl-btn { min-height: 44px; padding: 0 14px; border-radius: 8px; font: 600 14px/1 "Instrument Sans", sans-serif; cursor: pointer; }
 .dl-btn--ghost { flex: 1; border: 1px solid #14212E; background: #14212E; color: #FFFFFF; }
 .dl-btn--quiet { border: 1px solid rgba(20, 33, 46, 0.18); background: #FFFFFF; color: #4B5866; }
