@@ -26,3 +26,12 @@
 .card-inside h3 a { color: inherit; }
 :focus-visible { outline: 2px solid #9f492e; outline-offset: 4px; }
 .screenreader:focus { position: fixed; top: .8rem; left: .8rem; z-index: 100; width: auto; height: auto; padding: .75rem; clip: auto; background: #fff; color: #172a31; }
+
+/* Compact, warm subject filters and catalogue sorting. */
+.filter-list{display:flex;flex-wrap:wrap;gap:7px;border:0;overflow:visible}
+.filter-button{width:auto;border:1px solid var(--line);padding:8px 10px;border-radius:18px;white-space:normal}
+.filter-button[aria-pressed="true"]{background:#efe4d6;border-color:#9d623f;color:#773b20}
+.filter-count{display:inline;font-size:14px;color:#555c58}
+.catalog-sort{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:14px}
+.catalog-sort select{font:inherit;background:var(--paper);color:var(--ink);border:1px solid #82776c;padding:8px;min-height:44px}
+.card-accent{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}

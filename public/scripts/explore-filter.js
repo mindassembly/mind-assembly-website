@@ -8,10 +8,18 @@
  const filters = [...document.querySelectorAll('[data-subject-filter]')];
  const tabs = [...document.querySelectorAll('[data-section-filter]')];
  let subject = 'All subjects';
+ const sort = document.querySelector("#catalog-sort");
  let section = 'all';
  function update() {
   const query = (search?.value || '').trim().toLocaleLowerCase();
   let visible = 0;
+  const mode = sort?.value || 'featured';
+  const title = (a,b) => a.dataset.title.localeCompare(b.dataset.title);
+  const ordered = [...cards].sort((a,b) => mode === 'title' ? title(a,b) :
+    mode === 'shortest' ? +a.dataset.minutes - +b.dataset.minutes || title(a,b) :
+    mode === 'longest' ? +b.dataset.minutes - +a.dataset.minutes || title(a,b) :
+    +b.dataset.featured - +a.dataset.featured || title(a,b));
+  ordered.forEach(card => card.parentNode.append(card));
   for (const card of cards) {
    const subjectMatch = subject === 'All subjects' || card.dataset.category === subject;
    const sectionMatch = section === 'all' || card.dataset.section === section;
@@ -29,6 +37,7 @@
  filters.forEach(b=>b.addEventListener('click',()=>{subject=b.dataset.subjectFilter; update();}));
  tabs.forEach(b=>b.addEventListener('click',()=>{section=b.dataset.sectionFilter; update();}));
  search?.addEventListener('input',update);
+ sort?.addEventListener('change',update);
  clear?.addEventListener('click',()=>{search.value='';search.focus();update();});
  document.querySelectorAll('[data-mode-jump]').forEach(a=>a.addEventListener('click',()=>{section=a.dataset.modeJump;update();}));
  update();
