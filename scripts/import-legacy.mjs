@@ -18,8 +18,10 @@ const dialogueHead = `<link rel="preconnect" href="https://fonts.googleapis.com"
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site-header.css">
+<link rel="stylesheet" href="/assets/monograph.css">
 <script src="/scripts/mobile-navigation.js" defer></script>
 <script src="/scripts/dialogue-engine.js" defer></script>
+<script src="/scripts/editorial-motion.js" defer></script>
 </head>`;
 const overlays = renderDialogueOverlays();
 

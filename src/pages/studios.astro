@@ -156,13 +156,18 @@ import Base from '../layouts/Base.astro';
 
 <style>
   .studio-hero {
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    padding: clamp(40px, 6vw, 68px) 0;
+    background: #101A23;
+    color: #F4F0E7;
+    border-bottom: 2px solid #B03B20;
+    padding: clamp(48px, 7vw, 84px) 0;
   }
-  .studio-hero h1 { font: 500 clamp(38px, 5.2vw, 66px)/1.04 var(--serif); letter-spacing: -0.03em; margin: 14px 0 16px; }
-  .studio-hero h1 em { font-style: italic; color: var(--cerulean); }
-  .studio-lead { font-size: 17px; line-height: 1.65; color: var(--ink-soft); max-width: 64ch; margin: 0 0 24px; }
+  .studio-hero .mini-rule { color: #E4A38D !important; }
+  .studio-hero h1 { font: 500 clamp(40px, 5.6vw, 72px)/1.02 var(--serif); letter-spacing: -0.032em; margin: 16px 0 18px; color: #F4F0E7; }
+  .studio-hero h1 em { font-style: italic; color: #E4A38D; }
+  .studio-lead { font-size: 17px; line-height: 1.65; color: rgba(244, 240, 231, 0.82); max-width: 62ch; margin: 0 0 28px; }
+  .studio-hero .dl-action { border-color: rgba(244, 240, 231, 0.35); color: #F4F0E7; background: transparent; }
+  .studio-hero .dl-action--primary { background: #F4F0E7; color: #101A23; border-color: #F4F0E7; }
+  .studio-hero .dl-action:hover { background: #B03B20; border-color: #B03B20; color: #FFFFFF; }
   .studio-jumps { display: flex; flex-wrap: wrap; gap: 10px; }
 
   .studios-stack { display: grid; gap: 28px; padding: clamp(32px, 5vw, 56px) 0; }

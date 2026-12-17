@@ -10,7 +10,7 @@ const socialImage = new URL('/assets/mind-assembly-logo.webp', Astro.site);
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f6f4ef" />
+  <meta name="theme-color" content="#F4F0E7" />
   <title>{title} — Mind Assembly</title>
   <meta name="description" content={description} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,6 +28,7 @@ const socialImage = new URL('/assets/mind-assembly-logo.webp', Astro.site);
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={socialImage} />
   <link rel="stylesheet" href="/assets/site-header.css" />
+  <link rel="stylesheet" href="/assets/monograph.css" />
   <slot name="head" />
 </head>
 <body>
@@ -86,5 +87,6 @@ const socialImage = new URL('/assets/mind-assembly-logo.webp', Astro.site);
   <Fragment set:html={renderDialogueOverlays()} />
   <script src="/scripts/mobile-navigation.js" defer></script>
   <script src="/scripts/dialogue-engine.js" defer></script>
+  <script src="/scripts/editorial-motion.js" defer></script>
 </body>
 </html>
