@@ -4,57 +4,204 @@ import { getCollection } from 'astro:content';
 import { subjects } from '../../data/subjects';
 const all = await getCollection('articles');
 const articles = all.sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.title.localeCompare(b.data.title));
-const categoryCounts = Object.fromEntries(subjects.map(s=>[s, articles.filter(a=>a.data.category === s).length]));
+const categoryCounts = Object.fromEntries(subjects.map(s => [s, articles.filter(a => a.data.category === s).length]));
+const libraryCount = articles.filter(a => a.data.section === 'library').length;
+const researchCount = articles.filter(a => a.data.section === 'research').length;
+const totalMinutes = articles.reduce((sum, a) => sum + a.data.minutes, 0);
 const route = (a) => `/${a.data.section}/${a.id}/`;
+const indexCode = (idx: number) => `MA-${String(idx + 1).padStart(2, '0')}`;
 ---
 <Base active="Explore" title="Psychology Library: Research Methods, Theories & Studies" description="Explore psychology concepts, classic studies and research methods with source-linked readings for psychology students and curious readers.">
-  <main id="main">
+  <main id="main" class="archive-page">
     <section class="explore-hero">
       <div class="site-wrap hero-inner">
         <div class="hero-copy">
-          <span class="mini-rule">MIND ASSEMBLY / LIBRARY</span>
+          <span class="mini-rule">MIND ASSEMBLY / ARCHIVE &amp; READING ROOM</span>
           <h1>Read the theory.<br /><em>Examine the evidence.</em></h1>
-          <p>Clinical psychology, cognition, neuroscience, development and research methods—collected in one evolving reading room.</p>
-          <a class="hero-anchor" href="#catalog">Browse the library <span aria-hidden="true">↓</span></a>
+          <p>Clinical psychology, cognition, neuroscience, development and research methods—catalogued in one evolving, source-linked publication.</p>
+          <div class="hero-actions">
+            <a class="hero-anchor" href="#catalog">Browse the catalogue <span aria-hidden="true">↓</span></a>
+            <button type="button" class="hero-search-btn" data-cmd-open>Instant search <kbd>⌘K</kbd></button>
+          </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-disc"></div><div class="art-seal">Ψ</div>
-          <div class="art-paper art-card-one"><span class="art-small">MIND ASSEMBLY / FIELD NOTES</span><span class="art-word">Learn<br />what lasts.</span><span class="art-small">THE PSYCHOLOGY LIBRARY</span></div>
-          <div class="art-paper art-card-two"><span class="art-small">EVIDENCE / INTERPRETATION</span><span class="art-word">Think<br />beyond the<br />headline.</span><span class="art-small">RESEARCH & PERSPECTIVES</span></div>
-          <div class="art-caption">READ / COMPARE / QUESTION / RETURN</div>
+        <aside class="archive-ledger" aria-label="Archive overview">
+          <div class="ledger-row">
+            <span class="ledger-label">Indexed readings</span>
+            <span class="ledger-value">{articles.length}</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-label">Psychology Library</span>
+            <span class="ledger-value">{libraryCount}</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-label">Research &amp; Perspectives</span>
+            <span class="ledger-value">{researchCount}</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-label">Subject domains</span>
+            <span class="ledger-value">{subjects.length}</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-label">Total reading time</span>
+            <span class="ledger-value">{totalMinutes} min</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="collection-strip">
+      <div class="site-wrap strip-inner">
+        <a class="collection-mode" href="#catalog" data-mode-jump="library">
+          <div>
+            <span class="mini-rule">01 / FIRST COLLECTION</span>
+            <h2 class="mode-head">Psychology Library</h2>
+            <div class="mode-desc">Concepts, frameworks and methods explained carefully, with a direct route to the original source.</div>
+          </div>
+          <span class="mode-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="collection-mode" href="#catalog" data-mode-jump="research">
+          <div>
+            <span class="mini-rule">02 / SECOND COLLECTION</span>
+            <h2 class="mode-head">Research &amp; Perspectives</h2>
+            <div class="mode-desc">Closer readings of evidence, emerging constructs, and the methodological limits of research claims.</div>
+          </div>
+          <span class="mode-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <section id="catalog" class="collection-area" aria-labelledby="catalog-heading">
+      <div class="site-wrap">
+        <div class="section-top">
+          <div>
+            <span class="mini-rule">CATALOGUE / INDEX</span>
+            <h2 id="catalog-heading">The reading catalogue.</h2>
+          </div>
+          <p>Filter by subject, collection, or keyword. Follow a <a href="/learning/">learning pathway</a> for a guided sequence, or save readings locally to your folio.</p>
+        </div>
+
+        <div class="catalog-shell">
+          <aside class="catalog-sidebar" aria-label="Filter by subject">
+            <h3>Subjects</h3>
+            <div class="filter-list">
+              <button class="filter-button" type="button" data-subject-filter="All subjects" aria-pressed="true">
+                <span>All subjects</span>
+                <span class="filter-count">{articles.length}</span>
+              </button>
+              {subjects.map(subject => (
+                <button type="button" class="filter-button" data-subject-filter={subject} aria-pressed="false">
+                  <span>{subject}</span>
+                  <span class="filter-count">{categoryCounts[subject]}</span>
+                </button>
+              ))}
+            </div>
+            <p class="sidebar-note">Every entry includes linked primary sources and its editorial review status.</p>
+          </aside>
+
+          <div class="catalog-main">
+            <div class="catalog-toolbar">
+              <div class="toolbar-row">
+                <label class="catalog-search">
+                  <span class="search-icon" aria-hidden="true">⌕</span>
+                  <span class="screenreader">Search titles, topics and descriptions</span>
+                  <input id="catalog-query" type="search" autocomplete="off" placeholder="Filter by title, concept, level, or question..." />
+                </label>
+                <button type="button" class="search-clear" id="catalog-clear" hidden>Clear</button>
+              </div>
+              <div class="toolbar-meta">
+                <div class="collection-tabs" aria-label="Filter by collection">
+                  <button type="button" class="collection-tab" data-section-filter="all" aria-pressed="true">All ({articles.length})</button>
+                  <button type="button" class="collection-tab" data-section-filter="library" aria-pressed="false">Library ({libraryCount})</button>
+                  <button type="button" class="collection-tab" data-section-filter="research" aria-pressed="false">Research ({researchCount})</button>
+                </div>
+                <div class="toolbar-controls">
+                  <label class="sort-control">
+                    <span class="screenreader">Sort readings</span>
+                    <select id="catalog-sort" aria-label="Sort readings">
+                      <option value="featured">Featured order</option>
+                      <option value="title">Title (A–Z)</option>
+                      <option value="shortest">Shortest first</option>
+                      <option value="longest">Longest first</option>
+                    </select>
+                  </label>
+                  <div class="view-toggle" role="group" aria-label="Catalogue layout">
+                    <button type="button" data-view-toggle="grid" aria-pressed="true">Grid</button>
+                    <button type="button" data-view-toggle="index" aria-pressed="false">Index</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-summary">
+              <span id="result-count" role="status">{articles.length} readings shown</span>
+              <span class="result-hint">Click Save to add to your local reading list</span>
+            </div>
+
+            <div class="cards" id="article-cards" data-view="grid">
+              {articles.map((article, idx) => (
+                <article
+                  class="article-card"
+                  data-article-card
+                  data-category={article.data.category}
+                  data-section={article.data.section}
+                  data-title={article.data.title}
+                  data-minutes={article.data.minutes}
+                  data-featured={article.data.featured ? '1' : '0'}
+                  data-order={idx}
+                  data-search={`${article.data.title} ${article.data.excerpt} ${article.data.category} ${article.data.level}`}
+                >
+                  <div class="card-accent" aria-hidden="true"></div>
+                  <div class="card-inside">
+                    <div class="card-meta">
+                      <span class="card-index">{indexCode(idx)}</span>
+                      <span class="card-cat">{article.data.category}</span>
+                      <span class="card-sec">{article.data.section === 'library' ? 'Library' : 'Research'}</span>
+                    </div>
+                    <h3><a href={route(article)}>{article.data.title}</a></h3>
+                    <p>{article.data.excerpt}</p>
+                  </div>
+                  <div class="card-bottom">
+                    <div class="card-bottom-left">
+                      <a class="card-read" href={route(article)} aria-label={`Read ${article.data.title}`}>Read ↗</a>
+                      <span class="card-level">{article.data.level}</span>
+                    </div>
+                    <div class="card-bottom-right">
+                      <span class="card-time">{article.data.minutes} min</span>
+                      <button
+                        type="button"
+                        class="save-btn"
+                        data-save-article
+                        data-url={route(article)}
+                        data-title={article.data.title}
+                        data-category={article.data.category}
+                        data-section={article.data.section}
+                        data-minutes={article.data.minutes}
+                        aria-pressed="false"
+                      >
+                        <span data-save-label>Save</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div class="no-results" id="catalog-empty" hidden>No readings match this filter. Try clearing the search or choosing another subject.</div>
+          </div>
         </div>
       </div>
     </section>
-    <div class="collection-strip"><div class="site-wrap strip-inner">
-      <a class="collection-mode" href="#catalog" data-mode-jump="library"><div><span class="mini-rule">THE FIRST COLLECTION</span><h2 class="mode-head">Psychology Library</h2><div class="mode-desc">Concepts, frameworks and methods explained carefully, with a route to the original source.</div></div><span class="mode-arrow">↗</span></a>
-      <a class="collection-mode" href="#catalog" data-mode-jump="research"><div><span class="mini-rule">THE SECOND COLLECTION</span><h2 class="mode-head">Research & Perspectives</h2><div class="mode-desc">Closer readings of evidence, emerging constructs, and the limits of research claims.</div></div><span class="mode-arrow">↗</span></a>
-    </div></div>
-    <section id="catalog" class="collection-area" aria-labelledby="catalog-heading"><div class="site-wrap">
-      <div class="section-top"><div><span class="mini-rule">LIBRARY / INDEX</span><h2 id="catalog-heading">The reading catalogue.</h2></div><p>Begin with a subject, a collection or a question. Follow a <a href="/learning/">learning pathway</a> for a guided sequence.</p></div>
-      <div class="catalog-shell"><aside class="catalog-sidebar" aria-label="Filter by subject">
-        <h3>Subjects</h3><div class="filter-list"><button class="filter-button" type="button" data-subject-filter="All subjects" aria-pressed="true"><span>All subjects</span><span class="filter-count">{articles.length}</span></button>
-          {subjects.map(subject=><button type="button" class="filter-button" data-subject-filter={subject} aria-pressed="false"><span>{subject}</span><span class="filter-count">{categoryCounts[subject]}</span></button>)}
-        </div><p class="sidebar-note">Each reading includes sources and its editorial status.</p>
-      </aside><div class="catalog-main">
-        <div class="catalog-toolbar"><label class="catalog-search"><span class="search-icon" aria-hidden="true">⌕</span><span class="screenreader">Search titles, topics and descriptions</span><input id="catalog-query" type="search" autocomplete="off" placeholder="Search a topic, theory or question..."/></label><button type="button" class="search-clear" id="catalog-clear" hidden>Clear</button>
-          <div class="collection-tabs" aria-label="Filter by collection"><button type="button" class="collection-tab" data-section-filter="all" aria-pressed="true">All readings</button><button type="button" class="collection-tab" data-section-filter="library" aria-pressed="false">Psychology Library</button><button type="button" class="collection-tab" data-section-filter="research" aria-pressed="false">Research & Perspectives</button></div></div>
-        <div class="result-summary"><span id="result-count" role="status">{articles.length} readings shown</span></div>
-        <div class="cards" id="article-cards">
-          {articles.map(article=><article class="article-card" data-article-card data-category={article.data.category} data-section={article.data.section} data-search={`${article.data.title} ${article.data.excerpt} ${article.data.category} ${article.data.level}`}>
-            <div><div class="card-accent"></div><div class="card-inside"><div class="card-meta"><span>{article.data.category}</span><span>{article.data.section==='library'?'Library':'Research'}</span></div><h3><a href={route(article)}>{article.data.title}</a></h3><p>{article.data.excerpt}</p></div></div>
-            <div class="card-bottom"><a href={route(article)} aria-label={`Read ${article.data.title}`}>Open reading ↗</a><span>{article.data.minutes} min</span></div>
-          </article>)}
-        </div><div class="no-results" id="catalog-empty" hidden>No readings match this filter. Try a different term or subject.</div>
-      </div></div>
-    </div></section>
-    <section id="personality-exploration" class="collection-area" aria-labelledby="personality-heading">
-      <div class="site-wrap">
-        <h2 id="personality-heading">Personality exploration</h2>
-        <p>An independently hosted tool for reflecting on your preferences and tendencies.</p>
-        <p>This is not an official or standardized psychometric test. This tool is created for research and self-discovery purposes only and should not be considered as a clinical or professional diagnosis.</p>
-        <a class="hero-anchor" href="https://bharat2672.com/persona/discover">Open the personality tool</a>
+
+    <section id="personality-exploration" class="personality-band" aria-labelledby="personality-heading">
+      <div class="site-wrap personality-inner">
+        <div>
+          <span class="mini-rule">COMPANION TOOL</span>
+          <h2 id="personality-heading">Personality exploration</h2>
+          <p>An independently hosted tool for reflecting on your preferences and tendencies.</p>
+          <p class="personality-disclaimer">This is not an official or standardized psychometric test. This tool is created for research and self-discovery purposes only and should not be considered as a clinical or professional diagnosis.</p>
+        </div>
+        <a class="hero-anchor" href="https://bharat2672.com/persona/discover">Open the personality tool ↗</a>
       </div>
     </section>
   </main>
- <script src="/scripts/explore-filter.js" defer></script>
+  <script src="/scripts/explore-filter.js" defer></script>
 </Base>

@@ -4,9 +4,13 @@ import { getCollection, render } from 'astro:content';
 const { article } = Astro.props;
 const { Content, headings } = await render(article);
 const all = await getCollection('articles');
-const related = all.filter(a=>a.id!==article.id && a.data.category===article.data.category).concat(all.filter(a=>a.id!==article.id && a.data.category!==article.data.category && a.data.section===article.data.section)).slice(0,3);
+const related = all
+  .filter(a => a.id !== article.id && a.data.category === article.data.category)
+  .concat(all.filter(a => a.id !== article.id && a.data.category !== article.data.category && a.data.section === article.data.section))
+  .slice(0, 3);
 const { author, reviewer, published, updated, subtitle, reviewStatus } = article.data;
 const dateLabel = (date: Date) => date.toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+const articleUrl = `/${article.data.section}/${article.id}/`;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -22,18 +26,100 @@ const route = a => `/${a.data.section}/${a.id}/`;
 ---
 <Base title={article.data.title} description={article.data.excerpt}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")} />
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" data-reading-progress-bar></div>
+  </div>
   <main id="main">
-    <header class="article-hero"><div class="site-wrap"><a href="/explore/" class="article-breadcrumb">← Back to Explore</a><div class="mini-rule" style="margin-top:31px">{article.data.section==='library'?'PSYCHOLOGY LIBRARY':'RESEARCH & PERSPECTIVES'} / {article.data.category}</div><h1>{article.data.title}</h1><p class="article-summary">{subtitle ?? article.data.excerpt}</p><div class="article-meta"><span>{article.data.level}</span><span>{article.data.minutes} minute read</span>{author && <span>By {author}</span>}
-      {reviewer && <span>Reviewed by {reviewer}</span>}
-      {published && <time datetime={published.toISOString()}>Published {dateLabel(published)}</time>}
-      {updated && <time datetime={updated.toISOString()}>Updated {dateLabel(updated)}</time>}
-      </div></div></header>
-    <div class="article-body-shell"><div class="site-wrap article-columns"><aside class="article-aside"><strong>On this page</strong><nav class="article-toc" aria-label="Article contents">{headings.filter(h=>h.depth===2).map(h=><a href={`#${h.slug}`}>{h.text}</a>)}</nav></aside>
-      <div><p class="article-status">{reviewStatus}. <a href="/editorial/">Editorial standards</a></p>
-        <article class="article-prose" data-pagefind-body><Content /></article>
-        <section class="article-sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources & further reading</h2><ul>{article.data.sources.map(s=><li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>)}</ul><a class="article-back" href="/explore/">← Return to reading catalogue</a></section>
+    <header class="article-hero">
+      <div class="site-wrap">
+        <div class="article-topbar">
+          <a href="/explore/" class="article-breadcrumb">← Archive Catalogue</a>
+          <button
+            type="button"
+            class="save-btn save-btn--hero"
+            data-save-article
+            data-url={articleUrl}
+            data-title={article.data.title}
+            data-category={article.data.category}
+            data-section={article.data.section}
+            data-minutes={article.data.minutes}
+            aria-pressed="false"
+          >
+            <span data-save-label>Save</span>
+          </button>
+        </div>
+        <div class="mini-rule article-kicker">
+          {article.data.section === 'library' ? 'PSYCHOLOGY LIBRARY' : 'RESEARCH & PERSPECTIVES'} / {article.data.category}
+        </div>
+        <h1>{article.data.title}</h1>
+        <p class="article-summary">{subtitle ?? article.data.excerpt}</p>
+        <div class="article-meta">
+          <span>{article.data.level}</span>
+          <span>{article.data.minutes} min read</span>
+          {author && <span>By {author}</span>}
+          {reviewer && <span>Reviewed by {reviewer}</span>}
+          {published && <span>Published <time datetime={published.toISOString()}>{dateLabel(published)}</time></span>}
+          {updated && <span>Updated <time datetime={updated.toISOString()}>{dateLabel(updated)}</time></span>}
+        </div>
       </div>
-    </div></div>
-    {related.length>0 && <section class="related"><div class="site-wrap"><h2>Continue reading</h2><div class="related-grid">{related.map(a=><a href={route(a)}><strong>{a.data.title}</strong><span>{a.data.category} ↗</span></a>)}</div></div></section>}
+    </header>
+
+    <div class="article-body-shell">
+      <div class="site-wrap article-columns">
+        <aside class="article-aside">
+          <div class="aside-head">
+            <strong>Contents</strong>
+            <span class="reading-eta" data-reading-pct>{article.data.minutes} min left</span>
+          </div>
+          <nav class="article-toc" aria-label="Article contents">
+            {headings.filter(h => h.depth === 2).map(h => (
+              <a href={`#${h.slug}`}>{h.text}</a>
+            ))}
+          </nav>
+          <div class="aside-actions">
+            <a href="/explore/">← All readings</a>
+          </div>
+        </aside>
+
+        <div data-reading-body data-reading-minutes={article.data.minutes}>
+          <p class="article-status">
+            <strong>Editorial note:</strong> {reviewStatus}. <a href="/editorial/">Read our editorial standards</a>
+          </p>
+          <article class="article-prose" data-pagefind-body>
+            <Content />
+          </article>
+          <section class="article-sources" aria-labelledby="sources-title">
+            <span class="mini-rule">REFERENCES</span>
+            <h2 id="sources-title">Sources &amp; further reading</h2>
+            <ol>
+              {article.data.sources.map(s => (
+                <li>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} <span aria-hidden="true">↗</span></a>
+                </li>
+              ))}
+            </ol>
+            <a class="article-back" href="/explore/">← Return to reading catalogue</a>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    {related.length > 0 && (
+      <section class="related">
+        <div class="site-wrap">
+          <span class="mini-rule">CONTINUE READING</span>
+          <h2>Related archive entries</h2>
+          <div class="related-grid">
+            {related.map((a, i) => (
+              <a href={route(a)}>
+                <span class="related-idx">0{i + 1} / {a.data.category}</span>
+                <strong>{a.data.title}</strong>
+                <span class="related-meta">{a.data.minutes} min read ↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
   </main>
 </Base>

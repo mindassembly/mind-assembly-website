@@ -2,7 +2,7 @@
 // Run from the ROOT of the existing GitHub repository after adding Astro files there.
 import fs from 'node:fs';
 import path from 'node:path';
-import { renderSiteHeader } from '../src/layouts/site-header.mjs';
+import { renderSiteHeader, renderArchiveOverlays } from '../src/layouts/site-header.mjs';
 
 const cwd = process.cwd();
 const out = path.join(cwd, 'public');
@@ -23,7 +23,8 @@ for (const file of pages) {
       if (/<header\b[\s\S]*?aria-label="Main navigation"[\s\S]*?<\/header>/.test(html)) {
         const header = renderSiteHeader('/' + file);
         html = html.replace(/<header\b[\s\S]*?<\/header>/, () => header);
-        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/site-header.css">\n<script src="/scripts/mobile-navigation.js" defer></script>\n</head>');
+        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/site-header.css">\n<script src="/scripts/mobile-navigation.js" defer></script>\n<script src="/scripts/archive-ui.js" defer></script>\n</head>');
+        html = html.replace('</body>', () => renderArchiveOverlays() + '\n</body>');
         if (file === 'join.html') {
           html = html.replace(/(<div class="announcement">[\s\S]*?<\/div>\s*<\/div>)\s*(<header class="ma-header">[\s\S]*?<\/header>)/, '$2\n$1');
         }
