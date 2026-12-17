@@ -48,3 +48,9 @@
 .article-prose[data-reading-font="serif"]{font-family:var(--serif)}
 .article-toc{display:flex}
 @media print{.reading-progress,.reading-controls,.article-aside{display:none!important}.article-columns{display:block}.article-prose{font-size:12pt!important;color:black}}
+.filter-button,.filter-count,.collection-tab,.search-clear,.result-summary,.card-meta,.article-card p,.card-bottom a,.card-bottom span,.article-meta span,.article-breadcrumb,.article-toc a,.sidebar-note,.catalog-sidebar h3,.article-status,.article-back,.related a span{font-size:14px}
+.filter-count,.card-meta span:last-child,.card-bottom span,.result-summary,.sidebar-note{color:#555c58}
+.card-bottom{flex-wrap:wrap;gap:10px}
+.catalog-search:focus-within{outline:2px solid var(--rust);outline-offset:2px}
+.article-aside{max-height:calc(100vh - 50px);overflow:auto;padding:3px}
+@media(max-width:760px){.article-aside{max-height:none;overflow:visible}}

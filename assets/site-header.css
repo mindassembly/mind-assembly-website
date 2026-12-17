@@ -115,3 +115,7 @@
 .ma-saved-trigger,button[data-save-reading]{font:600 14px/1.3 "DM Sans",Arial,sans-serif;background:#fffdf8;color:#963e23;border:1px solid #b29d89;border-radius:4px;min-height:40px;padding:6px 10px;cursor:pointer}
 button[data-save-reading][aria-pressed="true"]{background:#efe4d6}
 .ma-search-dialog li button{font-size:14px;margin-bottom:8px}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #963e23!important;outline-offset:3px}
+.ma-header [hidden],.ma-search-dialog [hidden]{display:none!important}
+@media(max-width:420px){.ma-header .ma-header__brand{font-size:14px;letter-spacing:0}.ma-header .ma-header__brand img{width:26px;height:26px}.ma-header .ma-header__inner{width:calc(100% - 24px);gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
