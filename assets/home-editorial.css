@@ -1225,3 +1225,5 @@
 }
 .ma-home-mood h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); }
 .ma-home-mood p { margin: .7rem 0 0; max-width: 57ch; }
+.ma-home-intro .ma-home-ear{margin-top:1.2rem;font-size:15px;line-height:1.6;max-width:50ch}
+.ma-home-ear a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
