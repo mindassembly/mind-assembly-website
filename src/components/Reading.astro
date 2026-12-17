@@ -51,6 +51,7 @@ const url = route(article);
               type="button"
               class="mini-btn"
               data-save-article
+                    aria-label={`Save ${article.data.title}`}
               data-url={url}
               data-title={article.data.title}
               data-category={article.data.category}
@@ -67,7 +68,7 @@ const url = route(article);
           <span>{article.data.level}</span>
           <span>{minutes} min read ({words} words)</span>
           {provenance.map(item => <span>{item}</span>)}
-          {article.data.sources.length > 0 && <a href="#sources-title" style="color:var(--cerulean)">{article.data.sources.length} sources</a>}
+          {article.data.sources.length > 0 && <a href="#sources-title" style="color:var(--cerulean)">{article.data.sources.length} {article.data.sources.length === 1 ? "source" : "sources"}</a>}
         </div>
       </div>
     </header>
@@ -109,7 +110,7 @@ const url = route(article);
             </div>
             <pre class="citation-output" data-citation-output></pre>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-              <p class="citation-note">Generated strictly from verified page metadata. Missing authors or dates appear as Mind Assembly / n.d.</p>
+              <p class="citation-note">Generated from available page metadata; check the citation before use. Missing authors are omitted; undated entries use n.d.</p>
               <button type="button" class="mini-btn" data-citation-copy>Copy citation</button>
             </div>
           </section>

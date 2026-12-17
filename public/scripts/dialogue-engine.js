@@ -7,6 +7,45 @@
   let indexData = null;
   let indexPromise = null;
   let activeCmdIdx = -1;
+  let overlayOpener = null;
+  let activeOverlay = null;
+  function activateOverlay(overlay) {
+    if (activeOverlay === overlay) return;
+    if (activeOverlay) {
+      activeOverlay.hidden = true;
+      activeOverlay.removeAttribute('data-open');
+    } else overlayOpener = document.activeElement;
+    activeOverlay = overlay;
+    for (const el of document.body.children) {
+      if (el !== overlay && !el.inert) {
+        el.inert = true;
+        el.dataset.dlInert = 'true';
+      }
+    }
+    overlay.inert = false;
+    delete overlay.dataset.dlInert;
+  }
+  function deactivateOverlay(overlay) {
+    if (activeOverlay !== overlay) return;
+    activeOverlay = null;
+    document.querySelectorAll('[data-dl-inert]').forEach(el => {
+      el.inert = false;
+      delete el.dataset.dlInert;
+    });
+    overlayOpener?.focus();
+    overlayOpener = null;
+  }
+  function trapTab(event) {
+    if (event.key !== 'Tab' || !activeOverlay) return;
+    const items = [...activeOverlay.querySelectorAll('a[href],button,input,select,textarea,[tabindex="0"]')]
+      .filter(el => !el.disabled && el.getClientRects().length);
+    if (!items.length) return;
+    if (event.shiftKey && (document.activeElement === items[0] || !activeOverlay.contains(document.activeElement))) {
+      event.preventDefault(); items.at(-1).focus();
+    } else if (!event.shiftKey && (document.activeElement === items.at(-1) || !activeOverlay.contains(document.activeElement))) {
+      event.preventDefault(); items[0].focus();
+    }
+  }
 
   function esc(val) {
     return String(val ?? '').replace(/[&<>"']/g, ch => ({
@@ -118,8 +157,13 @@
   // 2. LOCAL READING COLLECTION (Zero Server Sync)
   // =========================================================
   function getCollection() {
-    const raw = loadJSON(COL_KEY, []);
-    return Array.isArray(raw) ? raw.filter(i => i && i.url && i.title) : [];
+    const legacy = loadJSON('ma-saved-readings-v1', []);
+    const raw = loadJSON(COL_KEY, null);
+    const valid = i => i && typeof i.title === 'string' && /^\/(library|research)\/[a-z0-9-]+\/$/.test(i.url);
+    if (Array.isArray(raw)) return raw.filter(valid);
+    const migrated = Array.isArray(legacy) ? legacy.filter(valid).map(i => ({ ...i, status: 'To read' })) : [];
+    saveJSON(COL_KEY, migrated);
+    return migrated;
   }
 
   function syncCollectionUI() {
@@ -134,6 +178,7 @@
     document.querySelectorAll('[data-save-article]').forEach(btn => {
       const saved = urls.has(btn.dataset.url);
       btn.setAttribute('aria-pressed', String(saved));
+      btn.setAttribute('aria-label', `${saved ? 'Saved' : 'Save'} ${btn.dataset.title || 'reading'}`);
       const label = btn.querySelector('[data-save-label]');
       if (label) label.textContent = saved ? 'Saved' : 'Save';
       else btn.textContent = saved ? 'Saved' : 'Save';
@@ -202,13 +247,15 @@
     if (!drawer) return;
     if (open) {
       syncCollectionUI();
+      activateOverlay(drawer);
       drawer.hidden = false;
       requestAnimationFrame(() => drawer.setAttribute('data-open', 'true'));
       document.body.classList.add('dl-locked');
       drawer.querySelector('[data-col-close]')?.focus();
     } else {
       drawer.removeAttribute('data-open');
-      document.body.classList.remove('dl-locked');
+      deactivateOverlay(drawer);
+      if (!activeOverlay) document.body.classList.remove('dl-locked');
       setTimeout(() => { if (!drawer.hasAttribute('data-open')) drawer.hidden = true; }, 190);
     }
   }
@@ -263,6 +310,7 @@
     const dlg = document.querySelector('[data-cmd-dialog]');
     if (!dlg) return;
     if (open) {
+      activateOverlay(dlg);
       dlg.hidden = false;
       requestAnimationFrame(() => dlg.setAttribute('data-open', 'true'));
       document.body.classList.add('dl-locked');
@@ -277,7 +325,8 @@
       renderCmdResults(input?.value || '', data.items || []);
     } else {
       dlg.removeAttribute('data-open');
-      document.body.classList.remove('dl-locked');
+      deactivateOverlay(dlg);
+      if (!activeOverlay) document.body.classList.remove('dl-locked');
       setTimeout(() => { if (!dlg.hasAttribute('data-open')) dlg.hidden = true; }, 160);
     }
   }
@@ -290,7 +339,7 @@
     const url = meta.url || window.location.href;
     const author = meta.author ? meta.author.trim() : '';
     const year = meta.year ? meta.year.trim() : 'n.d.';
-    const authorDisplay = author || 'Mind Assembly';
+    const authorDisplay = author || '';
     const accessed = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
     if (style === 'mla') {
@@ -300,12 +349,12 @@
     if (style === 'bibtex') {
       const slug = (title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'entry').slice(0, 32);
       const yr = meta.year || 'nd';
-      return `@online{mindassembly_${slug}_${yr},\n  author = {${authorDisplay}},\n  title = {${title}},\n  organization = {Mind Assembly},\n  year = {${yr}},\n  url = {${url}},\n  note = {Accessed ${accessed}}\n}`;
+      return `@online{mindassembly_${slug}_${yr},\n  ${authorDisplay ? `author = {${authorDisplay}},\n  ` : ''}title = {${title}},\n  organization = {Mind Assembly},\n  year = {${yr}},\n  url = {${url}},\n  note = {Accessed ${accessed}}\n}`;
     }
     if (style === 'chicago') {
-      return `${authorDisplay}. "${title}." Mind Assembly. ${meta.year ? `${meta.year}. ` : ''}Accessed ${accessed}. ${url}.`;
+      return `${authorDisplay ? authorDisplay + ". " : ""}"${title}." Mind Assembly. ${meta.year ? `${meta.year}. ` : ''}Accessed ${accessed}. ${url}.`;
     }
-    return `${authorDisplay}. (${year}). ${title}. Mind Assembly. ${url}`;
+    return author ? `${author}. (${year}). ${title}. Mind Assembly. ${url}` : `${title}. (${year}). Mind Assembly. ${url}`;
   }
 
   function initCitationTool() {
@@ -345,7 +394,8 @@
   function initReader() {
     const prose = document.querySelector('.article-prose');
     if (!prose) return;
-    const prefs = loadJSON(READER_KEY, { font: 'serif', size: 18, focus: false });
+    const stored = loadJSON(READER_KEY, null) || loadJSON('ma-reading-v1', {});
+    const prefs = { font: stored?.font === 'sans' ? 'sans' : 'serif', size: Number.isFinite(stored?.size) ? Math.max(16, Math.min(23, stored.size)) : 18, focus: stored?.focus === true };
     const html = document.documentElement;
 
     function applyPrefs() {
@@ -372,7 +422,7 @@
     }));
     document.querySelectorAll('[data-reader-size]').forEach(b => b.addEventListener('click', () => {
       const delta = Number(b.dataset.readerSize || 0);
-      prefs.size = Math.max(15, Math.min(23, prefs.size + delta));
+      prefs.size = Math.max(16, Math.min(23, prefs.size + delta));
       saveJSON(READER_KEY, prefs); applyPrefs();
     }));
 
@@ -452,8 +502,9 @@
   });
 
   document.addEventListener('keydown', e => {
+    trapTab(e);
     const dlg = document.querySelector('[data-cmd-dialog]');
-    const isCmdOpen = dlg && !dlg.hidden;
+    const isCmdOpen = activeOverlay === dlg;
     const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '');
 
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -471,12 +522,12 @@
       setDrawerOpen(false);
       return;
     }
-    if (isCmdOpen && ['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) {
+    if (isCmdOpen && e.target === cmdInput && ['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) {
       const rows = [...document.querySelectorAll('[data-cmd-results] [role="option"]')];
       if (!rows.length) return;
       if (e.key === 'ArrowDown') { e.preventDefault(); activeCmdIdx = (activeCmdIdx + 1) % rows.length; }
       if (e.key === 'ArrowUp') { e.preventDefault(); activeCmdIdx = (activeCmdIdx - 1 + rows.length) % rows.length; }
-      if (e.key === 'Enter') {
+      if (e.key === 'Enter' && e.target === cmdInput) {
         const target = rows[activeCmdIdx]?.dataset.cmdUrl;
         if (target) { e.preventDefault(); window.location.href = target; }
         return;
@@ -497,6 +548,7 @@
     openCollection: () => setDrawerOpen(true)
   };
 
+  window.addEventListener('storage', e => { if (e.key === COL_KEY || e.key === null) syncCollectionUI(); });
   syncCollectionUI();
   initCitationTool();
   initReader();

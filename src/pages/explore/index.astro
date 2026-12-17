@@ -130,7 +130,7 @@ const route = (a) => `/${a.data.section}/${a.id}/`;
                   <p>{article.data.excerpt}</p>
                   <div class="lib-card-trust">
                     <span>{article.data.author ? `By ${article.data.author}` : 'Collective draft'}</span>
-                    {article.data.sources.length > 0 && <> · <a href={`${url}#sources-title`}>{article.data.sources.length} sources</a></>}
+                    {article.data.sources.length > 0 && <> · <a href={`${url}#sources-title`}>{article.data.sources.length} {article.data.sources.length === 1 ? "source" : "sources"}</a></>}
                   </div>
                 </div>
                 <div class="lib-card-foot">
@@ -139,6 +139,7 @@ const route = (a) => `/${a.data.section}/${a.id}/`;
                     type="button"
                     class="mini-btn"
                     data-save-article
+                    aria-label={`Save ${article.data.title}`}
                     data-url={url}
                     data-title={article.data.title}
                     data-category={article.data.category}

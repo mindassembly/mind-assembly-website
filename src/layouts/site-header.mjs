@@ -35,11 +35,11 @@ export function renderSiteHeader(pathname) {
         ${nav}
       </nav>
       <div class="ma-header__tools">
-        <button class="ma-tool-btn" type="button" data-cmd-open aria-label="Search Mind Assembly (Command+K)">
+        <a class="ma-tool-btn" href="/explore/" data-cmd-open aria-label="Search Mind Assembly (Command+K)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <span class="ma-tool-label">Search</span>
           <kbd class="ma-kbd" aria-hidden="true">⌘K</kbd>
-        </button>
+        </a>
         <button class="ma-tool-btn" type="button" data-col-open aria-label="Open reading collection">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>
           <span class="ma-tool-label">List</span>

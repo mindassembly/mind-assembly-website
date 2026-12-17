@@ -6,7 +6,7 @@ export async function GET({ site }) {
   const articles = await getCollection('articles');
   const paths = [
     '/', '/about', '/people', '/explore/', '/join', '/faq', '/contact',
-    '/events/', '/projects/', '/ear/', '/unanswered-questions/',
+    '/events/', '/projects/', '/studios/', '/ear/', '/unanswered-questions/',
     ...projects.flatMap(project => (project.outputs ?? []).map(output => output.url).filter(url => url.startsWith('/projects/'))),
     ...members.filter(member => 'bio' in member).map(member => `/people/${member.slug}/`), '/editorial/', '/editorial-board/', '/privacy/', '/learning/', '/assembly-review/',
     ...articles.map(article => `/${article.data.section}/${article.id}/`),
