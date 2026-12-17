@@ -23,13 +23,14 @@ const route = a => `/${a.data.section}/${a.id}/`;
 <Base title={article.data.title} description={article.data.excerpt}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")} />
   <main id="main">
+    <progress class="reading-progress" id="reading-progress" max="100" value="0" aria-label="Reading progress" hidden></progress>
     <header class="article-hero"><div class="site-wrap"><a href="/explore/" class="article-breadcrumb">← Back to Explore</a><div class="mini-rule" style="margin-top:31px">{article.data.section==='library'?'PSYCHOLOGY LIBRARY':'RESEARCH & PERSPECTIVES'} / {article.data.category}</div><h1>{article.data.title}</h1><p class="article-summary">{subtitle ?? article.data.excerpt}</p><div class="article-meta"><span>{article.data.level}</span><span>{article.data.minutes} minute read</span>{author && <span>By {author}</span>}
       {article.data.sources.length > 0 && <a href="#sources-title">{article.data.sources.length} sources</a>}
       {reviewer && <span>Reviewed by {reviewer}</span>}
       {published && <time datetime={published.toISOString()}>Published {dateLabel(published)}</time>}
       {updated && <time datetime={updated.toISOString()}>Updated {dateLabel(updated)}</time>}
       </div></div></header>
-    <div class="article-body-shell"><div class="site-wrap article-columns"><aside class="article-aside"><strong>On this page</strong><nav class="article-toc" aria-label="Article contents">{headings.filter(h=>h.depth===2).map(h=><a href={`#${h.slug}`}>{h.text}</a>)}</nav></aside>
+    <div class="article-body-shell"><div class="site-wrap article-columns"><aside class="article-aside"><details class="reading-contents" open><summary>On this page</summary><nav class="article-toc" aria-label="Article contents">{headings.filter(h=>h.depth===2 || h.depth===3).map(h=><a href={`#${h.slug}`}>{h.text}</a>)}</nav></details><div class="reading-controls" hidden><button type="button" data-size="-1" aria-label="Decrease text size">A−</button><button type="button" data-size="1" aria-label="Increase text size">A+</button><button type="button" data-reading-font aria-pressed="false">Serif</button></div></aside>
       <div><p class="article-status">{reviewStatus}. <a href="/editorial/">Editorial standards</a></p>
         <article class="article-prose" data-pagefind-body><Content /></article>
         <section class="article-sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources & further reading</h2><ul>{article.data.sources.map(s=><li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>)}</ul><a class="article-back" href="/explore/">← Return to reading catalogue</a></section>
@@ -37,4 +38,5 @@ const route = a => `/${a.data.section}/${a.id}/`;
     </div></div>
     {related.length>0 && <section class="related"><div class="site-wrap"><h2>Continue reading</h2><div class="related-grid">{related.map(a=><a href={route(a)}><strong>{a.data.title}</strong><span>{a.data.category} ↗</span></a>)}</div></div></section>}
   </main>
+  <script src="/scripts/reading-controls.js" defer></script>
 </Base>
