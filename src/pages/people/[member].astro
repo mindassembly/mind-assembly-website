@@ -28,56 +28,132 @@ const initials = member.name.split(' ').map(part => part[0]).slice(0, 2).join(''
 <Base title={member.name} description={`Member portfolio for ${member.name} at Mind Assembly.`} active="People">
   <link slot="head" rel="stylesheet" href="/assets/member-portfolios.css" />
   <main id="main" class="site-wrap portfolio" data-ink={ink}>
-    <a class="back" href="/people.html#collective">Back to Our People</a>
+    <a class="back" href="/people.html#collective">← Back to Our People</a>
     <header class="profile-header">
       <div class:list={['member-print', { 'has-portrait': member.photo }]}>
-      {member.photo ? <img src={member.photo} alt={`Portrait of ${member.name}`} width="880" height="1100" /> : <span aria-hidden="true">{initials}</span>}
-    </div>
+        {member.photo
+          ? <img src={member.photo} alt={`Portrait of ${member.name}`} width="880" height="1100" />
+          : <span aria-hidden="true">{initials}</span>}
+      </div>
       <div class="profile-copy">
-        <p class="eyebrow">Mind Assembly member</p>
+        <p class="eyebrow">Mind Assembly / Member Folio</p>
         <h1>{member.name}</h1>
         {member.role && <p class="member-role">{member.role}</p>}
         {member.bio && <p class="bio">{member.bio}</p>}
-        {member.portfolioPdf && <p><a class="profile-link" href={member.portfolioPdf}>View full portfolio (PDF)</a></p>}
-        {member.profile && <a class="profile-link" href={member.profile} target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>}
+        <div class="profile-links">
+          {member.portfolioPdf && <a class="profile-btn" href={member.portfolioPdf}>Full portfolio (PDF) ↗</a>}
+          {member.profile && <a class="profile-link" href={member.profile} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}
+        </div>
       </div>
     </header>
-    {member.interests && <section class="portfolio-section">
-      <h2>Interests</h2>
-      <p>{member.interests}</p>
-    </section>}
-    {Boolean(member.work?.length) && <section class="portfolio-section">
-      <h2>{member.role ? "Selected engagements" : "Selected work"}</h2>
-      <ul class="work-list">
-        {member.work?.map(item => <li>
-          <h3>{item.url ? <a href={item.url}>{item.title}</a> : item.title}</h3>
-          {item.description && <p>{item.description}</p>}
-        </li>)}
-      </ul>
-    </section>}
+    {member.interests && (
+      <section class="portfolio-section">
+        <span class="mini-rule">FOCUS AREAS</span>
+        <h2>Interests</h2>
+        <p>{member.interests}</p>
+      </section>
+    )}
+    {Boolean(member.work?.length) && (
+      <section class="portfolio-section">
+        <span class="mini-rule">ARCHIVE</span>
+        <h2>{member.role ? 'Selected engagements' : 'Selected work'}</h2>
+        <ul class="work-list">
+          {member.work?.map((item, idx) => (
+            <li>
+              <span class="work-idx">0{idx + 1}</span>
+              <div>
+                <h3>{item.url ? <a href={item.url}>{item.title}</a> : item.title}</h3>
+                {item.description && <p>{item.description}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </main>
 </Base>
 
 <style>
-  .portfolio { padding-block: clamp(24px, 5vw, 72px); }
-  .back, .profile-link { color: #8b3a25; text-underline-offset: .26em; font-weight: 700; }
-  .profile-header {
-    display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-    margin-top: 24px; background: #faf5eb; border: 1px solid #d9cbb9;
+  .portfolio { padding-block: clamp(28px, 5vw, 68px); }
+  .back {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rust);
+    text-decoration: none;
   }
-  .profile-header .member-print { min-height: clamp(240px, 37vw, 470px); }
-  .profile-header .member-print span { font-size: clamp(104px, 20vw, 268px); }
-  .profile-copy { align-self: center; padding: clamp(24px, 5vw, 72px); }
-  .eyebrow { color: #594b40; margin: 0 0 10px; font-size: .875rem; font-weight: 700; letter-spacing: .075em; text-transform: uppercase; }
-  h1 { margin: 0; font: 500 clamp(44px, 7vw, 108px)/.98 var(--serif); letter-spacing: -.055em; overflow-wrap: anywhere; }
-  .member-role { color: #594b40; font-weight: 650; margin-top: 1rem; }
-  .bio { max-width: 62ch; margin-top: 1.25rem; }
-  .profile-link { display: inline-block; margin-top: 24px; }
-  .portfolio-section { border-bottom: 1px solid #d9cbb9; padding-block: 26px; }
-  .portfolio-section h2 { font: 500 2rem/1.2 var(--serif); margin-bottom: .5rem; }
-  .work-list { padding-left: 1.25rem; }
-  @media (max-width: 620px) {
+  .back:hover { text-decoration: underline; }
+  .profile-header {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    margin-top: 22px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .profile-header .member-print { min-height: clamp(260px, 38vw, 480px); border: 0; border-right: 1px solid var(--line); }
+  .profile-header .member-print span { font-size: clamp(104px, 18vw, 240px); }
+  .profile-copy { align-self: center; padding: clamp(28px, 5vw, 68px); }
+  .eyebrow {
+    color: var(--rust);
+    margin: 0 0 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font: 500 clamp(42px, 6.2vw, 88px)/0.98 var(--serif);
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+  }
+  .member-role { color: var(--ink-soft); font-weight: 600; margin-top: 1rem; font-size: 15px; }
+  .bio { max-width: 60ch; margin-top: 1.2rem; line-height: 1.72; color: var(--ink-soft); }
+  .profile-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 26px; }
+  .profile-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    background: var(--ink);
+    color: #fbf9f4;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .profile-btn:hover { background: var(--rust); }
+  .profile-link {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rust);
+    text-underline-offset: 0.25em;
+  }
+  .portfolio-section {
+    border-top: 1px solid var(--line);
+    padding-block: 30px;
+    max-width: 78ch;
+  }
+  .portfolio-section h2 { font: 500 2.1rem/1.15 var(--serif); margin: 0.45rem 0 0.75rem; }
+  .portfolio-section p { line-height: 1.7; color: var(--ink-soft); }
+  .work-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+  .work-list li {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    gap: 14px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .work-idx { font-size: 11px; font-weight: 700; color: var(--rust); font-variant-numeric: tabular-nums; padding-top: 4px; }
+  .work-list h3 { margin: 0 0 4px; font: 500 21px/1.25 var(--serif); }
+  .work-list p { margin: 0; font-size: 14px; }
+  @media (max-width: 700px) {
     .profile-header { grid-template-columns: 1fr; }
-    .profile-header .member-print { min-height: 215px; }
+    .profile-header .member-print { min-height: 220px; border-right: 0; border-bottom: 1px solid var(--line); }
   }
 </style>

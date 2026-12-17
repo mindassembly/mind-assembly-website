@@ -6,64 +6,76 @@ import Base from '../layouts/Base.astro';
     <section class="ear-hero">
       <div class="site-wrap ear-grid">
         <div>
+          <span class="ear-kicker">WELLBEING / LISTENING SPACE</span>
           <h1>Ear</h1>
           <p class="ear-lead">A free space to be heard, for anyone 18 or older.</p>
           <p>Sometimes you just want someone to hear you. You can talk at your own pace and share as much or as little as you want.</p>
-          <a class="ear-button" href="#request">Request a conversation</a>
+          <a class="ear-button ear-button--light" href="#request">Request a conversation</a>
         </div>
-        <img src="/assets/ear-listening-room.webp" width="1440" height="960" alt="Two chairs angled toward each other in a quiet room" />
+        <figure class="ear-figure">
+          <img src="/assets/ear-listening-room.webp" width="1440" height="960" alt="Two chairs angled toward each other in a quiet room" />
+        </figure>
       </div>
     </section>
 
     <div class="site-wrap ear-content">
-      <section aria-labelledby="expect">
-        <h2 id="expect">What to expect</h2>
-        <p>You’ll speak one-to-one with Rishab, an MSc Clinical Psychology student and the organiser of Ear at Mind Assembly. I’ll listen without judging, offering advice, or trying to fix what you share.</p>
-        <p>Choose voice or live text when you request a conversation. I’ll reply by email to arrange a time and send a Google Meet link. You can keep your camera off. If you choose text, you can type in the meeting chat.</p>
-        <p>Ear is for listening. It does not offer therapy, counselling, diagnosis, medical advice, or emergency support. This form is for arranging the conversation and is not monitored for urgent help.</p>
-        <p>You can use a nickname, skip anything you don’t want to discuss, or end the conversation whenever you want.</p>
-      </section>
-      <section aria-labelledby="privacy">
-        <h2 id="privacy">Privacy and safety</h2>
-        <p>Ear does not record conversations. Mind Assembly stores your contact details, format preference, and consent confirmations so Rishab can arrange the conversation. Your email address is used to arrange the conversation. Please leave the details of what you want to talk about out of the request.</p>
-        <p>Email and Google Meet have their own privacy settings and may retain messages or account information. If there’s a serious and immediate safety concern or a legal obligation to share information, privacy may be limited. If you’re in immediate danger, call 112 in India.</p>
-      </section>
-      <section aria-labelledby="ear-helplines">
-        <h2 id="ear-helplines">India helplines</h2>
-        <p>These services can help if you need urgent assistance or mental health support.</p>
-        <ul>
-          <li><strong>Emergency services</strong> · <a href="tel:112">112</a> for immediate danger or a medical emergency.</li>
-          <li><strong>Tele-MANAS</strong> · <a href="tel:+9114416?oai_link_source=model_response_hotline">14416</a> for free, 24/7 mental health support.</li>
-          <li><strong>Women Helpline</strong> · <a href="tel:181">181</a> for women seeking support or information.</li>
-        </ul>
-        <p><a href="https://www.india.gov.in/directory/helpline">National helpline directory</a> · <a href="https://telemanas.mohfw.gov.in/home?oai_link_source=model_response_hotline">Tele-MANAS website</a></p>
-      </section>
-      <section class="ear-request" id="request" aria-labelledby="request-title">
-        <h2 id="request-title">Request a conversation</h2>
-        <p>Send your request here. Rishab will reply to your email address to arrange a time.</p>
-        <form id="ear-consent">
-          <label class="ear-field" for="ear-name">First name or nickname (optional)</label>
-          <input id="ear-name" name="name" type="text" maxlength="80" />
-          <label class="ear-field" for="ear-email">Reply email</label>
-          <input id="ear-email" name="email" type="email" autocomplete="email" maxlength="254" required />
-          <label class="ear-field" for="ear-format">How would you like to talk?</label>
-          <select id="ear-format" name="format" required>
-            <option value="">Choose one</option>
-            <option value="Voice">Voice</option>
-            <option value="Live text">Live text</option>
-          </select>
-          <fieldset>
-            <legend>Before you continue</legend>
-            <label><input name="adult" type="checkbox" required /> <span>I confirm that I am 18 years old or older.</span></label>
-            <label><input name="scope" type="checkbox" required /> <span>I understand Ear offers listening only and does not provide therapy, advice, or emergency support.</span></label>
-            <label><input name="contact" type="checkbox" required /> <span>I understand how my request will be used and agree to be contacted by email to arrange the conversation.</span></label>
-          </fieldset>
-          <div id="ear-turnstile"></div>
-          <button class="ear-button" type="submit" disabled>Send request</button>
-          <p id="ear-status" role="status"></p>
-          <noscript><p>Enable JavaScript to send your request.</p></noscript>
-        </form>
-      </section>
+      <div class="ear-columns">
+        <div class="ear-info">
+          <section aria-labelledby="expect">
+            <span class="mini-rule">01 / FORMAT</span>
+            <h2 id="expect">What to expect</h2>
+            <p>You’ll speak one-to-one with Rishab, an MSc Clinical Psychology student and the organiser of Ear at Mind Assembly. I’ll listen without judging, offering advice, or trying to fix what you share.</p>
+            <p>Choose voice or live text when you request a conversation. I’ll reply by email to arrange a time and send a Google Meet link. You can keep your camera off. If you choose text, you can type in the meeting chat.</p>
+            <p>Ear is for listening. It does not offer therapy, counselling, diagnosis, medical advice, or emergency support. This form is for arranging the conversation and is not monitored for urgent help.</p>
+            <p>You can use a nickname, skip anything you don’t want to discuss, or end the conversation whenever you want.</p>
+          </section>
+          <section aria-labelledby="privacy">
+            <span class="mini-rule">02 / BOUNDARIES</span>
+            <h2 id="privacy">Privacy and safety</h2>
+            <p>Ear does not record conversations. Mind Assembly stores your contact details, format preference, and consent confirmations so Rishab can arrange the conversation. Your email address is used to arrange the conversation. Please leave the details of what you want to talk about out of the request.</p>
+            <p>Email and Google Meet have their own privacy settings and may retain messages or account information. If there’s a serious and immediate safety concern or a legal obligation to share information, privacy may be limited. If you’re in immediate danger, call 112 in India.</p>
+          </section>
+          <section class="ear-helplines" aria-labelledby="ear-helplines">
+            <span class="mini-rule">03 / URGENT SUPPORT</span>
+            <h2 id="ear-helplines">India helplines</h2>
+            <p>These services can help if you need urgent assistance or mental health support.</p>
+            <ul>
+              <li><strong>Emergency services</strong> · <a href="tel:112">112</a> for immediate danger or a medical emergency.</li>
+              <li><strong>Tele-MANAS</strong> · <a href="tel:+9114416?oai_link_source=model_response_hotline">14416</a> for free, 24/7 mental health support.</li>
+              <li><strong>Women Helpline</strong> · <a href="tel:181">181</a> for women seeking support or information.</li>
+            </ul>
+            <p><a href="https://www.india.gov.in/directory/helpline">National helpline directory</a> · <a href="https://telemanas.mohfw.gov.in/home?oai_link_source=model_response_hotline">Tele-MANAS website</a></p>
+          </section>
+        </div>
+
+        <section class="ear-request" id="request" aria-labelledby="request-title">
+          <span class="mini-rule">REQUEST / 18+ ONLY</span>
+          <h2 id="request-title">Request a conversation</h2>
+          <p>Send your request here. Rishab will reply to your email address to arrange a time.</p>
+          <form id="ear-consent">
+            <label class="ear-field" for="ear-name">First name or nickname (optional)</label>
+            <input id="ear-name" name="name" type="text" maxlength="80" />
+            <label class="ear-field" for="ear-email">Reply email</label>
+            <input id="ear-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+            <label class="ear-field" for="ear-format">How would you like to talk?</label>
+            <select id="ear-format" name="format" required>
+              <option value="">Choose one</option>
+              <option value="Voice">Voice</option>
+              <option value="Live text">Live text</option>
+            </select>
+            <fieldset>
+              <legend>Before you continue</legend>
+              <label><input name="adult" type="checkbox" required /> <span>I confirm that I am 18 years old or older.</span></label>
+              <label><input name="scope" type="checkbox" required /> <span>I understand Ear offers listening only and does not provide therapy, advice, or emergency support.</span></label>
+              <label><input name="contact" type="checkbox" required /> <span>I understand how my request will be used and agree to be contacted by email to arrange the conversation.</span></label>
+            </fieldset>
+            <div id="ear-turnstile"></div>
+            <button class="ear-button" type="submit" disabled>Send request</button>
+            <p id="ear-status" role="status"></p>
+            <noscript><p>Enable JavaScript to send your request.</p></noscript>
+          </form>
+        </section>
+      </div>
     </div>
   </main>
 </Base>
@@ -73,26 +85,112 @@ import Base from '../layouts/Base.astro';
 </script>
 
 <style>
-  .ear-hero { padding: clamp(2.5rem, 7vw, 6rem) 0; }
-  .ear-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 6vw, 6rem); }
-  .ear-grid img { display: block; width: 100%; height: auto; }
-  h1 { font: 500 clamp(4.5rem, 13vw, 10rem)/.92 var(--serif); margin: 0 0 .2em; letter-spacing: -.065em; }
-  .ear-lead { font: 500 clamp(1.45rem, 3vw, 2.15rem)/1.25 var(--serif); }
-  p { max-width: 66ch; line-height: 1.7; }
-  h2 { font: 500 clamp(1.75rem, 4vw, 2.6rem)/1.2 var(--serif); margin: 0 0 .8rem; }
-  .ear-content { padding-bottom: clamp(2rem, 6vw, 5rem); }
-  .ear-content > section { padding: 1.7rem 0; border-top: 1px solid var(--line); }
-  .ear-content .ear-request { padding: clamp(1rem, 4vw, 2.25rem); background: var(--paper); border: 1px solid var(--line); }
-  form { max-width: 38rem; }
-  .ear-field { display: block; font-weight: 700; margin: .8rem 0 .35rem; }
-  input[type="text"], input[type="email"], select { width: 100%; min-height: 44px; padding: .55rem; border: 1px solid #82776c; background: white; color: var(--ink); font: inherit; }
-  fieldset { margin: 1.2rem 0; border: 1px solid var(--line); padding: .85rem; }
-  legend { font-weight: 700; padding-inline: .3rem; }
-  fieldset label { display: flex; gap: .65rem; align-items: start; padding: .4rem 0; line-height: 1.5; }
-  fieldset input { flex: none; margin-top: .3em; }
-  .ear-button { display: inline-flex; min-height: 44px; align-items: center; padding: .65rem 1rem; border: 0; background: var(--ink); color: white; text-decoration: none; font: 700 1rem var(--sans); }
-  .ear-button:hover { background: #843b22; }
-  #ear-turnstile { margin-bottom: .85rem; }
-  .ear-button:disabled { opacity: .65; }
-  @media (max-width: 740px) { .ear-grid { grid-template-columns: 1fr; } }
+  .ear-hero {
+    background: var(--ink);
+    color: #f4eee4;
+    border-bottom: 3px solid var(--rust);
+    padding: clamp(3rem, 7vw, 6rem) 0;
+  }
+  .ear-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5.5rem);
+  }
+  .ear-kicker {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e2a481;
+    margin-bottom: 12px;
+  }
+  .ear-figure {
+    margin: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .ear-figure img { display: block; width: 100%; height: auto; }
+  h1 {
+    font: 500 clamp(4.5rem, 11vw, 8.8rem)/0.92 var(--serif);
+    margin: 0 0 0.22em;
+    letter-spacing: -0.055em;
+    color: #fbf9f4;
+  }
+  .ear-lead {
+    font: 500 clamp(1.35rem, 2.6vw, 1.9rem)/1.28 var(--serif);
+    color: #e2a481;
+    margin: 0 0 1rem;
+  }
+  .ear-hero p:not(.ear-lead) { color: #cfd5da; max-width: 50ch; margin: 0 0 1.8rem; }
+  p { max-width: 66ch; line-height: 1.72; }
+  h2 { font: 500 clamp(1.75rem, 3.2vw, 2.45rem)/1.18 var(--serif); margin: 0.5rem 0 0.85rem; }
+  .ear-content { padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .ear-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .ear-info > section {
+    padding: 1.65rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .ear-info > section:first-child { border-top: 0; padding-top: 0; }
+  .ear-helplines {
+    background: var(--folio);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--ink) !important;
+    padding: 1.5rem !important;
+    margin-top: 1rem;
+  }
+  .ear-helplines ul { padding-left: 1.2rem; margin: 0.75rem 0; }
+  .ear-helplines li { margin-bottom: 0.45rem; }
+  .ear-helplines a { color: var(--rust); font-weight: 600; text-underline-offset: 0.2em; }
+  .ear-request {
+    position: sticky;
+    top: 98px;
+    padding: clamp(1.4rem, 3.5vw, 2.4rem);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--rust);
+  }
+  .ear-field { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.03em; margin: 1rem 0 0.35rem; }
+  input[type="text"], input[type="email"], select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #b5a998;
+    border-radius: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: inherit;
+  }
+  fieldset { margin: 1.35rem 0; border: 1px solid var(--line); padding: 0.95rem 1rem; }
+  legend { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding-inline: 0.35rem; color: var(--rust); }
+  fieldset label { display: flex; gap: 0.65rem; align-items: start; padding: 0.45rem 0; font-size: 14px; line-height: 1.5; }
+  fieldset input { flex: none; margin-top: 0.28em; accent-color: var(--rust); }
+  .ear-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    padding: 0 1.4rem;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: #fbf9f4;
+    text-decoration: none;
+    font: 700 12px/1 var(--sans);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .ear-button:hover { background: var(--rust); border-color: var(--rust); }
+  .ear-button--light { background: var(--rust); border-color: var(--rust); }
+  .ear-button--light:hover { background: #a94f29; border-color: #a94f29; }
+  #ear-turnstile { margin-bottom: 1rem; }
+  .ear-button:disabled { opacity: 0.55; cursor: not-allowed; }
+  @media (max-width: 900px) {
+    .ear-grid, .ear-columns { grid-template-columns: 1fr; }
+    .ear-request { position: static; }
+  }
 </style>

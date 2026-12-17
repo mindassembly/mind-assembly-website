@@ -1,21 +1,24 @@
+/* Archival Member Specimen Grid & Portfolios */
 .members {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 36px 22px;
+  gap: 32px 20px;
   margin-top: 28px;
 }
 
 .member {
   min-width: 0;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #d6c9b8;
+  padding: 0 0 20px;
+  border-bottom: 1px solid #cfc4b4;
+  display: flex;
+  flex-direction: column;
 }
 
-[data-ink="0"] { --print-paper: #263c36; --print-ink: #f2dab1; }
-[data-ink="1"] { --print-paper: #dec2a6; --print-ink: #5b3528; }
-[data-ink="2"] { --print-paper: #d4ddcf; --print-ink: #2e4c43; }
-[data-ink="3"] { --print-paper: #783c34; --print-ink: #fae3c9; }
-[data-ink="4"] { --print-paper: #eddcb8; --print-ink: #483b5a; }
+[data-ink="0"] { --print-paper: #111820; --print-ink: #e8cfa9; }
+[data-ink="1"] { --print-paper: #7e3722; --print-ink: #f7ead7; }
+[data-ink="2"] { --print-paper: #2c403a; --print-ink: #e7dfd0; }
+[data-ink="3"] { --print-paper: #d9cfc0; --print-ink: #1e2832; }
+[data-ink="4"] { --print-paper: #3b374a; --print-ink: #f0e3cb; }
 
 .member-print {
   position: relative;
@@ -23,72 +26,98 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  min-height: 152px;
+  min-height: 176px;
   background: var(--print-paper);
   color: var(--print-ink);
+  border: 1px solid #cfc4b4;
 }
 
 .member-print::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 9%;
+  inset: 10px;
   border: 1px solid currentColor;
-  opacity: .26;
+  opacity: 0.24;
 }
 
 .member-print::after {
   content: "";
   position: absolute;
   z-index: -1;
-  width: 128%;
+  width: 120%;
   aspect-ratio: 1;
-  top: 19%;
-  left: 31%;
+  top: 24%;
+  left: 34%;
   border: 1px solid currentColor;
   border-radius: 50%;
-  box-shadow: 0 0 0 14px var(--print-paper), 0 0 0 15px currentColor, 0 0 0 29px var(--print-paper), 0 0 0 30px currentColor;
-  opacity: .24;
+  opacity: 0.16;
 }
 
 .member-print span {
-  font: 500 clamp(54px, 8vw, 116px)/1 var(--serif);
-  letter-spacing: -.075em;
-  padding-right: .075em;
+  font: 500 clamp(54px, 7vw, 108px)/1 var(--serif, "Playfair Display", Georgia, serif);
+  letter-spacing: -0.06em;
+  padding-right: 0.06em;
+  transition: transform 0.22s ease;
 }
 
-.portfolio-card { display: block; color: inherit; text-decoration: none; }
+.portfolio-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.portfolio-card:hover .member-print span {
+  transform: scale(1.05);
+}
 .portfolio-card h3 {
-  margin: 12px 0 4px;
-  font: 500 clamp(21px, 3vw, 35px)/1.14 var(--serif);
-  letter-spacing: -.025em;
+  margin: 14px 0 6px;
+  font: 500 clamp(22px, 2.5vw, 30px)/1.12 var(--serif, "Playfair Display", Georgia, serif);
+  letter-spacing: -0.025em;
   overflow-wrap: anywhere;
 }
-.portfolio-card-action, .member .linkedin {
-  font-size: .875rem;
+.portfolio-card-action,
+.member .linkedin {
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 11px;
   font-weight: 700;
-  text-underline-offset: .24em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-underline-offset: 0.26em;
 }
-.portfolio-card-action { color: #843925; }
-.portfolio-card:hover .portfolio-card-action, .portfolio-card:focus-visible .portfolio-card-action { text-decoration: underline; }
-.member .linkedin { display: inline-block; color: #55483c; margin-top: 12px; }
-.portfolio-card:focus-visible, .member .linkedin:focus-visible { outline: 2px solid #843925; outline-offset: 4px; }
+.portfolio-card-action { color: #8f3e22; }
+.portfolio-card:hover .portfolio-card-action,
+.portfolio-card:focus-visible .portfolio-card-action { text-decoration: underline; }
+.member .linkedin {
+  display: inline-block;
+  color: #5c5850;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.portfolio-card:focus-visible,
+.member .linkedin:focus-visible {
+  outline: 2px solid #8f3e22;
+  outline-offset: 4px;
+}
 
 @media (max-width: 760px) {
   .members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
-  .member-print { min-height: 122px; }
+  .member-print { min-height: 132px; }
 }
-@media (max-width: 330px) {
+@media (max-width: 360px) {
   .members { grid-template-columns: 1fr; }
 }
 
-.member-print:has(img) { aspect-ratio: 5 / 3; }
+.member-print:has(img) { aspect-ratio: 4 / 3; }
 .member-print img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 38%;
+  object-position: 50% 34%;
 }
 .profile-header .member-print.has-portrait { aspect-ratio: 4 / 5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .member-print span { transition: none; }
+}

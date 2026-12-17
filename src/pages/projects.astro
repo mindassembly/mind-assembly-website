@@ -3,23 +3,41 @@ import Section from '../layouts/Section.astro';
 import { projects } from '../data/programme';
 ---
 <Section title="Projects and research" description="Follow project proposals, ongoing work and outputs from the collective.">
-  <article>
-    <h2><a href="/unanswered-questions/">The Unanswered Questions Project</a></h2>
+  <article class="project-feature">
+    <span class="mini-rule">OPEN CALL / INQUIRY</span>
+    <h2><a href="/unanswered-questions/">The Unanswered Questions Project ↗</a></h2>
     <p>Bring a psychology question and explore it in a blog post or short research brief.</p>
   </article>
-  <label for="project-search">Search by topic, category or status</label>
-  <input type="search" id="project-search" />
-  <p id="project-count" role="status"></p>
-  {projects.map(project => <article data-project>
-    <h2>{project.title}</h2>
-    <p>{project.category} · {project.status}</p>
-    <p>{project.description}</p>
-    {project.objectives && <p>{project.objectives}</p>}
-    {project.team?.length > 0 && <p>Team members · {project.team.join(', ')}</p>}
-    {project.timeline && <p>Timeline · {project.timeline}</p>}
-    {project.outputs?.length > 0 && <ul>{project.outputs.map(link => <li><a href={link.url}>{link.title}</a></li>)}</ul>}
-  </article>)}
+
+  <div class="project-toolbar">
+    <label for="project-search">Search projects by topic, category, or status</label>
+    <input type="search" id="project-search" placeholder="e.g. body image, essay, published..." />
+    <p id="project-count" role="status">{projects.length} {projects.length === 1 ? 'entry' : 'entries'} shown</p>
+  </div>
+
+  <div class="project-list">
+    {projects.map((project, idx) => (
+      <article data-project class="project-entry">
+        <div class="project-meta">
+          <span class="project-idx">PR-{String(idx + 1).padStart(2, '0')}</span>
+          <span>{project.category}</span>
+          <span class="project-status">{project.status}</span>
+        </div>
+        <h2>{project.title}</h2>
+        <p>{project.description}</p>
+        {project.objectives && <p>{project.objectives}</p>}
+        {project.team?.length > 0 && <p>Team members · {project.team.join(', ')}</p>}
+        {project.timeline && <p>Timeline · {project.timeline}</p>}
+        {project.outputs?.length > 0 && (
+          <ul class="project-outputs">
+            {project.outputs.map(link => <li><a href={link.url}>{link.title} ↗</a></li>)}
+          </ul>
+        )}
+      </article>
+    ))}
+  </div>
 </Section>
+
 <script>
   const search = document.querySelector<HTMLInputElement>('#project-search');
   const count = document.querySelector('#project-count');
@@ -31,6 +49,59 @@ import { projects } from '../data/programme';
       project.hidden = !project.textContent.toLowerCase().includes(query);
     }
     const visible = projects.filter(project => !project.hidden).length;
-    count.textContent = visible ? `${visible} matching ${visible === 1 ? 'entry' : 'entries'}` : 'No entries match your search.';
+    if (count) {
+      count.textContent = visible
+        ? `${visible} matching ${visible === 1 ? 'entry' : 'entries'}`
+        : 'No entries match your search.';
+    }
   });
 </script>
+
+<style>
+  .project-feature {
+    background: var(--folio);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--rust);
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 2rem;
+  }
+  .project-feature h2 { margin: 0.45rem 0 0.5rem; }
+  .project-feature h2 a { text-decoration: none; color: var(--ink); }
+  .project-feature h2 a:hover { color: var(--rust); }
+  .project-toolbar label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.5rem;
+  }
+  #project-count {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0.65rem 0 0;
+  }
+  .project-entry {
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+    margin-block: 1.75rem;
+  }
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .project-idx { color: var(--ink); border-right: 1px solid var(--line); padding-right: 10px; }
+  .project-status { color: var(--rust); margin-left: auto; }
+  .project-entry h2 { margin: 0 0 0.5rem; }
+  .project-outputs { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+  .project-outputs a { font-weight: 700; font-size: 14px; color: var(--rust); }
+</style>

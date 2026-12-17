@@ -5,44 +5,98 @@ import { discussions } from '../data/programme';
 const groups = ['Confirmed', 'Proposed', 'Past'] as const;
 ---
 <Section title="Events and discussions" description="Journal clubs, academic conversations and past events from Mind Assembly.">
-  {!discussions.some(event => event.status === 'Confirmed') && <p>There are currently no confirmed events.</p>}
+  {!discussions.some(event => event.status === 'Confirmed') && (
+    <p class="events-notice">There are currently no confirmed upcoming events.</p>
+  )}
   {groups.map(status => {
     const entries = discussions.filter(event => event.status === status);
-    return entries.length > 0 && <section>
-      <h2>{status === 'Past' ? 'Past events' : status === 'Confirmed' ? 'Upcoming events' : 'Under discussion'}</h2>
-      {entries.map(event => <article id={event.anchor}>
-        <h3>{event.title}</h3>
-        <p>{event.description}</p>
-        {event.photos && event.photos.length > 0 && <ul class="event-gallery" aria-label={event.title + ' photos'}>
-          {event.photos.map(photo => <li>
-            <a href={photo.src}><img src={photo.src} alt={photo.alt} width="1120" height="840" loading="lazy" decoding="async" /></a>
-          </li>)}
-        </ul>}
-        {event.date && <p><time datetime={event.date}>{event.date}</time></p>}
-        {status === 'Confirmed' && event.registration && <p><a href={event.registration}>Register</a></p>}
-        {event.materials?.length > 0 && <ul>{event.materials.map(link => <li><a href={link.url}>{link.title}</a></li>)}</ul>}
-      </article>)}
-    </section>;
+    return entries.length > 0 && (
+      <section class="events-group">
+        <span class="mini-rule">{status.toUpperCase()}</span>
+        <h2>{status === 'Past' ? 'Past events' : status === 'Confirmed' ? 'Upcoming events' : 'Under discussion'}</h2>
+        {entries.map(event => (
+          <article id={event.anchor} class="event-entry">
+            <div class="event-head">
+              <h3>{event.title}</h3>
+              <span class="event-status">{event.status}</span>
+            </div>
+            <p>{event.description}</p>
+            {event.photos && event.photos.length > 0 && (
+              <ul class="event-gallery" aria-label={event.title + ' photos'}>
+                {event.photos.map(photo => (
+                  <li>
+                    <a href={photo.src}><img src={photo.src} alt={photo.alt} width="1120" height="840" loading="lazy" decoding="async" /></a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {event.date && <p><time datetime={event.date}>{event.date}</time></p>}
+            {status === 'Confirmed' && event.registration && <p><a href={event.registration}>Register ↗</a></p>}
+            {event.materials?.length > 0 && (
+              <ul>{event.materials.map(link => <li><a href={link.url}>{link.title}</a></li>)}</ul>
+            )}
+          </article>
+        ))}
+      </section>
+    );
   })}
 </Section>
 
 <style>
+  .events-notice {
+    border-left: 3px solid var(--rust);
+    background: var(--folio);
+    padding: 0.85rem 1.15rem;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .events-group { margin-top: 2.5rem; }
+  .events-group h2 { margin-top: 0.45rem; }
+  .event-entry {
+    border-top: 1px solid var(--line);
+    padding-top: 1.4rem;
+    margin-block: 1.5rem;
+  }
+  .event-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .event-status {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rust);
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    background: var(--cream);
+  }
   .event-gallery {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
     gap: 0.75rem;
     list-style: none;
     padding: 0;
+    margin-top: 1.25rem;
   }
-
   .event-gallery a {
     display: block;
+    border: 1px solid var(--line);
+    overflow: hidden;
   }
-
   .event-gallery img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 0.5rem;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+  .event-gallery a:hover img { transform: scale(1.03); }
+  @media (prefers-reduced-motion: reduce) {
+    .event-gallery img { transition: none; }
   }
 </style>
