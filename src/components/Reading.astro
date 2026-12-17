@@ -1,42 +1,142 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import { DOMAIN_COLORS, countWords, estimateReadingMinutes, formatHonestProvenance } from '../lib/reading-meta';
+
 const { article } = Astro.props;
 const { Content, headings } = await render(article);
 const all = await getCollection('articles');
-const related = all.filter(a=>a.id!==article.id && a.data.category===article.data.category).concat(all.filter(a=>a.id!==article.id && a.data.category!==article.data.category && a.data.section===article.data.section)).slice(0,3);
+const related = all
+  .filter(a => a.id !== article.id && a.data.category === article.data.category)
+  .concat(all.filter(a => a.id !== article.id && a.data.category !== article.data.category && a.data.section === article.data.section))
+  .slice(0, 3);
+
 const { author, reviewer, published, updated, subtitle, reviewStatus } = article.data;
-const dateLabel = (date: Date) => date.toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+const words = countWords(article.body || '');
+const minutes = estimateReadingMinutes(article.body || '');
+const color = DOMAIN_COLORS[article.data.category] || '#B84327';
+const provenance = formatHonestProvenance({ author, reviewer, published, updated });
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const pubYear = published ? String(published.getUTCFullYear()) : updated ? String(updated.getUTCFullYear()) : '';
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: article.data.title,
   description: article.data.excerpt,
-  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  wordCount: words,
+  mainEntityOfPage: canonicalUrl,
   publisher: { '@type': 'Organization', name: 'Mind Assembly', url: Astro.site?.href },
   ...(author && { author: { '@type': 'Person', name: author } }),
   ...(published && { datePublished: published.toISOString() }),
   ...(updated && { dateModified: updated.toISOString() })
 };
 const route = a => `/${a.data.section}/${a.id}/`;
+const url = route(article);
 ---
 <Base title={article.data.title} description={article.data.excerpt}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")} />
-  <main id="main">
-    <progress class="reading-progress" id="reading-progress" max="100" value="0" aria-label="Reading progress" hidden></progress>
-    <header class="article-hero"><div class="site-wrap"><a href="/explore/" class="article-breadcrumb">← Back to Explore</a><div class="mini-rule" style="margin-top:31px">{article.data.section==='library'?'PSYCHOLOGY LIBRARY':'RESEARCH & PERSPECTIVES'} / {article.data.category}</div><h1>{article.data.title}</h1><p class="article-summary">{subtitle ?? article.data.excerpt}</p><div class="article-meta"><span>{article.data.level}</span><span>{article.data.minutes} minute read</span>{author && <span>By {author}</span>}
-      <button type="button" data-save-reading={route(article)} data-save-title={article.data.title} aria-pressed="false" hidden>Save</button>{article.data.sources.length > 0 && <a href="#sources-title">{article.data.sources.length} sources</a>}
-      {reviewer && <span>Reviewed by {reviewer}</span>}
-      {published && <time datetime={published.toISOString()}>Published {dateLabel(published)}</time>}
-      {updated && <time datetime={updated.toISOString()}>Updated {dateLabel(updated)}</time>}
-      </div></div></header>
-    <div class="article-body-shell"><div class="site-wrap article-columns"><aside class="article-aside"><details class="reading-contents" open><summary>On this page</summary><nav class="article-toc" aria-label="Article contents">{headings.filter(h=>h.depth===2 || h.depth===3).map(h=><a href={`#${h.slug}`}>{h.text}</a>)}</nav></details><div class="reading-controls" hidden><button type="button" data-size="-1" aria-label="Decrease text size">A−</button><button type="button" data-size="1" aria-label="Increase text size">A+</button><button type="button" data-reading-font aria-pressed="false">Serif</button></div></aside>
-      <div><p class="article-status">{reviewStatus}. <a href="/editorial/">Editorial standards</a></p>
-        <article class="article-prose" data-pagefind-body><Content /></article>
-        <section class="article-sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources & further reading</h2><ul>{article.data.sources.map(s=><li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>)}</ul><a class="article-back" href="/explore/">← Return to reading catalogue</a></section>
+  <div class="reading-progress" aria-hidden="true"><div class="reading-progress__bar" data-reading-bar></div></div>
+  <main id="main" style={`--dot:${color}`}>
+    <header class="article-hero">
+      <div class="site-wrap">
+        <div class="article-topbar">
+          <a href="/explore/" class="article-breadcrumb">← Psychology Library</a>
+          <div class="reader-toolbar" role="toolbar" aria-label="Reader controls">
+            <button type="button" class="mini-btn" data-reader-focus aria-pressed="false">Focus</button>
+            <button type="button" class="mini-btn" data-reader-font aria-pressed="false">Sans</button>
+            <button type="button" class="mini-btn" data-reader-size="-1" aria-label="Decrease text size">A−</button>
+            <button type="button" class="mini-btn" data-reader-size="1" aria-label="Increase text size">A+</button>
+            <button
+              type="button"
+              class="mini-btn"
+              data-save-article
+              data-url={url}
+              data-title={article.data.title}
+              data-category={article.data.category}
+              data-minutes={minutes}
+              data-color={color}
+              aria-pressed="false"
+            ><span data-save-label>Save</span></button>
+          </div>
+        </div>
+        <div class="mini-rule" style="margin-top:24px;color:var(--dot)">{article.data.section === 'library' ? 'PSYCHOLOGY LIBRARY' : 'RESEARCH & PERSPECTIVES'} / {article.data.category}</div>
+        <h1>{article.data.title}</h1>
+        <p class="article-summary">{subtitle ?? article.data.excerpt}</p>
+        <div class="article-meta">
+          <span>{article.data.level}</span>
+          <span>{minutes} min read ({words} words)</span>
+          {provenance.map(item => <span>{item}</span>)}
+          {article.data.sources.length > 0 && <a href="#sources-title" style="color:var(--cerulean)">{article.data.sources.length} sources</a>}
+        </div>
       </div>
-    </div></div>
-    {related.length>0 && <section class="related"><div class="site-wrap"><h2>Continue reading</h2><div class="related-grid">{related.map(a=><a href={route(a)}><strong>{a.data.title}</strong><span>{a.data.category} ↗</span></a>)}</div></div></section>}
+    </header>
+    <div class="article-body-shell">
+      <div class="site-wrap article-columns">
+        <aside class="article-aside">
+          <div class="aside-head">
+            <strong>On this page</strong>
+            <span data-reading-pct>0%</span>
+          </div>
+          <nav class="article-toc" aria-label="Article contents">
+            {headings.filter(h => h.depth === 2 || h.depth === 3).map(h => <a href={`#${h.slug}`}>{h.text}</a>)}
+          </nav>
+        </aside>
+        <div>
+          <p class="article-status"><strong>Editorial status:</strong> {reviewStatus}. <a href="/editorial/">Editorial standards</a></p>
+          <article class="article-prose" data-pagefind-body><Content /></article>
+
+          <section
+            class="citation-box"
+            aria-labelledby="cite-heading"
+            data-citation-box
+            data-title={article.data.title}
+            data-author={author || ''}
+            data-year={pubYear}
+            data-url={canonicalUrl}
+          >
+            <div class="citation-head">
+              <div>
+                <span class="mini-rule" style="color:var(--cerulean)">CITE THIS READING</span>
+                <h2 id="cite-heading" style="margin:4px 0 0;font:500 20px/1.2 var(--serif)">Citation export</h2>
+              </div>
+              <div class="citation-tabs" role="group" aria-label="Citation style">
+                <button type="button" class="mini-btn" data-cite-style="apa" aria-pressed="true">APA 7</button>
+                <button type="button" class="mini-btn" data-cite-style="mla" aria-pressed="false">MLA 9</button>
+                <button type="button" class="mini-btn" data-cite-style="chicago" aria-pressed="false">Chicago</button>
+                <button type="button" class="mini-btn" data-cite-style="bibtex" aria-pressed="false">BibTeX</button>
+              </div>
+            </div>
+            <pre class="citation-output" data-citation-output></pre>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <p class="citation-note">Generated strictly from verified page metadata. Missing authors or dates appear as Mind Assembly / n.d.</p>
+              <button type="button" class="mini-btn" data-citation-copy>Copy citation</button>
+            </div>
+          </section>
+
+          <section class="article-sources" aria-labelledby="sources-title">
+            <h2 id="sources-title">Sources &amp; further reading</h2>
+            <ul>{article.data.sources.map(s => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>)}</ul>
+            <a class="article-back" href="/explore/">← Return to Psychology Library</a>
+          </section>
+        </div>
+      </div>
+    </div>
+    {related.length > 0 && (
+      <section class="related">
+        <div class="site-wrap">
+          <span class="mini-rule">CONTINUE READING</span>
+          <h2>Related readings</h2>
+          <div class="related-grid">
+            {related.map(a => (
+              <a href={route(a)} style={`--dot:${DOMAIN_COLORS[a.data.category] || '#B84327'}`}>
+                <strong>{a.data.title}</strong>
+                <span>{a.data.category} · {estimateReadingMinutes(a.body || '')} min ↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
   </main>
-  <script src="/scripts/reading-controls.js" defer></script>
 </Base>

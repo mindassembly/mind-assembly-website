@@ -2,7 +2,7 @@
 // Run from the ROOT of the existing GitHub repository after adding Astro files there.
 import fs from 'node:fs';
 import path from 'node:path';
-import { renderSiteHeader } from '../src/layouts/site-header.mjs';
+import { renderSiteHeader, renderDialogueOverlays } from '../src/layouts/site-header.mjs';
 
 const cwd = process.cwd();
 const out = path.join(cwd, 'public');
@@ -13,6 +13,16 @@ const pages = [
   'main.js', 'styles.css', 'mind-assembly-icon.png', 'mind-assembly-logo.webp',
   '_redirects'
 ];
+
+const dialogueHead = `<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-header.css">
+<script src="/scripts/mobile-navigation.js" defer></script>
+<script src="/scripts/dialogue-engine.js" defer></script>
+</head>`;
+const overlays = renderDialogueOverlays();
+
 let copied = 0;
 for (const file of pages) {
   const source = path.join(cwd, file);
@@ -23,7 +33,10 @@ for (const file of pages) {
       if (/<header\b[\s\S]*?aria-label="Main navigation"[\s\S]*?<\/header>/.test(html)) {
         const header = renderSiteHeader('/' + file);
         html = html.replace(/<header\b[\s\S]*?<\/header>/, () => header);
-        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/site-header.css">\n<script src="/scripts/mobile-navigation.js" defer></script><script src="/scripts/library-search.js" defer></script><script src="/scripts/saved-readings.js" defer></script>\n</head>');
+        html = html.replace('</head>', dialogueHead);
+        if (html.includes('</body>')) {
+          html = html.replace('</body>', () => `${overlays}\n</body>`);
+        }
         if (file === 'join.html') {
           html = html.replace(/(<div class="announcement">[\s\S]*?<\/div>\s*<\/div>)\s*(<header class="ma-header">[\s\S]*?<\/header>)/, '$2\n$1');
         }
@@ -68,16 +81,14 @@ fs.writeFileSync(people, fs.readFileSync(people, 'utf8').replace('<!-- MEMBER DI
 
 // Old links to explore.html now reach the new Astro-generated Explore.
 fs.writeFileSync(path.join(out, 'explore.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/explore/"><link rel="canonical" href="/explore/"><meta name="robots" content="noindex"><title>Explore — Mind Assembly</title></head><body><p><a href="/explore/">Continue to the new Explore library</a></p></body></html>`);
-// Preserve the existing redirects and add a clean redirect if missing.
 const redirects = path.join(out, '_redirects');
 const existing = fs.existsSync(redirects) ? fs.readFileSync(redirects, 'utf8') : '';
 if (!existing.includes('/explore.html')) {
   fs.writeFileSync(redirects, existing.replace(/\s*$/, '\n') + '/explore.html /explore/ 301\n');
 }
-console.log(`Legacy pages imported (${copied} source entries); the published homepage stays the current one.`);
+console.log(`Legacy pages imported (${copied} source entries); Dialogue masthead, fonts & overlays injected.`);
 
 // Generate homepage counts and latest dated Library entry from repository content.
-// Dates are optional; no date is inferred from file order or modification time.
 const articleFiles = fs.readdirSync(path.join(cwd, 'src/content/articles')).filter(name => name.endsWith('.md'));
 const libraryEntries = articleFiles.map(name => {
   const source = fs.readFileSync(path.join(cwd, 'src/content/articles', name), 'utf8');
@@ -90,13 +101,13 @@ const libraryEntries = articleFiles.map(name => {
   return { id: name.slice(0, -3), ...fields };
 });
 const dated = libraryEntries.filter(a => a.section === 'library' && (a.published || a.updated))
-  .map(a => ({...a, date: new Date(a.published || a.updated)}))
-  .filter(a => Number.isFinite(a.date.valueOf())).sort((a,b) => b.date - a.date);
+  .map(a => ({ ...a, date: new Date(a.published || a.updated) }))
+  .filter(a => Number.isFinite(a.date.valueOf())).sort((a, b) => b.date - a.date);
 const latest = dated[0];
 const latestMarkup = latest
-  ? `<small><strong>Latest Library article</strong> · <time datetime="${latest.date.toISOString().slice(0,10)}">${latest.date.toLocaleDateString('en-GB',{dateStyle:'medium',timeZone:'UTC'})}</time> · <a href="/library/${encodeURIComponent(latest.id)}/">${escapeHtml(latest.title)}</a></small><br />`
+  ? `<small><strong>Latest Library article</strong> · <time datetime="${latest.date.toISOString().slice(0, 10)}">${latest.date.toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })}</time> · <a href="/library/${encodeURIComponent(latest.id)}/">${escapeHtml(latest.title)}</a></small><br />`
   : '';
 const home = path.join(out, 'index.html');
 fs.writeFileSync(home, fs.readFileSync(home, 'utf8')
-  .replace('<!-- HOME_COUNTS -->', `<a href="/people.html">${members.length} members</a> · <a href="/explore/">${libraryEntries.length} library entries</a>`)
+  .replace('<!-- HOME_COUNTS -->', `<a href="/people.html">${members.length} members</a> · <a href="/explore/">${libraryEntries.length} library entries</a> · <a href="/studios/">3 interactive studios</a>`)
   .replace('<!-- HOME_LATEST -->', latestMarkup));

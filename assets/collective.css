@@ -1,23 +1,59 @@
+/* Mind Assembly — DIALOGUE / SALON PRESS Overrides for Legacy Collective Pages */
+:root {
+  --paper: #F6F4EF;
+  --cream: #FFFFFF;
+  --paper2: #ECE8DF;
+  --navy: #14212E;
+  --navy2: #0F1A24;
+  --rust: #B84327;
+  --rust2: #9B361D;
+  --ink: #14212E;
+  --muted: #4B5866;
+  --line: rgba(20, 33, 46, 0.14);
+  --tan: #1E5C52;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html, body {
+  background: #F6F4EF;
+  color: #14212E;
+  font-family: var(--sans);
+}
+
+::selection { background: #B84327; color: #FFFFFF; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #B84327;
+  outline-offset: 3px;
+}
+
 .ma-footer-nav {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: .65rem 1.5rem;
+  gap: 0.65rem 1.5rem;
   padding: 1rem 1.5rem 1.4rem;
+  font: 500 12.5px/1.4 var(--mono);
 }
 
 .ma-footer-nav a {
   color: inherit;
   text-decoration: underline;
-  text-underline-offset: .2em;
-}
-
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
+  text-underline-offset: 0.22em;
 }
 
 .social-list > .social-link {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+/* Ensure comfortable >=44px mobile touch targets on legacy buttons/inputs */
+input[type="text"],
+input[type="email"],
+input[type="search"],
+select,
+button {
+  min-height: 44px;
 }
