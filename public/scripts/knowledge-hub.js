@@ -30,7 +30,9 @@
   function refresh() {
     const words = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
     deck = all.filter(card => {
-      const haystack = normalize(card.dataset.category + ' ' + card.textContent);
+      const title = card.querySelector('h3').textContent;
+      const aliases = { 'impostor-phenomenon': 'imposter syndrome impostor syndrome', 'brain-lateralisation': 'brain lateralization', 'nrem-sleep-stages': 'stages 1 2 3 4 non-rem', 'dualism-versus-materialism': 'physicalism mind body' };
+      const haystack = normalize([card.dataset.category, title, card.querySelector('[data-definition]').textContent, card.querySelector('[data-example]').textContent, card.querySelector('[data-caution]').textContent, aliases[card.id] || ''].join(' '));
       const matches = (category === 'All' || card.dataset.category === category) && words.every(word => haystack.includes(word));
       card.hidden = !matches;
       return matches;
