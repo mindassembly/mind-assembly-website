@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { concepts } from '../data/knowledge.mjs';
 import members from '../data/people.json';
 import { projects } from '../data/programme';
 import { DOMAIN_COLORS, countWords, estimateReadingMinutes } from '../lib/reading-meta';
@@ -77,7 +78,7 @@ export async function GET() {
     JSON.stringify({
       generated: new Date().toISOString(),
       domains: DOMAIN_COLORS,
-      items: [...articleEntries, ...projectEntries, ...memberEntries, ...pageEntries]
+      items: [...articleEntries, ...projectEntries, ...memberEntries, ...pageEntries, ...concepts.map(c => ({ id: `concept/${c.id}`, type: 'Concept', title: c.title, category: c.category, color: '#1F6346', excerpt: c.explanation, url: `/knowledge/#${c.id}` }))]
     }),
     {
       headers: {

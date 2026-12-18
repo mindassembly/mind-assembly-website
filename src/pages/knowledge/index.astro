@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categories, concepts } from '../../data/knowledge.mjs';
+import '../../styles/knowledge.css';
+---
+<Base title="Psychology Knowledge Hub" description="A searchable study companion with 67 psychology, neuroscience, sociology and philosophy concepts, practical examples, critical notes, references and revision flashcards.">
+  <main id="main" class="kh">
+    <section class="kh-hero">
+      <div class="site-wrap kh-hero-inner">
+        <div>
+          <a href="/explore/" class="kh-breadcrumb">Library / Knowledge Hub</a>
+          <h1>Understand the idea.<br/><em>Question the evidence.</em></h1>
+          <p>A study companion for psychology students, from classic theories to the brain, behaviour and philosophy. Read at your own pace or practise active recall.</p>
+        </div>
+        <aside class="kh-intro">
+          <strong>{concepts.length} concepts</strong>
+          <span>{categories.length} subject areas</span>
+          <p>Original introductory study notes with further reading. Editorial review is pending; these are not diagnostic or clinical guidance.</p>
+          <a href="/editorial/">Our editorial standards</a>
+        </aside>
+      </div>
+    </section>
+    <div class="site-wrap kh-main">
+      <section class="kh-controls" aria-label="Study controls" hidden data-kh-controls>
+        <div class="kh-control-row">
+          <label class="kh-search-label" for="kh-search">Find a concept<input type="search" id="kh-search" autocomplete="off" placeholder="Search theories, terms or examples…" /></label>
+          <div role="group" class="kh-mode" aria-label="Study mode">
+            <button type="button" data-mode="browse" aria-pressed="true">Browse</button>
+            <button type="button" data-mode="flashcards" aria-pressed="false">Flashcards</button>
+          </div>
+        </div>
+        <div class="kh-chips" role="group" aria-label="Filter subject">
+          <button type="button" data-category="All" aria-pressed="true">All subjects</button>
+          {categories.map(category => <button type="button" data-category={category} aria-pressed="false">{category}</button>)}
+        </div>
+        <p id="kh-count" role="status" aria-live="polite">{concepts.length} concepts</p>
+      </section>
+      <section class="kh-flash" hidden data-kh-flash aria-label="Revision flashcards">
+        <div class="kh-flash-top"><span data-kh-position></span><button type="button" data-kh-shuffle>Shuffle</button></div>
+        <div class="kh-flash-body">
+          <span data-kh-flash-category></span>
+          <h2 data-kh-flash-title></h2>
+          <p>Recall the meaning and an example before revealing the answer.</p>
+          <button type="button" data-kh-reveal aria-expanded="false" aria-controls="kh-answer">Reveal answer</button>
+          <div id="kh-answer" hidden>
+            <p data-kh-definition></p>
+            <p><strong>Example:</strong> <span data-kh-example></span></p>
+            <p><strong>Think critically:</strong> <span data-kh-caution></span></p>
+            <a data-kh-source>Further reading</a>
+          </div>
+        </div>
+        <div class="kh-flash-actions"><button type="button" data-kh-prev>Previous</button><button type="button" data-kh-next>Next</button></div>
+      </section>
+      <p hidden data-kh-empty>No concepts match your search. Try another term or choose All subjects.</p>
+      <div data-kh-browse data-pagefind-body>
+        {categories.map(category => <section class="kh-group" data-kh-group={category} aria-labelledby={`kh-${categories.indexOf(category)}`}>
+          <div class="kh-group-title"><h2 id={`kh-${categories.indexOf(category)}`}>{category}</h2><span>{concepts.filter(c=>c.category===category).length} concepts</span></div>
+          <div class="kh-grid">
+            {concepts.filter(c=>c.category===category).map(c => <article class="kh-card" id={c.id} data-kh-card data-category={c.category}>
+              <h3>{c.title}</h3>
+              <p data-definition>{c.explanation}</p>
+              <details>
+                <summary>Example, context &amp; source</summary>
+                <div class="kh-card-detail">
+                  <p><strong>Example</strong><span data-example>{c.example}</span></p>
+                  <p><strong>Think critically</strong><span data-caution>{c.caution}</span></p>
+                  <a data-source href={c.source.url}>{c.source.label} ↗</a>
+                  <p class="kh-related"><strong>Related ideas</strong>{concepts.filter(other=>other.category===category && other.id!==c.id).slice(0,2).map(other=><a href={`#${other.id}`}>{other.title}</a>)}</p>
+                </div>
+              </details>
+            </article>)}
+          </div>
+        </section>)}
+      </div>
+      <noscript><p>All notes are available above. Enable JavaScript for search and flashcards.</p></noscript>
+    </div>
+  </main>
+  <script src="/scripts/knowledge-hub.js" defer></script>
+</Base>

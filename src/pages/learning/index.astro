@@ -7,6 +7,7 @@ const slugs = ['how-to-read-a-methods-section', 'correlation-and-causation', 're
 const pathway = slugs.map(slug => readings.find(reading => reading.id === slug));
 ---
 <Section title="Learning pathways" description="Follow a sequence of readings in the psychology library.">
+  <section><h2>Psychology Knowledge Hub</h2><p>Explore key concepts, theories and thinkers with examples, critical notes and active-recall flashcards.</p><p><a href="/knowledge/">Browse the Knowledge Hub →</a></p></section>
   {pathway.every(Boolean) && <section>
     <h2>Understanding research</h2>
     <p>Start by reading a methods section, then practise judging causal claims, the quality of measures and the precision of results.</p>

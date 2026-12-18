@@ -1,5 +1,5 @@
 const groups = [
-  ['Journal', [['/explore/', 'Psychology Library'], ['/learning/', 'Learning Pathways'], ['/projects/', 'Projects & Research']]],
+  ['Journal', [['/explore/', 'Psychology Library'], ['/knowledge/', 'Knowledge Hub'], ['/learning/', 'Learning Pathways'], ['/projects/', 'Projects & Research']]],
   ['Collective', [['/about.html', 'About'], ['/people.html', 'Our People'], ['/events/', 'Events'], ['/join.html', 'Get Involved']]],
   ['Spaces', [['/ear/', 'Ear Listening Space'], ['/mood/', 'Mood & Reflection']]],
 ];
