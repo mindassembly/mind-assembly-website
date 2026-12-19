@@ -1,0 +1,85 @@
+name: Mobile regression
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [explore-astro]
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node --test tests/*.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.52.0
+          python -m playwright install --with-deps chromium
+      - name: Check mobile widths and studio interactions
+        run: |
+          python -m http.server 8732 --bind 127.0.0.1 --directory dist > /tmp/mind-http.log 2>&1 &
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import time
+          import urllib.request
+          base = 'http://127.0.0.1:8732'
+          for attempt in range(20):
+              try:
+                  urllib.request.urlopen(base, timeout=2)
+                  break
+              except Exception:
+                  time.sleep(.5)
+          routes = ['/', '/about.html', '/people.html', '/join.html', '/contact.html', '/faq.html', '/explore/', '/knowledge/', '/learning/', '/ear/', '/mood/', '/projects/', '/events/', '/privacy/', '/library/how-memory-changes/', '/studios/']
+          routes += ['/studios/' + p.parent.name + '/' for p in sorted(Path('dist/studios').glob('*/index.html'))]
+          failures = []
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch()
+              for width in [360, 390, 430, 768, 1280]:
+                  ctx = browser.new_context(viewport={'width':width,'height':844}, is_mobile=width<500, has_touch=width<500, device_scale_factor=1, reduced_motion='reduce')
+                  ctx.route('**/*', lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+                  page = ctx.new_page()
+                  for path in routes:
+                      try:
+                          res = page.goto(base + path, wait_until='load', timeout=15000)
+                          page.locator('main').first.wait_for(state='visible', timeout=5000)
+                          measures = page.evaluate('''() => ({client:document.documentElement.clientWidth, scroll:document.documentElement.scrollWidth, body:document.body.scrollWidth})''')
+                          if res.status != 200 or any(v > width + 1 for v in measures.values()):
+                              failures.append(f'{width}px {path}: HTTP {res.status}, {measures}')
+                      except Exception as exc:
+                          failures.append(f'{width}px {path}: {exc}')
+                  if width < 500:
+                      try:
+                          page.goto(base + '/studios/base-rate-intuition/')
+                          page.get_by_role('slider',name='Prevalence',exact=False).press('End')
+                          assert '475 of 500' in page.get_by_role('status').inner_text()
+                          page.goto(base + '/studios/attention-blindness/')
+                          page.get_by_role('button',name='Start manual comparison').tap()
+                          page.get_by_role('button',name='Switch image').tap()
+                          page.get_by_role('button',name='A mug on the desk').tap()
+                          assert 'You spotted the change' in page.get_by_role('status').inner_text()
+                          page.goto(base + '/studios/social-influence/')
+                          page.get_by_role('button',name='A',exact=True).tap()
+                          page.get_by_role('button',name='Continue to helping').tap()
+                          page.get_by_role('button',name='Reply and offer to help').tap()
+                          assert 'Diffusion of responsibility' in page.get_by_role('status').inner_text()
+                      except Exception as exc:
+                          failures.append(f'{width}px mobile activity: {exc}')
+                  print(f'Checked {len(routes)} routes at {width}px', flush=True)
+                  ctx.close()
+              browser.close()
+          if failures:
+              print('\n'.join(failures))
+              raise SystemExit(1)
+          print('All responsive checks passed.')
+          PY
