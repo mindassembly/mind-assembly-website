@@ -50,6 +50,10 @@
       document.getElementById('pwr-beta').textContent = `${Math.round(beta * 100)}%`;
       document.getElementById('pwr-overlap').textContent = `${Math.round(overlap * 100)}%`;
 
+      const simGrid = document.getElementById('pwr-sim-grid');
+      simGrid?.replaceChildren();
+      const simSummary = document.getElementById('pwr-sim-summary');
+      if(simSummary) simSummary.textContent='Run 100 hypothetical studies at these settings to see sampling variation.';
       const pwrMsg = power >= 0.8
         ? `Well-powered (${Math.round(power * 100)}%): If an effect of d = ${d.toFixed(2)} is real, a study with n = ${n}/group detects it roughly ${Math.round(power * 10)} out of 10 times.`
         : `Underpowered (${Math.round(power * 100)}%): A study this size would miss a real effect of d = ${d.toFixed(2)} about ${Math.round(beta * 100)}% of the time. Try increasing n or inspecting larger effects.`;
@@ -82,6 +86,12 @@
       pCtx.closePath();
       pCtx.fill();
 
+      // Left rejection tail under H1 (two-sided test).
+      pCtx.beginPath();
+      pCtx.moveTo(xToPx(minX), h-padB);
+      for(let x=minX;x<=-zc;x+=0.04) pCtx.lineTo(xToPx(x),yToPx(normPdf(x-ncp)));
+      pCtx.lineTo(xToPx(-zc),h-padB);pCtx.closePath();pCtx.fill();
+
       // H0 curve
       pCtx.strokeStyle = '#4B5866';
       pCtx.lineWidth = 2.2;
@@ -107,6 +117,8 @@
       pCtx.lineWidth = 1.8;
       pCtx.setLineDash([5, 4]);
       pCtx.beginPath();
+      pCtx.moveTo(xToPx(-zc), padT);
+      pCtx.lineTo(xToPx(-zc), h - padB);
       pCtx.moveTo(xToPx(zc), padT);
       pCtx.lineTo(xToPx(zc), h - padB);
       pCtx.stroke();
@@ -119,9 +131,18 @@
       pCtx.fillStyle = '#254E7A';
       pCtx.fillText(`H₁ (δ=${ncp.toFixed(1)})`, Math.min(w - 92, xToPx(ncp) - 24), h - 12);
       pCtx.fillStyle = '#B84327';
-      pCtx.fillText(`α=${alpha}`, xToPx(zc) + 5, padT + 14);
+      pCtx.fillText(`α/2=${Number(alpha)/2}`, Math.min(w-80,xToPx(zc)+5), padT+14);
     }
 
+    document.getElementById('pwr-simulate')?.addEventListener('click', () => {
+      const d=Number(dInput.value),n=Number(nInput.value),zc=zCritMap[aInput.value]||1.96;
+      const ncp=d*Math.sqrt(n/2), power=Math.max(0,Math.min(1,1-normCdf(zc-ncp)+normCdf(-zc-ncp)));
+      const grid=document.getElementById('pwr-sim-grid'), dots=[];
+      let detected=0;
+      for(let i=0;i<100;i++){const hit=Math.random()<power;const dot=document.createElement('i');if(hit){dot.className='detected';detected++}dots.push(dot)}
+      grid.replaceChildren(...dots);
+      document.getElementById('pwr-sim-summary').textContent=detected+' detected the effect; '+(100-detected)+' missed it. Expected about '+Math.round(100*power)+' detections. Run again to see sampling variation.';
+    });
     dInput.addEventListener('input', drawPower);
     nInput.addEventListener('input', drawPower);
     aInput.addEventListener('change', drawPower);
@@ -146,6 +167,10 @@
       null: {
         note: 'Near-zero linear correlation: knowing X tells you very little about Y. Add a point near (9.5, 9.5) to see how one outlier invents a trend.',
         pts: [[1.2,7.1],[2.0,2.5],[2.9,6.2],[3.4,4.1],[4.1,7.8],[4.8,2.2],[5.5,5.3],[6.1,3.0],[6.8,6.9],[7.4,2.8],[8.2,5.9],[8.7,3.7]]
+      },
+      curve: {
+        note: 'These points form a clear U-shaped relationship even though Pearson r is near zero. Pearson correlation captures linear association. Always look at the plot before interpreting a number.',
+        pts: [[1,8.2],[2,5.7],[3,3.3],[4,2.1],[5,1.7],[6,2.1],[7,3.3],[8,5.7],[9,8.2]]
       },
       outlier: {
         note: 'Nearly flat cluster except for one extreme point at (9.2, 9.2). Click "Remove last" to watch the correlation collapse.',
@@ -200,7 +225,7 @@
       updateCorrInsight(presets[activePreset].note);
       if (confoundBtn) confoundBtn.hidden = activePreset !== 'confound';
       const sr = document.getElementById('corr-sr-summary');
-      if (sr) sr.textContent = `${points.length} observations, Pearson r equals ${r.toFixed(2)}, shared variance ${Math.round(r2 * 100)} percent.`;
+      if (sr) sr.textContent = `${points.length} observations, Pearson r equals ${r.toFixed(2)}, squared linear correlation ${Math.round(r2 * 100)} percent.`;
 
       // Best-fit line
       cCtx.strokeStyle = '#B84327';
@@ -286,84 +311,55 @@
       { key: 'green', label: 'GREEN', hex: '#1E5C52' },
       { key: 'amber', label: 'AMBER', hex: '#A36A15' }
     ];
-    let trials = [];
-    let current = 0;
-    let t0 = 0;
-    let running = false;
-
-    function buildTrials() {
-      const list = [];
-      for (let i = 0; i < 4; i++) {
-        const c = colors[i % 4];
-        list.push({ word: c.label, ink: c.key, hex: c.hex, congruent: true, rt: 0, ok: false });
-      }
-      for (let i = 0; i < 4; i++) {
-        const w = colors[i % 4];
-        const ink = colors[(i + 1 + (i % 2)) % 4];
-        list.push({ word: w.label, ink: ink.key, hex: ink.hex, congruent: false, rt: 0, ok: false });
-      }
-      for (let i = list.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [list[i], list[j]] = [list[j], list[i]];
-      }
+    let trials=[],practice=true,current=0,t0=0,running=false,awaiting=false;
+    function buildTrials(isPractice){
+      const list=[];
+      const add=(w,ink)=>list.push({word:colors[w].label,ink:colors[ink].key,hex:colors[ink].hex,congruent:w===ink,rt:0,ok:false});
+      if(isPractice){add(0,0);add(1,2);add(2,2);add(3,0)}
+      else for(let w=0;w<4;w++){for(let i=0;i<3;i++)add(w,w);for(let ink=0;ink<4;ink++)if(ink!==w)add(w,ink)}
+      for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
       return list;
     }
-
-    function showTrial() {
-      if (current >= trials.length) {
-        running = false;
-        sRun.hidden = true;
-        sDone.hidden = false;
-        const cong = trials.filter(t => t.congruent && t.ok);
-        const inc = trials.filter(t => !t.congruent && t.ok);
-        const avg = arr => arr.length ? Math.round(arr.reduce((s, t) => s + t.rt, 0) / arr.length) : 0;
-        const cMs = avg(cong), iMs = avg(inc);
-        const max = Math.max(cMs, iMs, 1);
-        document.getElementById('stroop-c-ms').textContent = cMs ? `${cMs} ms` : '—';
-        document.getElementById('stroop-i-ms').textContent = iMs ? `${iMs} ms` : '—';
-        document.getElementById('sbar-c').style.width = `${(cMs / max) * 100}%`;
-        document.getElementById('sbar-i').style.width = `${(iMs / max) * 100}%`;
-        const delta = iMs - cMs;
-        document.getElementById('stroop-summary').textContent = (cMs && iMs)
-          ? `Illustrative 4-trial-per-condition difference: ${delta > 0 ? `+${delta}` : delta} ms (${trials.filter(t => t.ok).length}/8 accurate). With only 4 trials per condition, timing noise is large — this is for demonstration, not a reliable personal score. Incongruent trials typically slow down because automatic reading competes with naming the ink colour.`
-          : 'Complete all trials accurately to compare congruent vs. incongruent timing.';
+    const feedback=document.getElementById('stroop-practice-feedback');
+    const median=items=>{const a=items.map(t=>t.rt).sort((a,b)=>a-b);return a.length?Math.round((a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2):null};
+    function showTrial(){
+      if(current>=trials.length){
+        awaiting=false;running=false;
+        if(practice){sRun.hidden=true;sIntro.hidden=false;document.getElementById('stroop-start').textContent='Begin 24 trials';return;}
+        sRun.hidden=true;sDone.hidden=false;
+        const match=trials.filter(t=>t.congruent&&t.ok),conflict=trials.filter(t=>!t.congruent&&t.ok);
+        const c=median(match),i=median(conflict),max=Math.max(c||0,i||0,1);
+        document.getElementById('stroop-c-ms').textContent=c!==null?c+' ms':'—';
+        document.getElementById('stroop-i-ms').textContent=i!==null?i+' ms':'—';
+        document.getElementById('sbar-c').style.width=((c||0)/max*100)+'%';
+        document.getElementById('sbar-i').style.width=((i||0)/max*100)+'%';
+        document.getElementById('stroop-accuracy').textContent='Matching: '+match.length+'/12 correct. Conflicting: '+conflict.length+'/12 correct.';
+        document.getElementById('stroop-summary').textContent=match.length>=6&&conflict.length>=6
+          ?'Your median difference (conflicting minus matching): '+(i-c)+' ms. A positive value means slower responses on conflicting trials in this run. Practice, device, colour perception and random variation matter; this is not a clinical score.'
+          :'Too few correct answers in one condition for a meaningful timing comparison. You can try again without time pressure.';
         return;
       }
-      const tr = trials[current];
-      sIdx.textContent = String(current + 1);
-      sWord.textContent = tr.word;
-      sWord.style.color = tr.hex;
-      const srSt = document.getElementById('stroop-sr-status');
-      if (srSt) srSt.textContent = `Trial ${current + 1} of ${trials.length} ready.`;
-      t0 = performance.now();
+      const tr=trials[current];
+      sIdx.textContent=String(current+1);
+      sWord.textContent=tr.word;sWord.style.color=tr.hex;
+      document.getElementById('stroop-sr-status').textContent='Trial '+(current+1)+' of '+trials.length+' ready.';
+      document.getElementById('stroop-phase').textContent=practice?'Practice':'Activity';
+      document.getElementById('stroop-total').textContent=String(trials.length);
+      awaiting=true;t0=performance.now();
     }
-
-    function answer(colorKey) {
-      if (!running || current >= trials.length) return;
-      const tr = trials[current];
-      tr.rt = performance.now() - t0;
-      tr.ok = colorKey === tr.ink;
-      current++;
-      showTrial();
+    function answer(colorKey){
+      if(!running||!awaiting||current>=trials.length)return;awaiting=false;
+      const tr=trials[current];tr.rt=performance.now()-t0;tr.ok=colorKey===tr.ink;
+      if(practice)feedback.textContent=tr.ok?'Correct.':'The ink was '+tr.ink+'.';
+      current++;if(practice)setTimeout(showTrial,500);else showTrial();
     }
-
-    function start() {
-      trials = buildTrials();
-      current = 0;
-      running = true;
-      sIntro.hidden = true;
-      sDone.hidden = true;
-      sRun.hidden = false;
-      showTrial();
+    function start(isPractice){
+      practice=isPractice;trials=buildTrials(isPractice);current=0;running=true;
+      feedback.textContent='';sIntro.hidden=true;sDone.hidden=true;sRun.hidden=false;showTrial();
     }
-
-    document.getElementById('stroop-start')?.addEventListener('click', start);
-    document.getElementById('stroop-restart')?.addEventListener('click', start);
-    document.querySelectorAll('.stroop-btn').forEach(btn => btn.addEventListener('click', () => answer(btn.dataset.color)));
-    document.addEventListener('keydown', e => {
-      if (!running) return;
-      const map = { '1': 'red', '2': 'blue', '3': 'green', '4': 'amber' };
-      if (map[e.key]) answer(map[e.key]);
-    });
+    document.getElementById('stroop-start')?.addEventListener('click',()=>start(document.getElementById('stroop-start').textContent!=='Begin 24 trials'));
+    document.getElementById('stroop-restart')?.addEventListener('click',()=>start(false));
+    document.querySelectorAll('.stroop-btn').forEach(btn=>btn.addEventListener('click',()=>answer(btn.dataset.color)));
+    document.addEventListener('keydown',e=>{if(!running||e.repeat||e.target.closest('input,textarea,select'))return;const map={'1':'red','2':'blue','3':'green','4':'amber'};if(map[e.key])answer(map[e.key])});
   }
 })();

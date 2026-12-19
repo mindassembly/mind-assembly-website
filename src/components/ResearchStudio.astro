@@ -13,7 +13,7 @@ const { slug } = Astro.props;
 
         <div class="studio-grid">
           <div class="studio-canvas-wrap">
-            <canvas id="power-canvas" width="680" height="320" aria-label="Overlapping normal distributions showing Type I and Type II error regions"></canvas>
+            <canvas id="power-canvas" width="680" height="320" aria-label="Null and alternative sampling distributions with two rejection thresholds and shaded power regions"></canvas>
             <div class="canvas-legend">
               <span><i style="background:#4B5866"></i>Null (H₀)</span>
               <span><i style="background:#254E7A"></i>True effect (H₁)</span>
@@ -45,6 +45,9 @@ const { slug } = Astro.props;
               <div><b id="pwr-overlap">—</b><span>Distribution overlap</span></div>
             </div>
             <p class="studio-insight" id="pwr-insight" role="status" aria-live="polite"></p>
+            <button type="button" class="mini-btn" id="pwr-simulate">Simulate 100 studies</button>
+            <p id="pwr-sim-summary" aria-live="polite">Run a simulation to compare predicted power with a random set of studies.</p>
+            <div id="pwr-sim-grid" class="pwr-sim-grid" aria-hidden="true"></div>
             <p class="studio-meta-small">Note: uses a normal approximation to the two-sample <em>t</em>-test; exact <em>t</em>-based power is slightly lower at small <em>n</em>.</p>
           </div>
         </div>
@@ -58,7 +61,7 @@ const { slug } = Astro.props;
             <span class="mini-rule" style="color:var(--sage)">STUDIO 02 / RESEARCH LITERACY</span>
             <h2 id="corr-heading">Correlation &amp; Outlier Explorer</h2>
           </div>
-          <p class="studio-desc">Switch between four classic research patterns — then click anywhere on the plot to add an extreme outlier and watch Pearson’s <em>r</em> swing in real time.</p>
+          <p class="studio-desc">Switch between five research patterns — then click anywhere on the plot to add an extreme outlier and watch Pearson’s <em>r</em> swing in real time.</p>
         </div>
 
         <div class="studio-toolbar" role="group" aria-label="Choose dataset scenario">
@@ -66,6 +69,7 @@ const { slug } = Astro.props;
           <button type="button" class="mini-btn" data-corr-preset="confound" aria-pressed="false">Ice cream &amp; sunburn (confounded)</button>
           <button type="button" class="mini-btn" data-corr-preset="null" aria-pressed="false">Pure noise (null)</button>
           <button type="button" class="mini-btn" data-corr-preset="outlier" aria-pressed="false">One-outlier illusion</button>
+          <button type="button" class="mini-btn" data-corr-preset="curve" aria-pressed="false">Curved relationship</button>
           <button type="button" class="mini-btn" id="corr-confound-toggle" aria-pressed="false" hidden>Colour by season (3rd variable)</button>
           <button type="button" class="mini-btn" id="corr-reset">Reset points</button>
         </div>
@@ -78,7 +82,7 @@ const { slug } = Astro.props;
           <div class="studio-controls">
             <div class="studio-readout studio-readout--two">
               <div><b id="corr-r">0.00</b><span>Pearson r</span></div>
-              <div><b id="corr-r2">0%</b><span>Shared variance (r²)</span></div>
+              <div><b id="corr-r2">0%</b><span>Squared correlation (r²)</span></div>
             </div>
             <p class="studio-insight" id="corr-insight" role="status" aria-live="polite"></p>
             <p class="studio-meta-small">Observations: <strong id="corr-count">0</strong> · Slope: <strong id="corr-slope">0.00</strong></p>
@@ -101,17 +105,18 @@ const { slug } = Astro.props;
             <span class="mini-rule" style="color:var(--accent)">STUDIO 03 / COGNITION</span>
             <h2 id="stroop-heading">Stroop Interference Mini-Demo</h2>
           </div>
-          <p class="studio-desc">Select the <strong>ink colour</strong> — not the word it spells. This 8-trial educational demo (4 congruent, 4 incongruent — illustrative only) shows why automatic reading competes with controlled attention. Because colour perception varies (including colour-vision deficiency), results reflect visual timing rather than ability. Not a clinical or diagnostic test.</p>
+          <p class="studio-desc">Select the <strong>ink colour</strong> — not the word it spells. This educational demo (4 practice trials, then 12 matching and 12 conflicting trials) shows why automatic reading competes with controlled attention. Because colour perception varies (including colour-vision deficiency), results reflect visual timing rather than ability. Not a clinical or diagnostic test.</p>
         </div>
 
         <div class="stroop-stage" id="stroop-stage">
           <div id="stroop-intro">
-            <button type="button" class="dl-action dl-action--primary" id="stroop-start">Start 8-trial demo</button>
+            <button type="button" class="dl-action dl-action--primary" id="stroop-start">Start practice</button>
           </div>
 
           <div id="stroop-run" hidden>
-            <div class="stroop-progress">Trial <strong id="stroop-idx">1</strong> of 8</div>
+            <div class="stroop-progress"><span id="stroop-phase">Practice</span> · Trial <strong id="stroop-idx">1</strong> of <span id="stroop-total">4</span></div>
             <div class="stroop-word" id="stroop-word">BLUE</div>
+            <p id="stroop-practice-feedback" role="status"></p>
             <p id="stroop-sr-status" class="dl-sr-only" aria-live="polite"></p>
             <div class="stroop-buttons">
               <button type="button" class="stroop-btn" data-color="red" style="--c:#B83227">Red (1)</button>
@@ -123,10 +128,10 @@ const { slug } = Astro.props;
 
           <div id="stroop-done" hidden>
             <div class="stroop-bars">
-              <div class="sbar"><span>Congruent mean</span><div><i id="sbar-c"></i></div><strong id="stroop-c-ms">—</strong></div>
-              <div class="sbar"><span>Incongruent mean</span><div><i id="sbar-i" style="background:var(--accent)"></i></div><strong id="stroop-i-ms">—</strong></div>
+              <div class="sbar"><span>Matching median</span><div><i id="sbar-c"></i></div><strong id="stroop-c-ms">—</strong></div>
+              <div class="sbar"><span>Conflicting median</span><div><i id="sbar-i" style="background:var(--accent)"></i></div><strong id="stroop-i-ms">—</strong></div>
             </div>
-            <p class="studio-insight" id="stroop-summary"></p>
+            <p id="stroop-accuracy"></p><p class="studio-insight" id="stroop-summary"></p>
             <button type="button" class="dl-action" id="stroop-restart">Run again</button>
           </div>
         </div>
@@ -172,7 +177,7 @@ const { slug } = Astro.props;
 
   .studio-controls { display: grid; gap: 14px; }
   .ctrl { display: grid; gap: 6px; font: 500 14px/1.3 var(--sans); color: var(--ink); }
-  .ctrl input[type="range"] { width: 100%; accent-color: var(--cerulean); min-height: 32px; }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--cerulean); min-height: 44px; }
   .ctrl select { min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(20, 33, 46, 0.22); background: var(--bg); }
 
   .studio-readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -189,6 +194,9 @@ const { slug } = Astro.props;
   .studio-footnote { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line-soft); font-size: 14px; color: var(--muted); }
   .studio-footnote a { color: var(--accent); font-weight: 600; text-decoration: none; }
 
+  .pwr-sim-grid { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 3px; }
+  .pwr-sim-grid :global(i) { aspect-ratio: 1; background: #d8c8b1; border: 1px solid #a69b8a; border-radius: 3px; }
+  .pwr-sim-grid :global(i.detected) { background: #20574d; border-color: #20574d; }
   /* Stroop */
   .stroop-stage { padding: 28px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; text-align: center; }
   .stroop-progress { font: 500 14px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
