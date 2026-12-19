@@ -1,121 +1,153 @@
 ---
 import Base from '../layouts/Base.astro';
 import { studios } from '../data/studios.mjs';
-const sections = [
-  { key: 'Everyday psychology', id: 'everyday', note: 'Short, first-person experiments on memory, judgment, attention, and social pressure.' },
-  { key: 'Research & scientific thinking', id: 'research', note: 'Visual sandboxes for statistical power, confounding, outliers, and inference.' }
-];
-let globalIdx = 0;
+const visuals = {
+  'memory-rewriter': { kind: 'words', items: ['dream', 'pillow', 'night', 'bed', 'sleep?'] },
+  'cognitive-bias-mirror': { kind: 'split', items: ['90%', '10%'] },
+  'working-memory-span': { kind: 'digits', items: ['7', '2', '9', '4'] },
+  'attention-blindness': { kind: 'shapes', items: ['●', '■', '◆', '●', '■', '◇'] },
+  'social-influence': { kind: 'voices', items: ['A', 'A', 'A', '?'] },
+  'confirmation-bias': { kind: 'digits', items: ['2', '4', '6', '?'] },
+  'social-judgments': { kind: 'words', items: ['First impression', 'More context', 'A second look'] },
+  'base-rate-intuition': { kind: 'dots', items: Array.from({length: 40}, (_, i) => i < 3 ? 'marked' : '') },
+  'statistical-power': { kind: 'bars', items: [18, 28, 42, 66, 84, 100] },
+  'correlation-explorer': { kind: 'scatter', items: [[12,73],[22,64],[38,59],[43,43],[53,52],[63,31],[75,37],[86,16]] },
+  'stroop': { kind: 'ink', items: ['BLUE', 'GREEN'] }
+};
 ---
 <Base active="Studios" title="Interactive Psychology Studios" description="Explore eleven evidence-informed psychology experiences for everyone, from memory and decision-making to research and attention.">
-  <main id="main" class="labs-stage">
-    <section class="labs-opening">
-      <div class="site-wrap labs-opening-inner">
-        <div>
-          <p class="labs-kicker">Interactive Studios · 11 live demonstrations</p>
-          <h1>Experience psychology<br /><em>firsthand.</em></h1>
-          <p class="labs-lead">Short, hands-on activities built to run right in your browser. No background needed, no account required, and your responses never leave your device.</p>
-        </div>
-        <nav class="labs-jump" aria-label="Studio categories">
-          <a href="#everyday">01 &nbsp; Everyday psychology ↓</a>
-          <a href="#research">02 &nbsp; Research &amp; scientific thinking ↓</a>
-        </nav>
+  <main id="main" class="studio-discovery">
+    <div class="site-wrap discovery-hero">
+      <div class="discovery-intro">
+        <p class="studio-eyebrow">Interactive Studios</p>
+        <h1>Psychology, <em>experienced.</em></h1>
+        <p>Discover how your mind remembers, notices, decides and interprets the world. A few minutes of curiosity can make an abstract idea feel real.</p>
+        <a class="discovery-primary" href="#experiments">Explore the experiences <span aria-hidden="true">↓</span></a>
+        <p class="discovery-note">Free to explore · No account needed · Educational, not diagnostic</p>
       </div>
-    </section>
-
-    <div class="site-wrap labs-ledger">
-      {sections.map((section, sIdx) => {
-        const group = studios.filter(s => s.category === section.key);
-        return (
-          <section id={section.id} class="labs-group" aria-labelledby={`group-${sIdx}`}>
-            <header class="labs-group-head">
-              <p class="labs-group-num">Track 0{sIdx + 1}</p>
-              <h2 id={`group-${sIdx}`}>{section.key}</h2>
-              <p>{section.note}</p>
-            </header>
-
-            <ol class="labs-list">
-              {group.map(s => {
-                globalIdx += 1;
-                const num = String(globalIdx).padStart(2, '0');
-                return (
-                  <li class="labs-row" id={s.legacy || s.slug}>
-                    <a href={'/studios/' + s.slug + '/'} data-studio-link class="labs-row-link">
-                      <span class="labs-row-num" aria-hidden="true">{num}</span>
-                      <div class="labs-row-main">
-                        <span class="labs-row-meta">{s.topic} · {s.duration}</span>
-                        <h3>{s.title}</h3>
-                        <p>{s.description}</p>
-                      </div>
-                      <span class="labs-row-enter">Enter lab <span aria-hidden="true">→</span></span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
-        );
-      })}
+      <div class="quick-experience">
+        <div class="quick-top"><span>Try a little experiment</span><span>Attention &amp; perception</span></div>
+        <h2>What colour is the ink?</h2>
+        <p>Ignore the meaning of the word.</p>
+        <div class="quick-word" aria-label="The word blue, printed in red">BLUE</div>
+        <div class="quick-options" data-quick-options hidden>
+          <button type="button" data-ink-answer="red">Red</button>
+          <button type="button" data-ink-answer="blue">Blue</button>
+          <button type="button" data-ink-answer="green">Green</button>
+        </div>
+        <p class="quick-feedback" data-quick-feedback role="status"></p>
+        <a class="quick-link" href="/studios/stroop/">Try the full Stroop experience <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="site-wrap discovery-catalog" id="experiments">
+      <div class="catalog-heading">
+        <div><h2>What are you curious about?</h2><p>Choose an experience and discover the psychology behind it.</p></div>
+        <label class="studio-search" data-studio-controls hidden><span class="screenreader">Search experiences</span><input type="search" id="studio-query" placeholder="Find an experience…" autocomplete="off" /></label>
+      </div>
+      <div class="discovery-filter" data-studio-controls hidden>
+        <div role="group" aria-label="Filter experiences">
+          <button type="button" data-studio-category="all" aria-pressed="true">All experiences</button>
+          <button type="button" data-studio-category="Everyday psychology" aria-pressed="false">Everyday psychology</button>
+          <button type="button" data-studio-category="Research & scientific thinking" aria-pressed="false">Research &amp; science</button>
+        </div>
+        <span role="status" id="studio-result-count">{studios.length} experiences</span>
+      </div>
+      <div class="discovery-grid">
+        {studios.map(s => {
+          const artwork = visuals[s.slug];
+          return (
+            <article class="discovery-entry" id={s.legacy || s.slug} data-studio-entry data-studio-category={s.category} data-studio-search={`${s.title} ${s.topic} ${s.subtitle} ${s.description} ${s.category}`}>
+              <a class="discovery-card" data-studio-link href={'/studios/' + s.slug + '/'}>
+                <div class={`studio-art art-${artwork.kind} art-${s.slug}`} aria-hidden="true">
+                  {artwork.kind === 'scatter' ? artwork.items.map(([x,y]) => <i style={`--x:${x}%;--y:${y}%`}></i>) :
+                   artwork.kind === 'bars' ? artwork.items.map(h => <i style={`--h:${h}%`}></i>) :
+                   artwork.kind === 'dots' ? artwork.items.map(m => <i class={m}></i>) :
+                   artwork.items.map(item => <span>{item}</span>)}
+                </div>
+                <div class="discovery-card-copy">
+                  <div class="studio-card-meta"><span>{s.topic}</span><span>{s.duration}</span></div>
+                  <h3>{s.title}</h3>
+                  <p>{s.subtitle}</p>
+                  <div class="card-bottom"><span>Try it</span><span aria-hidden="true">↗</span></div>
+                </div>
+              </a>
+            </article>
+          );
+        })}
+      </div>
+      <p id="studio-empty" hidden>No matching experiences. Try another search or category.</p>
+      <div class="discovery-footnote"><p>These activities illustrate psychological ideas and research methods. They are not clinical assessments or measures of intelligence.</p><a href="/knowledge/">Explore the Knowledge Hub →</a></div>
     </div>
   </main>
   <script src="/scripts/studio-index.js" defer></script>
 </Base>
-
 <style>
-  .labs-stage { background: #141311; color: #f5f0e7; min-height: 75vh; }
-  .labs-opening {
-    padding: clamp(3.2rem, 6.5vw, 5.8rem) 0 clamp(2.4rem, 5vw, 4rem);
-    border-bottom: 1px solid rgba(245, 240, 231, 0.14);
-  }
-  .labs-opening-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.7fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: end;
-  }
-  .labs-kicker { font: 500 11.5px/1.2 var(--mono); letter-spacing: 0.15em; text-transform: uppercase; color: #e4b39f; margin: 0 0 1rem; }
-  .labs-opening h1 { font: 400 clamp(2.4rem, 4.6vw, 3.9rem)/1.06 var(--serif); letter-spacing: -0.028em; margin: 0 0 1rem; color: #f5f0e7; }
-  .labs-opening h1 em { font-style: italic; color: #e4b39f; }
-  .labs-lead { font-size: 1.02rem; line-height: 1.66; color: rgba(245, 240, 231, 0.76); max-width: 54ch; margin: 0; }
-  .labs-jump { display: flex; flex-direction: column; gap: 0; border-top: 1px solid rgba(245, 240, 231, 0.18); }
-  .labs-jump a {
-    display: flex; align-items: center; min-height: 48px; padding: 0.7rem 0;
-    border-bottom: 1px solid rgba(245, 240, 231, 0.18);
-    text-decoration: none; color: #f5f0e7;
-    font: 500 0.85rem/1 var(--mono); letter-spacing: 0.06em;
-    transition: color 0.18s ease, padding-left 0.18s ease;
-  }
-  .labs-jump a:hover { color: #e4b39f; padding-left: 0.5rem; }
-
-  .labs-ledger { padding-block: clamp(2.8rem, 6vw, 5rem); display: grid; gap: clamp(3rem, 6vw, 5rem); }
-  .labs-group { scroll-margin-top: 90px; }
-  .labs-group-head { margin-bottom: 1.6rem; }
-  .labs-group-num { font: 500 11px/1 var(--mono); letter-spacing: 0.15em; text-transform: uppercase; color: #b7c9bd; margin: 0 0 0.55rem; }
-  .labs-group-head h2 { font: 400 clamp(1.75rem, 3vw, 2.4rem)/1.12 var(--serif); letter-spacing: -0.02em; margin: 0 0 0.5rem; color: #f5f0e7; }
-  .labs-group-head p { font-size: 0.96rem; line-height: 1.6; color: rgba(245, 240, 231, 0.68); max-width: 56ch; margin: 0; }
-
-  .labs-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(245, 240, 231, 0.18); }
-  .labs-row { border-bottom: 1px solid rgba(245, 240, 231, 0.16); scroll-margin-top: 90px; }
-  .labs-row-link {
-    display: grid;
-    grid-template-columns: 64px minmax(0, 1fr) auto;
-    gap: 1.4rem;
-    align-items: center;
-    padding: clamp(1.3rem, 2.4vw, 1.9rem) 0.5rem;
-    text-decoration: none;
-    color: #f5f0e7;
-    transition: background 0.2s ease, padding-left 0.2s ease;
-  }
-  .labs-row-link:hover { background: rgba(245, 240, 231, 0.05); padding-left: 1rem; }
-  .labs-row-num { font: 300 clamp(1.8rem, 3vw, 2.6rem)/1 var(--serif); font-style: italic; color: rgba(228, 179, 159, 0.6); }
-  .labs-row-link:hover .labs-row-num { color: #e4b39f; }
-  .labs-row-meta { display: block; font: 500 11px/1.2 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245, 240, 231, 0.56); margin-bottom: 0.4rem; }
-  .labs-row-main h3 { font: 400 clamp(1.35rem, 2.2vw, 1.85rem)/1.16 var(--serif); letter-spacing: -0.015em; margin: 0 0 0.35rem; color: #f5f0e7; }
-  .labs-row-main p { font-size: 0.94rem; line-height: 1.56; color: rgba(245, 240, 231, 0.72); margin: 0; max-width: 60ch; }
-  .labs-row-enter { font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: #e4b39f; white-space: nowrap; }
-  @media (max-width: 820px) {
-    .labs-opening-inner { grid-template-columns: 1fr; }
-    .labs-row-link { grid-template-columns: 44px minmax(0, 1fr); gap: 0.8rem 1rem; }
-    .labs-row-enter { grid-column: 2; margin-top: 0.35rem; }
-  }
+  .studio-discovery { --sd-forest:#2d4235; --sd-ink:#242923; --sd-paper:#fcfaf5; --sd-cream:#f5f0e7; --sd-line:#d8d3c8; background:var(--sd-cream);color:var(--sd-ink);min-height:75vh; }
+  .studio-discovery [hidden]{display:none!important}
+  .discovery-hero {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(1.6rem,5vw,5rem);padding-block:clamp(2.5rem,5vw,4.5rem);}
+  .studio-eyebrow{font:500 .82rem/1.2 var(--mono);color:#864330;margin:0 0 .8rem;text-transform:uppercase;letter-spacing:.1em}
+  .discovery-intro h1{font:400 clamp(2.7rem,6.2vw,5.6rem)/.99 var(--serif);letter-spacing:-.045em;margin:0 0 1.2rem;max-width:12ch;color:var(--sd-ink)}
+  .discovery-intro h1 em{color:#864330;font-weight:400}
+  .discovery-intro>p:not(.studio-eyebrow):not(.discovery-note){font-size:1.08rem;max-width:48ch;line-height:1.65;margin:0 0 1.5rem}
+  .discovery-primary{display:inline-flex;align-items:center;gap:1.4rem;min-height:48px;background:var(--sd-forest);color:#fff!important;text-decoration:none;padding:.75rem 1.15rem;border-radius:3px;font-weight:600}
+  .discovery-primary:hover{background:#1e3025}
+  .discovery-note{color:#5d544a;font-size:.85rem;margin:1rem 0 0}
+  .quick-experience{background:var(--sd-paper);border:1px solid var(--sd-line);padding:clamp(1.2rem,3vw,2rem);box-shadow:0 8px 30px #2d423510;min-width:0}
+  .quick-top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font:500 .74rem/1.45 var(--mono);color:#5d544a;padding-bottom:.8rem;border-bottom:1px solid var(--sd-line)}
+  .quick-top span:first-child{color:var(--sd-forest)}
+  .quick-experience h2{font:400 clamp(1.5rem,2.8vw,2rem)/1.2 var(--serif);margin:1.1rem 0 .25rem}
+  .quick-experience>p{color:#5d544a;font-size:.92rem;margin:0}
+  .quick-word{font:700 clamp(3rem,6vw,4.8rem)/1 var(--sans);letter-spacing:.02em;color:#ad322e;text-align:center;padding:1.25rem .4rem;background:#f1ece3;margin:1.05rem 0}
+  .quick-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .quick-options button{min-height:44px;border:1px solid #aaa89c;background:transparent;font-weight:600;border-radius:3px}
+  .quick-options button:hover,.quick-options button[aria-pressed=true]{background:var(--sd-forest);color:#fff}
+  .quick-feedback{min-height:3.2em;padding:.65rem 0;line-height:1.5}
+  .quick-link{display:flex;justify-content:space-between;gap:.6rem;color:var(--sd-forest);font-size:.91rem;font-weight:600;text-underline-offset:3px}
+  .discovery-catalog{padding-block:2.2rem 4rem;border-top:1px solid var(--sd-line);scroll-margin-top:88px}
+  .catalog-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.15rem}
+  .catalog-heading h2{font:400 clamp(1.8rem,3.6vw,2.7rem)/1.1 var(--serif);letter-spacing:-.025em;margin:0 0 .5rem}
+  .catalog-heading p{color:#5d544a;margin:0;font-size:1rem}
+  .studio-search{flex:0 1 290px;min-width:0}
+  .studio-search input{width:100%;min-height:45px;background:var(--sd-paper);border:1px solid #a7a59b;padding:.65rem .8rem;border-radius:3px;font-size:1rem}
+  .discovery-filter{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:0 0 1.25rem}
+  .discovery-filter>div{display:flex;flex-wrap:wrap;gap:.45rem}
+  .discovery-filter button{min-height:44px;padding:.55rem .9rem;border:1px solid #aaa89c;border-radius:3px;background:transparent;font-size:.88rem}
+  .discovery-filter button[aria-pressed=true]{background:var(--sd-forest);border-color:var(--sd-forest);color:white}
+  #studio-result-count{font-size:.85rem;color:#5d544a}
+  .discovery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem}
+  .discovery-entry{min-width:0;scroll-margin-top:88px}
+  .discovery-entry:target{outline:2px solid #864330;outline-offset:2px}
+  .discovery-card{display:flex;flex-direction:column;height:100%;border:1px solid var(--sd-line);background:var(--sd-paper);text-decoration:none;color:var(--sd-ink)!important;transition:border-color .18s,box-shadow .18s}
+  .discovery-card:hover{border-color:var(--sd-forest);box-shadow:0 5px 18px #24292312}
+  .studio-art{height:105px;background:#e3e7d9;display:flex;align-items:center;justify-content:center;gap:.55rem;padding:10px;overflow:hidden;color:var(--sd-forest);position:relative}
+  .art-words{font:400 1.15rem/1.1 var(--serif);flex-wrap:wrap;text-align:center}
+  .art-memory-rewriter span:last-child{font-style:italic;border-bottom:1px solid currentColor}
+  .art-social-judgments{font-size:.95rem;background:#ece0d4;color:#76422f;flex-direction:column;gap:.18rem}
+  .art-split{background:#eeded1;color:#864330;font:400 2.4rem/1 var(--serif);gap:1.4rem}
+  .art-split span+span{border-left:1px solid currentColor;padding-left:1.4rem}
+  .art-digits{background:#e6e4ec;color:#4d4564;font:500 1.5rem/1 var(--mono)}
+  .art-digits span,.art-voices span{border:1px solid currentColor;padding:.42rem .58rem;background:#ffffff50}
+  .art-shapes{background:#eee5d3;color:#765e28;font-size:1.45rem;gap:.6rem}
+  .art-voices{background:#e2e8e4;color:#34574a;font:500 1.1rem/1 var(--mono)}
+  .art-voices span{border-radius:50%;width:35px;height:35px;display:grid;place-items:center;padding:0}
+  .art-dots{display:grid;grid-template-columns:repeat(10,9px);grid-auto-rows:9px;gap:5px;align-content:center;background:#e2e8e4}
+  .art-dots i{width:9px;height:9px;background:#98aa9b;border-radius:50%}
+  .art-dots i.marked{background:#a6533b}
+  .art-bars{align-items:end;background:#eee5d3;color:#765e28;padding:18px 30%;gap:5px}
+  .art-bars i{display:block;width:14%;height:var(--h);background:currentColor;opacity:.8}
+  .art-scatter{background:#e6e4ec;color:#4d4564}
+  .art-scatter i{position:absolute;left:var(--x);top:var(--y);width:8px;height:8px;border-radius:50%;background:currentColor}
+  .art-ink{background:#ede8da;font:700 1.35rem/1 var(--sans);gap:1.2rem}
+  .art-ink span:first-child{color:#a93e38}.art-ink span:last-child{color:#24558b}
+  .discovery-card-copy{display:flex;flex-direction:column;flex:1;padding:1rem 1.15rem}
+  .studio-card-meta{display:flex;justify-content:space-between;gap:.5rem;color:#5d544a;font-size:.82rem}
+  .discovery-card h3{font:400 1.4rem/1.2 var(--serif);margin:.55rem 0 .45rem;letter-spacing:-.015em}
+  .discovery-card p{color:#49473f;font-size:.95rem;line-height:1.5;margin:0 0 .9rem}
+  .card-bottom{display:flex;justify-content:space-between;border-top:1px solid var(--sd-line);margin-top:auto;padding-top:.7rem;font-size:.88rem;font-weight:600;color:var(--sd-forest)}
+  .discovery-footnote{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--sd-line);padding-top:1.2rem;margin-top:2rem;color:#5d544a;font-size:.9rem}
+  .discovery-footnote p{margin:0;max-width:60ch}.discovery-footnote a{color:var(--sd-forest)}
+  @media(max-width:900px){.discovery-hero{grid-template-columns:1fr 1fr;gap:1.3rem}.discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){.discovery-hero{grid-template-columns:1fr;padding-block:2rem;gap:1.5rem}.discovery-intro h1{font-size:clamp(2.7rem,11vw,3.8rem)}.discovery-note{font-size:.82rem}.quick-experience{padding:1rem}.quick-word{font-size:3rem;padding:1rem}.catalog-heading{display:block}.studio-search{display:block;margin-top:1rem}.discovery-grid{grid-template-columns:1fr;gap:.85rem}.discovery-card{display:grid;grid-template-columns:100px minmax(0,1fr)}.studio-art{height:100%;min-height:165px;flex-wrap:wrap;padding:8px;gap:.3rem}.art-words{font-size:.87rem;align-content:center}.art-split{font-size:1.5rem;flex-direction:column}.art-split span+span{padding:0;border:0}.art-digits{font-size:1.03rem}.art-digits span{padding:.35rem}.art-shapes{font-size:1.2rem}.art-dots{grid-template-columns:repeat(5,9px)}.art-bars{flex-wrap:nowrap;padding:25px 12px}.art-ink{flex-direction:column;font-size:1rem}.discovery-card-copy{padding:.8rem}.discovery-card h3{font-size:1.25rem}.discovery-card p{font-size:.9rem}.discovery-footnote{padding-bottom:1rem}}
+  @media(prefers-reduced-motion:reduce){.discovery-card{transition:none}}
+  @media(max-width:360px){.discovery-card{grid-template-columns:86px minmax(0,1fr)}.studio-card-meta{font-size:.78rem}}
 </style>
