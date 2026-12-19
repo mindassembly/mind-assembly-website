@@ -26,9 +26,9 @@ const route = (a) => `/${a.data.section}/${a.id}/`;
     <section class="lib-hero">
       <div class="site-wrap lib-hero-grid">
         <div>
-          <span class="mini-rule">MIND ASSEMBLY / LIBRARY</span>
+          <span class="mini-rule">MIND ASSEMBLY / LIBRARY · BETA</span>
           <h1>Read the theory.<br /><em>Examine the evidence.</em></h1>
-          <p>Source-linked readings across clinical psychology, cognition, neuroscience, development, and research methods — with accurate word-counted reading times, typo-tolerant search, and shareable filters.</p>
+          <p>Source-linked readings across clinical psychology, cognition, neuroscience, development, and research methods. This library is in beta: many readings are short draft samples awaiting human editorial review, not established or reviewed clinical guidance. Check the sources and editorial status of each reading.</p>
           <div class="lib-hero-actions">
             <a class="dl-action dl-action--primary" href="#catalog">Browse catalogue ↓</a>
             <a class="dl-action" href="/learning/">Learning pathways →</a>
@@ -130,7 +130,8 @@ const route = (a) => `/${a.data.section}/${a.id}/`;
                   <h3><a href={url}>{article.data.title}</a></h3>
                   <p>{article.data.excerpt}</p>
                   <div class="lib-card-trust">
-                    <span>{article.data.author ? `By ${article.data.author}` : 'Collective draft'}</span>
+                    <span>{article.data.author ? `By ${article.data.author}` : 'Individual author not listed'}</span>
+                    <span> · {article.data.reviewStatus}</span>
                     {article.data.sources.length > 0 && <> · <a href={`${url}#sources-title`}>{article.data.sources.length} {article.data.sources.length === 1 ? "source" : "sources"}</a></>}
                   </div>
                 </div>

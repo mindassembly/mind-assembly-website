@@ -1,12 +1,23 @@
 ---
 import Section from '../layouts/Section.astro';
 ---
-<Section title="Privacy information" description="What happens when you contact Mind Assembly or use an external participation link.">
+<Section title="Privacy information" description="What information Mind Assembly collects, why we use it, and how to ask for access, correction or deletion.">
+  <p>Mind Assembly is a student-led psychology collective. This notice explains how information is handled when you use our website and participation services.</p>
   <h2>Website enquiries</h2>
   <p>The enquiry form sends your selected topic, message and optional reply email to Mind Assembly. Cloudflare Turnstile verifies submissions, and the website stores submitted enquiries in Cloudflare D1. Mind Assembly uses the submission to consider your enquiry and can reply if you supply an email address.</p>
+  <h2 id="ear-privacy">Ear listening requests</h2>
+  <p>When you submit an Ear request, we store your optional first name or nickname, reply email, conversation format (voice or live text), a request reference, submission time and consent version in Cloudflare D1. The form requires confirmation that you are 18 or older, understand the listening-only scope, and agree to email contact. These records are used to arrange and confirm the request.</p>
+  <p>The organiser, Rishab, uses email to arrange a time and sends a Google Meet link. Ear does not record conversations. Email and Google Meet may retain messages, meeting chat or account information according to their own settings and privacy terms. Please do not send personal stories, health details or other sensitive information in the request form or scheduling emails.</p>
+  <p>Access to request records is limited to people with authorised database access. In an immediate safety concern or where legally required, information may be shared when necessary to obtain appropriate help or comply with a legal obligation.</p>
+  <p>Ear does not currently have a fixed automatic deletion schedule. You can withdraw your request, ask us to stop contacting you, or request correction or deletion of your record using the contact below. Deletion from the active database does not automatically erase messages or meeting information held by your email provider or Google.</p>
+  <p><a href="/ear/">Read more about Ear and its limits</a>.</p>
+  <h2 id="mood-privacy-summary">Mood &amp; Reflection</h2>
+  <p>In browser-only mode, ratings, notes and preferences stay in your browser profile and are not sent to our server. You can export or delete them in Settings; clearing site data can erase them. Browser-only entries are separate from Google-linked entries.</p>
+  <p>If you choose Google sign-in, your submitted ratings, context, optional reflection text and settings are stored in Cloudflare D1 under your account identifier. Google processes sign-in, not your entry content. Entries are not end-to-end encrypted and authorised database administrators may access them. Mind Assembly does not monitor them for emergencies or use them for advertising, research, community metrics or AI training. Entries remain until you delete them in History or remove your tracker in Settings.</p>
+  <p><a href="/mood/#mood-privacy">Read the full Mood &amp; Reflection privacy notice</a>.</p>
   <h2>External services</h2>
-  <p>WhatsApp, Google Forms, LinkedIn, Instagram and the externally hosted personality tool have their own privacy terms. Other WhatsApp group members may be able to see your phone number. The interest form asks about participation and can collect contact details you choose to share.</p>
-  <h2>Questions about your information</h2>
-  <p>Contact <a href="mailto:reach@mindassembly.in?subject=Privacy%20enquiry">reach@mindassembly.in</a> with questions about a submission or to request its deletion.</p>
-  {import.meta.env.PUBLIC_MOOD_LINK === 'true' && <p>For the personal tracker, see <a href="/mood/#mood-privacy">Mood &amp; Reflection privacy</a>.</p>}
+  <p>Cloudflare provides hosting, database and spam verification services. Google, WhatsApp, Google Forms, LinkedIn, Instagram and the externally hosted personality tool have their own privacy terms. Other WhatsApp group members may be able to see your phone number. The interest form asks about participation and can collect contact details you choose to share.</p>
+  <h2 id="privacy-contact">Privacy requests and concerns</h2>
+  <p>For a copy or correction of your information, to withdraw consent, request deletion, or raise a privacy concern, email <a href="mailto:reach@mindassembly.in?subject=Privacy%20request">reach@mindassembly.in</a>. If you have a request reference, include it and write from the email address used for the request so we can verify it. Please do not include passwords or private reflection content. If you have a concern about how your request was handled, you can raise it through the same contact.</p>
+  <p>Withdrawn consent does not undo processing that has already occurred. Where information must be retained for a lawful reason, we will explain that when responding to your request.</p>
 </Section>
