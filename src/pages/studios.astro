@@ -1,15 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import EverydayStudios from '../components/EverydayStudios.astro';
 ---
-<Base active="Studios" title="Interactive Psychology Studios" description="Hands-on interactive psychology simulators: statistical power and effect size, correlation vs. causation explorer, and a non-diagnostic Stroop attention demo.">
+<Base active="Studios" title="Interactive Psychology Studios" description="Interactive psychology for everyone: experience memory, decisions, assumptions, social judgments, attention, and research methods.">
   <main id="main">
     <section class="studio-hero">
       <div class="site-wrap">
         <span class="mini-rule" style="color:var(--cerulean)">INTERACTIVE STUDIOS</span>
         <h1>Don't just read the concept.<br /><em>Test how it behaves.</em></h1>
-        <p class="studio-lead">Three browser-native, educational demonstrations built for psychology students and curious readers. Everything runs locally on your device — no data leaves your browser, and none of these activities are clinical or diagnostic assessments.</p>
+        <p class="studio-lead">Explore psychology through seven interactive experiences. Begin with everyday situations, or dive into research methods and attention. These educational activities run in your browser and are not clinical or diagnostic assessments.</p>
         <div class="studio-jumps">
-          <a class="dl-action dl-action--primary" href="#power-studio">01 Power Simulator</a>
+          <a class="dl-action dl-action--primary" href="#everyday-studios">Start with everyday psychology</a>
+          <a class="dl-action" href="#power-studio">01 Power Simulator</a>
           <a class="dl-action" href="#correlation-studio">02 Correlation Explorer</a>
           <a class="dl-action" href="#stroop-studio">03 Stroop Attention Demo</a>
         </div>
@@ -17,6 +19,8 @@ import Base from '../layouts/Base.astro';
     </section>
 
     <div class="site-wrap studios-stack">
+      <EverydayStudios />
+      <h2 class="research-studios-title">Explore research and cognition</h2>
       <!-- STUDIO 01: Effect Size & Statistical Power Simulator -->
       <section class="studio-panel" id="power-studio" aria-labelledby="power-heading">
         <div class="studio-head">
@@ -170,6 +174,7 @@ import Base from '../layouts/Base.astro';
   .studio-hero .dl-action:hover { background: #B03B20; border-color: #B03B20; color: #FFFFFF; }
   .studio-jumps { display: flex; flex-wrap: wrap; gap: 10px; }
 
+  .research-studios-title { font:500 clamp(30px,4vw,46px)/1.15 var(--serif); margin:24px 0 0; }
   .studios-stack { display: grid; gap: 28px; padding: clamp(32px, 5vw, 56px) 0; }
   .studio-panel {
     background: var(--surface);
