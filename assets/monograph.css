@@ -660,3 +660,134 @@ main > .site-wrap article h3 {
 .editorial-home .mn-btn--primary:hover,
 .editorial-home .mn-btn--light:hover { color: #fff; }
 .editorial-home .mn-btn--ghost:hover { color: var(--ma-paper); }
+
+/* =====================================================================
+   CREATIVE DIRECTION LAYER — UNIFIED MONOGRAPH SALON (2026)
+   Harmonizes every section to #f5f0e7 cream, muted terracotta,
+   forest green, charcoal, and warm brown with editorial JS polish.
+   ===================================================================== */
+:root {
+  --ma-paper: #f5f0e7;
+  --ma-folio: #fbf8f2;
+  --ma-sand: #e7dfd1;
+  --ma-ink: #24211e;
+  --ma-ink-soft: #4a372a;
+  --ma-muted: #6c5a4c;
+  --ma-rule: rgba(36, 33, 30, 0.14);
+  --ma-rule-strong: rgba(36, 33, 30, 0.28);
+  --ma-accent: #a65a44;
+  --ma-accent-soft: rgba(166, 90, 68, 0.09);
+  --ma-sage: #2d4235;
+  --ma-sage-soft: rgba(45, 66, 53, 0.09);
+  --ma-cobalt: #2d4235;
+  --ma-cobalt-soft: rgba(45, 66, 53, 0.08);
+  --ma-ochre: #8d6442;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Scroll-linked elevated header */
+.ma-header {
+  background: rgba(245, 240, 231, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.ma-header.is-scrolled {
+  background: rgba(245, 240, 231, 0.96);
+  border-bottom-color: rgba(36, 33, 30, 0.18);
+  box-shadow: 0 8px 28px -22px rgba(36, 33, 30, 0.32);
+}
+
+/* Reading progress hairline */
+.ma-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--ma-accent);
+  z-index: 1000;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* Quiet Reading Comfort Toolbar (articles, research, essays) */
+.ma-comfort-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  margin: 0 0 24px;
+  border: 1px solid var(--ma-rule);
+  border-radius: 999px;
+  background: rgba(251, 248, 242, 0.88);
+  font-family: var(--ma-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ma-muted);
+}
+.ma-comfort-bar .ma-comfort-label {
+  padding: 0 4px 0 6px;
+}
+.ma-comfort-bar button {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ma-ink);
+  font-family: var(--ma-mono);
+  font-size: 11.5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 28px;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.ma-comfort-bar button:hover {
+  background: rgba(36, 33, 30, 0.06);
+}
+.ma-comfort-bar button[aria-pressed="true"] {
+  background: var(--ma-sage);
+  color: var(--ma-paper);
+}
+.ma-read-scaled {
+  font-size: calc(1em * var(--ma-read-scale, 1));
+}
+body.ma-focus-mode main article,
+body.ma-focus-mode article.reading {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+body.ma-focus-mode aside:not(.ma-comfort-bar) {
+  opacity: 0.35;
+  transition: opacity 0.25s ease;
+}
+body.ma-focus-mode aside:not(.ma-comfort-bar):hover {
+  opacity: 1;
+}
+
+/* Smooth staggered scroll reveals */
+.js-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .ma-reading-progress { transition: none !important; }
+}
