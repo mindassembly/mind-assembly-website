@@ -4,28 +4,22 @@ import { categories, concepts } from '../../data/knowledge.mjs';
 import '../../styles/knowledge.css';
 ---
 <Base title="Psychology Knowledge Hub" description="A searchable study companion with 67 psychology, neuroscience, sociology and philosophy concepts, practical examples, critical notes, references and revision flashcards.">
-  <main id="main" class="kh">
+  <main id="main" class="kh kh--ledger">
     <section class="kh-hero">
-      <div class="site-wrap kh-hero-inner">
-        <div>
-          <a href="/explore/" class="kh-breadcrumb">Library / Knowledge Hub</a>
-          <h1>Understand the idea.<br/><em>Question the evidence.</em></h1>
-          <p>A study companion for psychology students, from classic theories to the brain, behaviour and philosophy. Read at your own pace or practise active recall.</p>
-        </div>
-        <aside class="kh-intro">
-          <strong>{concepts.length} concepts</strong>
-          <span>{categories.length} subject areas</span>
-          <p>Original introductory study notes with further reading. Editorial review is pending; these are not diagnostic or clinical guidance.</p>
-          <a href="/editorial/">Our editorial standards</a>
-        </aside>
+      <div class="site-wrap kh-masthead">
+        <a href="/explore/" class="kh-breadcrumb">Library / Knowledge Hub</a>
+        <h1>Understand the idea. <em>Question the evidence.</em></h1>
+        <p class="kh-masthead-lead">A living glossary for psychology students and curious readers—{concepts.length} concepts across {categories.length} subject areas, written with practical examples, critical notes, and active-recall flashcards.</p>
+        <p class="kh-masthead-note">Introductory study notes · Editorial review pending · Not diagnostic or clinical guidance · <a href="/editorial/">Editorial standards</a></p>
       </div>
     </section>
+
     <div class="site-wrap kh-main">
       <section class="kh-controls" aria-label="Study controls" hidden data-kh-controls>
         <div class="kh-control-row">
           <label class="kh-search-label" for="kh-search">Find a concept<input type="search" id="kh-search" autocomplete="off" placeholder="Search theories, terms or examples…" /></label>
           <div role="group" class="kh-mode" aria-label="Study mode">
-            <button type="button" data-mode="browse" aria-pressed="true">Browse</button>
+            <button type="button" data-mode="browse" aria-pressed="true">Glossary</button>
             <button type="button" data-mode="flashcards" aria-pressed="false">Flashcards</button>
           </div>
         </div>
@@ -35,8 +29,9 @@ import '../../styles/knowledge.css';
         </div>
         <p id="kh-count" role="status" aria-live="polite">{concepts.length} concepts</p>
       </section>
+
       <section class="kh-flash" hidden data-kh-flash aria-label="Revision flashcards">
-        <div class="kh-flash-top"><span data-kh-position></span><button type="button" data-kh-shuffle>Shuffle</button></div>
+        <div class="kh-flash-top"><span data-kh-position></span><button type="button" data-kh-shuffle>Shuffle deck</button></div>
         <div class="kh-flash-body">
           <span data-kh-flash-category></span>
           <h2 data-kh-flash-title></h2>
@@ -49,31 +44,69 @@ import '../../styles/knowledge.css';
             <a data-kh-source>Further reading</a>
           </div>
         </div>
-        <div class="kh-flash-actions"><button type="button" data-kh-prev>Previous</button><button type="button" data-kh-next>Next</button></div>
+        <div class="kh-flash-actions"><button type="button" data-kh-prev>← Previous</button><button type="button" data-kh-next>Next →</button></div>
       </section>
+
       <p hidden data-kh-empty>No concepts match your search. Try another term or choose All subjects.</p>
+
       <div data-kh-browse data-pagefind-body>
-        {categories.map(category => <section class="kh-group" data-kh-group={category} aria-labelledby={`kh-${categories.indexOf(category)}`}>
-          <div class="kh-group-title"><h2 id={`kh-${categories.indexOf(category)}`}>{category}</h2><span>{concepts.filter(c=>c.category===category).length} concepts</span></div>
-          <div class="kh-grid">
-            {concepts.filter(c=>c.category===category).map(c => <article class="kh-card" id={c.id} data-kh-card data-category={c.category}>
-              <h3>{c.title}</h3>
-              <p data-definition>{c.explanation}</p>
-              <details>
-                <summary>Example, context &amp; source</summary>
-                <div class="kh-card-detail">
-                  <p><strong>Example</strong><span data-example>{c.example}</span></p>
-                  <p><strong>Think critically</strong><span data-caution>{c.caution}</span></p>
-                  <a data-source href={c.source.url}>{c.source.label} ↗</a>
-                  <p class="kh-related"><strong>Related ideas</strong>{concepts.filter(other=>other.category===category && other.id!==c.id).slice(0,2).map(other=><a href={`#${other.id}`}>{other.title}</a>)}</p>
-                </div>
-              </details>
-            </article>)}
-          </div>
-        </section>)}
+        {categories.map(category => (
+          <section class="kh-group" data-kh-group={category} aria-labelledby={`kh-${categories.indexOf(category)}`}>
+            <div class="kh-group-title">
+              <h2 id={`kh-${categories.indexOf(category)}`}>{category}</h2>
+              <span>{concepts.filter(c => c.category === category).length} entries</span>
+            </div>
+            <div class="kh-ledger-rows">
+              {concepts.filter(c => c.category === category).map(c => (
+                <article class="kh-ledger-row" id={c.id} data-kh-card data-category={c.category}>
+                  <h3>{c.title}</h3>
+                  <div class="kh-ledger-body">
+                    <p data-definition>{c.explanation}</p>
+                    <details>
+                      <summary>Example, critical note &amp; source</summary>
+                      <div class="kh-card-detail">
+                        <p><strong>Example</strong><span data-example>{c.example}</span></p>
+                        <p><strong>Think critically</strong><span data-caution>{c.caution}</span></p>
+                        <a data-source href={c.source.url}>{c.source.label} ↗</a>
+                        <p class="kh-related"><strong>Related ideas</strong>{concepts.filter(other => other.category === category && other.id !== c.id).slice(0, 2).map(other => <a href={`#${other.id}`}>{other.title}</a>)}</p>
+                      </div>
+                    </details>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
       <noscript><p>All notes are available above. Enable JavaScript for search and flashcards.</p></noscript>
     </div>
   </main>
   <script src="/scripts/knowledge-hub.js" defer></script>
 </Base>
+
+<style>
+  .kh--ledger .kh-masthead { max-width: 820px; }
+  .kh--ledger .kh-hero h1 { font-size: clamp(2.1rem, 4vw, 3.35rem); line-height: 1.08; margin: 0.9rem 0 0.85rem; }
+  .kh--ledger .kh-masthead-lead { font-size: 1.05rem; line-height: 1.66; color: #352f29; margin: 0 0 0.9rem; max-width: 60ch; }
+  .kh--ledger .kh-masthead-note { font: 400 12.5px/1.5 var(--mono); color: #5d544a; margin: 0; }
+  .kh-ledger-rows { border-top: 1px solid rgba(28, 25, 22, 0.16); }
+  .kh-ledger-row {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.42fr) minmax(0, 1fr);
+    gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
+    padding: 1.45rem 0;
+    border-bottom: 1px solid rgba(28, 25, 22, 0.12);
+    align-items: start;
+    scroll-margin-top: 96px;
+  }
+  .kh-ledger-row h3 { font: 400 clamp(1.22rem, 1.8vw, 1.5rem)/1.24 var(--serif); letter-spacing: -0.015em; margin: 0; color: #1c1916; }
+  .kh-ledger-body > p { font-size: 0.98rem; line-height: 1.66; margin: 0 0 0.65rem; color: #352f29; max-width: 64ch; }
+  .kh-ledger-body summary { font: 500 12px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: #a65a44; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0; list-style: none; }
+  .kh-ledger-body summary::before { content: '+'; font-size: 1rem; }
+  .kh-ledger-body details[open] summary::before { content: '−'; }
+  .kh-ledger-body .kh-card-detail { margin-top: 0.75rem; padding: 1rem 1.2rem; background: #ede5d8; border-left: 2px solid #2d4235; max-width: 64ch; }
+  .kh-ledger-row:target { background: rgba(166, 90, 68, 0.07); padding-inline: 0.8rem; }
+  @media (max-width: 720px) {
+    .kh-ledger-row { grid-template-columns: 1fr; gap: 0.55rem; }
+  }
+</style>

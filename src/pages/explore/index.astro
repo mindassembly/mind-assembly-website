@@ -44,12 +44,15 @@ const route = (a) => `/${a.data.section}/${a.id}/`;
       </div>
     </section>
 
-    <div class="lib-stats" aria-label="Library summary">
-      <div class="site-wrap lib-stats-row">
-        <div class="lib-stat"><b>{articles.length}</b><span>Indexed readings</span></div>
-        <div class="lib-stat"><b>{subjects.length}</b><span>Subject domains</span></div>
-        <div class="lib-stat"><b>{libraryCount} / {researchCount}</b><span>Library / Research</span></div>
-        <div class="lib-stat"><b>{totalMinutes} min</b><span>{totalWords.toLocaleString('en-IN')} total words</span></div>
+    <div class="lib-folio-line" aria-label="Library summary">
+      <div class="site-wrap">
+        <span>{articles.length} indexed readings</span>
+        <span>·</span>
+        <span>{subjects.length} subject domains</span>
+        <span>·</span>
+        <span>{libraryCount} library / {researchCount} research</span>
+        <span>·</span>
+        <span>{totalMinutes} min total reading</span>
       </div>
     </div>
 
@@ -74,8 +77,8 @@ const route = (a) => `/${a.data.section}/${a.id}/`;
               <option value="longest">Sort: Longest first</option>
             </select>
             <div class="lib-toggle" role="group" aria-label="Switch catalogue view">
-              <button type="button" data-view-btn="grid" aria-pressed="true">Grid</button>
-              <button type="button" data-view-btn="index" aria-pressed="false">Index</button>
+              <button type="button" data-view-btn="grid" aria-pressed="false">Grid</button>
+              <button type="button" data-view-btn="index" aria-pressed="true">Index</button>
               <button type="button" data-view-btn="domains" aria-pressed="false">Domains</button>
             </div>
           </div>
@@ -103,7 +106,7 @@ const route = (a) => `/${a.data.section}/${a.id}/`;
           </div>
         </div>
 
-        <div class="lib-grid" id="article-cards" data-view="grid">
+        <div class="lib-grid" id="article-cards" data-view="index">
           {articles.map(({ entry: article, words, minutes, color }) => {
             const url = route(article);
             const sectionLabel = article.data.section === 'library' ? 'Library' : 'Research';
@@ -173,3 +176,9 @@ const route = (a) => `/${a.data.section}/${a.id}/`;
   </main>
   <script src="/scripts/explore-filter.js" defer></script>
 </Base>
+
+<style>
+  .lib-folio-line { border-bottom: 1px solid var(--line); background: #ede5d8; padding: 0.9rem 0; }
+  .lib-folio-line .site-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: #5d544a; }
+  .lib-hero h1 { font-size: clamp(2.3rem, 4.3vw, 3.6rem) !important; line-height: 1.07 !important; }
+</style>
