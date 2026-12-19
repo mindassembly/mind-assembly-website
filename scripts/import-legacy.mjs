@@ -117,16 +117,22 @@ const indexMetrics = [
   { count: libraryEntries.length, label: 'Library entries', href: '/explore/' },
   { count: interactiveStudios.length, label: 'Interactive studios', href: '/studios/' },
   { count: members.length, label: 'Members', href: '/people.html' }
-].map(({count,label,href}) => `<a class="mn-index-tile" href="${href}"><strong>${count}</strong><span>${label}</span></a>`).join('');
-const featuredConcepts = ['confirmation-bias', 'bibb-latane-and-john-darley-bystander-effect', 'neuroplasticity']
-  .map(id => concepts.find(c => c.id === id)).filter(Boolean);
-const previews = featuredConcepts.map(c => `<article class="mn-concept-card" data-home-concept="${escapeHtml(c.category)}">
-  <p class="mn-concept-category">${escapeHtml(c.category)}</p>
-  <h3>${escapeHtml(c.title)}</h3>
+].map(({count,label,href}) => `<a class="stat" href="${href}"><b>${count}</b><span>${label}</span></a>`).join('');
+const featuredConcepts = [
+  ['confirmation-bias', 'Cognitive', 'Confirmation bias'],
+  ['bibb-latane-and-john-darley-bystander-effect', 'Social', 'Bystander effect'],
+  ['neuroplasticity', 'Biopsychology', 'Neuroplasticity']
+].map(([id, area, title]) => ({ c: concepts.find(c => c.id === id), area, title })).filter(x => x.c);
+const previews = featuredConcepts.map(({c,area,title}) => `<article class="card" data-home-concept="${area}">
+  <span class="card-tag">${area}</span>
+  <h3>${escapeHtml(title)}</h3>
   <p>${escapeHtml(c.explanation)}</p>
-  <details><summary>Show an example</summary><p>${escapeHtml(c.example)}</p><p class="mn-concept-caution">${escapeHtml(c.caution)}</p></details>
-  <a href="/knowledge/#${encodeURIComponent(c.id)}">Read full concept <span aria-hidden="true">→</span></a>
-</article>`).join('');
+  <div class="cue-box" id="cue-${c.id}"><strong>Example:</strong> ${escapeHtml(c.example)}<br>${escapeHtml(c.caution)}</div>
+  <div class="card-foot">
+    <button type="button" class="cue-btn" data-cue aria-controls="cue-${c.id}" aria-expanded="false" hidden>Show cue</button>
+    <a class="mini-link" href="/knowledge/#${encodeURIComponent(c.id)}">Read card →</a>
+  </div>
+</article>`).join('\n');
 fs.writeFileSync(home, fs.readFileSync(home, 'utf8')
   .replaceAll('<!-- HOME_CONCEPT_COUNT -->', String(concepts.length))
   .replaceAll('<!-- HOME_CATEGORY_COUNT -->', String(categories.length))

@@ -12,8 +12,7 @@
     <link rel="icon" type="image/png" href="assets/mind-assembly-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/home-editorial.css?v=mood-reflection" />
-    <link rel="stylesheet" href="/assets/collective.css" />
+    <link rel="stylesheet" href="/assets/home-editorial.css?v=gemini-original" />
     <meta property="og:title" content="Mind Assembly — Psychology Articles &amp; Research Library" />
     <meta
       property="og:description"
@@ -40,7 +39,7 @@
     }
     </script>
   </head>
-  <body class="editorial-home">
+  <body class="gemini-home">
     <a class="skip" href="#main">Skip to main content</a>
     <header class="ed-header">
       <div class="ed-container ed-navline">
@@ -64,235 +63,140 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <section class="mn-home-hero" aria-labelledby="hero-title">
-        <div class="mn-wrap mn-hero-grid">
+      <!-- HERO: One primary CTA, one quiet link, Knowledge Hub in index -->
+      <section class="hero">
+        <div class="wrap hero-grid">
           <div>
-            <p class="mn-kicker">Student-led psychology collective · Bengaluru</p>
-            <h1 id="hero-title" class="mn-hero-title">Psychology is a <em>conversation.</em></h1>
-            <p class="mn-hero-lead">Source-linked readings, <!-- HOME_CONCEPT_COUNT --> bite-sized concept cards, and interactive studios — built for students and curious readers.</p>
-            <div class="mn-hero-actions">
-              <a class="mn-btn mn-btn--primary" href="/explore/">Explore the library</a>
-              <a class="mn-hero-secondary" href="/knowledge/">Browse <!-- HOME_CONCEPT_COUNT --> concepts <span aria-hidden="true">→</span></a>
+            <p class="kicker">Student-led psychology collective · Bengaluru</p>
+            <h1>Psychology is a <em>conversation.</em></h1>
+            <p class="hero-lead">Source-linked readings, <!-- HOME_CONCEPT_COUNT --> bite-sized concept cards, and interactive studios—built for students and curious readers.</p>
+            <div class="hero-ctas">
+              <a class="btn-primary" href="/explore/">Explore the library</a>
+              <a class="btn-quiet" href="/knowledge/" id="secondary-cta">Browse <!-- HOME_CONCEPT_COUNT --> concepts →</a>
             </div>
           </div>
 
-          <aside class="mn-hero-rail" aria-label="Mind Assembly activity">
-            <span class="mn-kicker mn-kicker--cobalt">Current index</span>
-            <div class="mn-activity">
-              <div class="mn-index-grid"><!-- HOME_COUNTS --></div>
-              <!-- HOME_LATEST -->
-              <small><strong>Project update</strong> · <time datetime="2026-12-02">2 Dec 2026</time> · <a href="/projects/body-image-and-digital-life/">Body image and digital life</a></small>
-            </div>
+          <aside class="rail" aria-label="Current index">
+            <span class="kicker kicker--cobalt" style="margin-bottom:4px;">Current index</span>
+            <div class="index-grid"><!-- HOME_COUNTS --></div>
+            <p class="rail-note" id="rail-note">Project update: <a href="/projects/body-image-and-digital-life/">Body image &amp; digital life</a> · <time datetime="2026-12-02">2 Dec 2026</time></p>
           </aside>
         </div>
       </section>
 
-      <section class="mn-knowledge-band" aria-labelledby="home-knowledge-title">
-        <div class="mn-wrap">
-          <div class="mn-knowledge-head">
+      <!-- KNOWLEDGE HUB SPOTLIGHT (Missing from 0ddea04 homepage) -->
+      <section class="kh-band" id="knowledge">
+        <div class="wrap">
+          <div class="kh-head">
             <div>
-              <p class="mn-kicker mn-kicker--cobalt">Knowledge Hub</p>
-              <h2 id="home-knowledge-title"><!-- HOME_CONCEPT_COUNT --> concepts across <!-- HOME_CATEGORY_COUNT --> subject areas.</h2>
-              <p>Start with a familiar idea, discover its meaning, and explore the examples and evidence behind it.</p>
+              <p class="kicker kicker--cobalt">Knowledge Hub</p>
+              <h2><!-- HOME_CONCEPT_COUNT --> concepts across <!-- HOME_CATEGORY_COUNT --> subject areas.</h2>
+              <p>Fast, source-linked study notes with built-in recall cues.</p>
             </div>
-            <a class="mn-hero-secondary" href="/knowledge/">Open full Knowledge Hub <span aria-hidden="true">→</span></a>
+            <a class="btn-quiet" href="/knowledge/">Open full Knowledge Hub →</a>
           </div>
-          <div class="mn-knowledge-filters" data-home-filters hidden role="group" aria-label="Filter featured concepts">
-            <button type="button" data-home-filter="all" aria-pressed="true">All concepts</button>
-            <button type="button" data-home-filter="Psychological concepts" aria-pressed="false">Everyday thinking</button>
-            <button type="button" data-home-filter="Social psychology and sociology" aria-pressed="false">Social psychology</button>
-            <button type="button" data-home-filter="Neuroscience" aria-pressed="false">Neuroscience</button>
+
+          <div class="kh-filters" role="group" aria-label="Filter sample concepts" id="kh-filters" data-home-filters hidden>
+            <button type="button" class="chip" data-home-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-home-filter="Cognitive" aria-pressed="false">Cognitive</button>
+            <button type="button" class="chip" data-home-filter="Social" aria-pressed="false">Social</button>
+            <button type="button" class="chip" data-home-filter="Biopsychology" aria-pressed="false">Biopsychology</button>
           </div>
-          <p class="mn-home-sr" id="home-concept-results" role="status" aria-live="polite"></p>
-          <div class="mn-knowledge-grid"><!-- HOME_CONCEPT_CARDS --></div>
-          <p class="mn-review-note">Introductory study notes; editorial review is pending. <a href="/editorial/">Our editorial standards</a>.</p>
+          <p id="home-concept-results" role="status" class="sr-only"></p>
+          <div class="kh-grid" id="kh-grid"><!-- HOME_CONCEPT_CARDS --></div>
+          <p class="review-status">Introductory study notes; editorial review is pending. <a href="/editorial/">Our editorial standards</a>.</p>
         </div>
       </section>
 
-      <section class="mn-ear-home" aria-labelledby="ear-home-title">
-        <div class="mn-wrap mn-ear-home-inner">
-          <div>
-            <p class="mn-kicker mn-kicker--sage">Listening space · 18+</p>
-            <h2 id="ear-home-title">Need someone to listen?</h2>
-            <p>Ear is a free, one-to-one listening space for adults. Speak or type at your own pace. Not therapy, advice or emergency support.</p>
+      <!-- ONE CALM EAR CALLOUT (No duplicate pitch) -->
+      <section class="ear-band" id="ear">
+        <div class="wrap">
+          <div class="ear-box">
+            <div>
+              <p class="kicker kicker--sage" style="margin-bottom:8px;">Listening space · 18+</p>
+              <h2>Need someone to listen?</h2>
+              <p>Ear is a free, one-to-one listening space for adults—voice or live text, at your own pace. Not therapy, advice, or emergency support.</p>
+              <div class="ear-meta">Urgent help in India: <a href="tel:112">112</a> (Emergency) · <a href="tel:14416">14416</a> (Tele-MANAS 24/7) · <a href="tel:181">181</a> (Women Helpline)</div>
+            </div>
+            <a class="btn-primary" href="/ear/" style="background:var(--sage);border-color:var(--sage);">Visit Ear →</a>
           </div>
-          <a class="mn-btn mn-btn--ghost" href="/ear/">Visit Ear <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
-      <section class="mn-dark-band" aria-labelledby="studios-band-title" data-reveal>
-        <div class="mn-wrap">
-          <div class="mn-dark-head">
+      <!-- DARK-INK INTERACTIVE STUDIOS BAND -->
+      <section class="dark-band" id="studios">
+        <div class="wrap">
+          <div class="dark-head">
             <div>
-              <p class="mn-kicker mn-kicker--paper">Interactive workbench</p>
-              <h2 id="studios-band-title">Don’t just read the concept.<br /><em>Test how it behaves.</em></h2>
+              <p class="kicker kicker--paper">Interactive workbench</p>
+              <h2>Don’t just read the concept.<br /><em>Test how it behaves.</em></h2>
             </div>
-            <a class="mn-btn mn-btn--light" href="/studios/">Launch all studios →</a>
+            <a class="btn-light" href="/studios/">Launch all studios →</a>
           </div>
-          <div class="mn-studio-strip">
-            <a class="mn-studio-cell" href="/studios/#power-studio">
+          <div class="studio-grid">
+            <a class="studio-cell" href="/studios/#power-studio">
               <span>STUDIO 01 / METHODOLOGY</span>
               <h3>Power Simulator</h3>
               <p>Adjust Cohen’s <em>d</em>, sample size <em>n</em>, and α to see Type I/II error regions shift live.</p>
-              <strong>Open simulator →</strong>
             </a>
-            <a class="mn-studio-cell" href="/studios/#correlation-studio">
-              <span>STUDIO 02 / RESEARCH LITERACY</span>
+            <a class="studio-cell" href="/studios/#correlation-studio">
+              <span>STUDIO 02 / RESEARCH</span>
               <h3>Correlation Explorer</h3>
-              <p>Compare confounded, null, and outlier-driven scatter plots — click or type points to move Pearson’s <em>r</em>.</p>
-              <strong>Open explorer →</strong>
+              <p>Compare confounded, null, and outlier-driven plots—add or remove points to move Pearson’s <em>r</em>.</p>
             </a>
-            <a class="mn-studio-cell" href="/studios/#stroop-studio">
+            <a class="studio-cell" href="/studios/#stroop-studio">
               <span>STUDIO 03 / COGNITION</span>
               <h3>Stroop Mini-Demo</h3>
-              <p>An illustrative 8-trial timing task showing how automatic reading competes with controlled attention.</p>
-              <strong>Open demo →</strong>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="mn-feature-band" aria-labelledby="feature-title" data-reveal>
-        <div class="mn-wrap mn-feature-grid">
-          <article class="mn-lead-story">
-            <div class="mn-lead-media">
-              <img src="assets/people-study.webp" alt="Students reading and working around a table" loading="lazy" />
-            </div>
-            <div class="mn-lead-body">
-              <p class="mn-kicker">From the library</p>
-              <h2 id="feature-title">What makes it easier to speak up?</h2>
-              <nav class="mn-lead-links" aria-label="Featured library readings">
-                <a href="/library/psychological-safety/">Read about psychological safety</a>
-                <a href="/research/psychological-safety-team-learning/">Examine the evidence on team learning</a>
-                <a href="/research/correlation-and-causation/">Correlation vs. causation</a>
-                <a href="/library/how-to-read-a-methods-section/">How to read a methods section</a>
-              </nav>
-            </div>
-          </article>
-
-          <aside class="mn-ledger" aria-labelledby="take-part-title">
-            <p class="mn-kicker mn-kicker--sage">Participation</p>
-            <h2 id="take-part-title">Take part</h2>
-            <ul>
-              <li>
-                <span class="mn-num">01</span>
-                <div>
-                  <a href="join.html#community">Join the community</a>
-                  <p>Follow the conversation in our WhatsApp group.</p>
-                </div>
-              </li>
-              <li>
-                <span class="mn-num">02</span>
-                <div>
-                  <a href="join.html#writing">Pitch a piece</a>
-                  <p>Send a short outline for a psychology explainer.</p>
-                </div>
-              </li>
-              <li>
-                <span class="mn-num">03</span>
-                <div>
-                  <a href="join.html#research">Collaborate on research</a>
-                  <p>Share a research question and the input you’re looking for.</p>
-                </div>
-              </li>
-            </ul>
-          </aside>
-        </div>
-      </section>
-
-      <section class="mn-lenses-band" aria-labelledby="explore-title" data-reveal>
-        <div class="mn-wrap mn-lenses-grid">
-          <div class="mn-lenses-intro">
-            <p class="mn-kicker mn-kicker--cobalt">What we explore</p>
-            <h2 id="explore-title">Ideas. Evidence.<br />Perspectives.</h2>
-            <p>We look at psychology through multiple lenses—from the science behind behaviour to the lived experiences that shape who we are.</p>
-            <a class="mn-text-link" href="about.html">Learn more about us →</a>
-          </div>
-          <div class="mn-theme-list">
-            <a class="mn-theme-card" href="/library/how-memory-changes/">
-              <span class="mn-num">01</span>
-              <h3>Cognition</h3>
-              <p>How we think, remember and make sense of the world.</p>
-            </a>
-            <a class="mn-theme-card" href="/library/attachment-patterns/">
-              <span class="mn-num">02</span>
-              <h3>Relationships</h3>
-              <p>How we connect, communicate and build meaning together.</p>
-            </a>
-            <a class="mn-theme-card" href="/library/identity-across-relationships/">
-              <span class="mn-num">03</span>
-              <h3>Identity</h3>
-              <p>How we understand ourselves and our place in society.</p>
-            </a>
-            <a class="mn-theme-card" href="/library/social-norms/">
-              <span class="mn-num">04</span>
-              <h3>Society</h3>
-              <p>How culture, systems and context shape our minds.</p>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="mn-elsewhere" aria-labelledby="initiatives-title" data-reveal>
-        <div class="mn-wrap mn-elsewhere-grid">
-          <div class="mn-elsewhere-intro">
-            <p class="mn-kicker">Elsewhere at Mind Assembly</p>
-            <h2 id="initiatives-title">Projects and people.</h2>
-            <p>Explore the collective’s current work and meet the people behind it.</p>
-            <div class="mn-text-links">
-              <a class="mn-text-link" href="/projects/">Projects and research →</a>
-              <a class="mn-text-link" href="/explore/#personality-exploration">Personality exploration →</a>
-              <a class="mn-text-link" href="/mood/">Mood &amp; reflection →</a>
-            </div>
-          </div>
-          <div class="mn-plate-grid">
-            <a class="mn-plate" href="/events/#nutrition-week">
-              <div class="mn-plate-img">
-                <img src="/images/nutrition-week/food-display.webp" alt="" loading="lazy" />
-              </div>
-              <h3>Five-Day Nutrition Week</h3>
-              <p>See how students presented their dishes and read about Sarah’s role as judge and keynote speaker.</p>
-            </a>
-            <a class="mn-plate" href="people.html">
-              <div class="mn-plate-img">
-                <img src="/assets/thumb-collective.webp" alt="Mind Assembly editorial collage" loading="lazy" />
-              </div>
-              <h3>The collective</h3>
-              <p>Meet the people behind the conversation.</p>
+              <p>Illustrative 8-trial timing task showing automatic reading vs. controlled attention.</p>
             </a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="ed-footer">
-      <div class="ed-container ed-footer-top">
-        <a href="index.html" class="ed-brand">
-          <img src="assets/mind-assembly-icon.png" alt="" width="38" height="38" />
-          <span>MIND ASSEMBLY</span>
-        </a>
-        <div class="ed-footer-links">
-          <a href="https://www.linkedin.com/company/mind-assembly/" target="_blank" rel="noopener noreferrer">LinkedIn <svg style="display:inline-block;vertical-align:-.15em;flex:none" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="3" fill="currentColor"/><path fill="#fff" d="M6 10h2.5v8H6zm1.25-4a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9zM11 10h2.4v1a2.7 2.7 0 0 1 2.4-1.2c2.2 0 3.2 1.3 3.2 3.5V18h-2.5v-4.3c0-1.1-.4-1.7-1.4-1.7s-1.6.7-1.6 1.8V18H11z"/></svg></a>
-          <a href="https://www.instagram.com/mind_assembly/" target="_blank" rel="noopener noreferrer">Instagram <svg style="display:inline-block;vertical-align:-.15em;flex:none" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.4" cy="6.7" r="1.2" fill="currentColor"/></svg></a>
-          <a href="mailto:reach@mindassembly.in">Email <svg style="display:inline-block;vertical-align:-.15em;flex:none" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></svg></a>
+    <!-- UNIFIED CANONICAL FOOTER -->
+    <footer class="ftr" id="footer">
+      <div class="wrap">
+        <div class="ftr-grid">
+          <div>
+            <h3>Mind Assembly</h3>
+            <p style="font:italic 400 18px/1.3 var(--serif);color:#E4A38D;margin:0 0 8px;">Psychology is a conversation.</p>
+            <p style="font-size:14px;color:rgba(244,240,231,0.72);margin:0;">A student-led psychology collective building accessible readings, interactive learning tools, and thoughtful spaces for dialogue.</p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <a href="/explore/">Psychology Library</a>
+            <a href="/knowledge/">Knowledge Hub</a>
+            <a href="/studios/">Interactive Studios</a>
+            <a href="/learning/">Learning Pathways</a>
+            <a href="/projects/">Projects &amp; Research</a>
+          </div>
+          <div>
+            <h3>Collective</h3>
+            <a href="/about.html">About</a>
+            <a href="/people.html">Our People</a>
+            <a href="/events/">Events</a>
+            <a href="/join.html">Get Involved</a>
+            <a href="/join.html#community">Join the community</a>
+            <a href="/join.html#writing">Pitch a piece</a>
+            <a href="/join.html#research">Collaborate on research</a>
+          </div>
+          <div>
+            <h3>Spaces</h3>
+            <a href="/ear/">Ear Listening Space</a>
+            <a href="/mood/">Mood &amp; Reflection</a>
+            <a href="https://www.instagram.com/mind_assembly/">Instagram</a>
+            <a href="https://www.linkedin.com/company/mind-assembly/">LinkedIn</a>
+            <a href="mailto:reach@mindassembly.in">reach@mindassembly.in</a>
+          </div>
+        </div>
+        <div class="ftr-bottom">
+          <span>© 2026 Mind Assembly</span>
+          <nav aria-label="Policies and contact"><a href="/editorial/">Editorial standards</a> · <a href="/privacy/">Privacy</a> · <a href="/faq.html">FAQ</a> · <a href="/contact.html">Contact</a></nav>
         </div>
       </div>
-      <div class="ed-container ed-footer-bottom">
-        <span>© <span id="copyright-year">2026</span> Mind Assembly</span>
-        <nav class="ma-footer-utility" aria-label="Contact and FAQs">
-          <a href="contact.html">Contact</a>
-          <a href="faq.html">FAQs</a>
-        </nav>
-      </div>
-      <nav class="ma-footer-nav" aria-label="Policies and programme">
-        <a href="/editorial/">Editorial standards</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/events/">Events</a>
-        <a href="/projects/">Projects and research</a>
-      </nav>
     </footer>
-    <script src="main.js" defer></script>
-    <script src="assets/home-editorial.js" defer></script>
+
     <script src="/scripts/home-knowledge.js" defer></script>
   </body>
 </html>
