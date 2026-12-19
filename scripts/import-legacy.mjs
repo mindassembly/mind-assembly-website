@@ -1,6 +1,7 @@
 // Keep the current static pages intact during a gradual Astro migration.
 // Run from the ROOT of the existing GitHub repository after adding Astro files there.
 import fs from 'node:fs';
+import { studios } from '../src/data/studios.mjs';
 import path from 'node:path';
 import { renderSiteHeader, renderDialogueOverlays } from '../src/layouts/site-header.mjs';
 import { categories, concepts } from '../src/data/knowledge.mjs';
@@ -93,10 +94,7 @@ console.log(`Legacy pages imported (${copied} source entries); Dialogue masthead
 
 // Generate homepage counts and latest dated Library entry from repository content.
 const articleFiles = fs.readdirSync(path.join(cwd, 'src/content/articles')).filter(name => name.endsWith('.md'));
-const interactiveStudios = [
-  ...fs.readFileSync(path.join(cwd, 'src/pages/studios.astro'), 'utf8').matchAll(/<section\b[^>]*\bid="([\w-]+-studio)"/g),
-  ...fs.readFileSync(path.join(cwd, 'src/components/EverydayStudios.astro'), 'utf8').matchAll(/<article\b[^>]*\bid="([\w-]+-demo)"/g)
-];
+const interactiveStudios = studios;
 const libraryEntries = articleFiles.map(name => {
   const source = fs.readFileSync(path.join(cwd, 'src/content/articles', name), 'utf8');
   const front = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);

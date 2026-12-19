@@ -1,236 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
-import EverydayStudios from '../components/EverydayStudios.astro';
+import { studios } from '../data/studios.mjs';
+import '../styles/studio-library.css';
+const sections = ['Everyday psychology','Research & scientific thinking'];
 ---
-<Base active="Studios" title="Interactive Psychology Studios" description="Interactive psychology for everyone: experience memory, decisions, assumptions, social judgments, attention, and research methods.">
-  <main id="main">
-    <section class="studio-hero">
+<Base active="Studios" title="Interactive Psychology Studios" description="Explore eleven evidence-informed psychology experiences for everyone, from memory and decision-making to research and attention.">
+  <main id="main" class="studio-library">
+    <section class="studio-library-hero">
       <div class="site-wrap">
-        <span class="mini-rule" style="color:var(--cerulean)">INTERACTIVE STUDIOS</span>
-        <h1>Don't just read the concept.<br /><em>Test how it behaves.</em></h1>
-        <p class="studio-lead">Explore psychology through seven interactive experiences. Begin with everyday situations, or dive into research methods and attention. These educational activities run in your browser and are not clinical or diagnostic assessments.</p>
-        <div class="studio-jumps">
-          <a class="dl-action dl-action--primary" href="#everyday-studios">Start with everyday psychology</a>
-          <a class="dl-action" href="#power-studio">01 Power Simulator</a>
-          <a class="dl-action" href="#correlation-studio">02 Correlation Explorer</a>
-          <a class="dl-action" href="#stroop-studio">03 Stroop Attention Demo</a>
-        </div>
+        <p class="studio-kicker">Interactive Studios</p>
+        <h1>Experience psychology.</h1>
+        <p>Explore the human mind through short, hands-on activities. No background needed. These are educational demonstrations, not assessments; responses stay in your browser.</p>
+        <nav class="studio-jumps" aria-label="Studio categories"><a href="#everyday">Everyday psychology ↓</a><a href="#research">Research &amp; scientific thinking ↓</a></nav>
       </div>
     </section>
-
-    <div class="site-wrap studios-stack">
-      <EverydayStudios />
-      <h2 class="research-studios-title">Explore research and cognition</h2>
-      <!-- STUDIO 01: Effect Size & Statistical Power Simulator -->
-      <section class="studio-panel" id="power-studio" aria-labelledby="power-heading">
-        <div class="studio-head">
-          <div>
-            <span class="mini-rule" style="color:var(--cerulean)">STUDIO 01 / METHODOLOGY</span>
-            <h2 id="power-heading">Effect Size &amp; Statistical Power Simulator</h2>
+    <div class="site-wrap studio-library-body">
+      {sections.map((section, i) => (
+        <section id={i===0?'everyday':'research'} aria-labelledby={'group-'+i}>
+          <h2 id={'group-'+i}>{section}</h2>
+          <div class="studio-library-grid">
+            {studios.filter(s=>s.category===section).map(s=>(
+              <article class="studio-library-card" id={s.legacy || s.slug}>
+                <a href={'/studios/'+s.slug+'/'} data-studio-link>
+                  <span class="studio-card-meta">{s.topic}<span>{s.duration}</span></span>
+                  <h3>{s.title}</h3>
+                  <p>{s.description}</p>
+                  <span class="studio-card-action">Try it <span aria-hidden="true">→</span></span>
+                </a>
+              </article>
+            ))}
           </div>
-          <p class="studio-desc">Adjust Cohen’s <em>d</em>, per-group sample size <em>n</em>, and significance threshold α to see how two populations separate — and how often a study actually detects a real effect.</p>
-        </div>
-
-        <div class="studio-grid">
-          <div class="studio-canvas-wrap">
-            <canvas id="power-canvas" width="680" height="320" aria-label="Overlapping normal distributions showing Type I and Type II error regions"></canvas>
-            <div class="canvas-legend">
-              <span><i style="background:#4B5866"></i>Null (H₀)</span>
-              <span><i style="background:#254E7A"></i>True effect (H₁)</span>
-              <span><i style="background:#B84327"></i>Critical threshold (α)</span>
-            </div>
-          </div>
-
-          <div class="studio-controls">
-            <label class="ctrl">
-              <span>Cohen’s <em>d</em> (effect size): <strong id="pwr-d-val">0.50</strong></span>
-              <input id="pwr-d" type="range" min="0.1" max="1.6" step="0.05" value="0.50" />
-            </label>
-            <label class="ctrl">
-              <span>Sample size per group (<em>n</em>): <strong id="pwr-n-val">40</strong></span>
-              <input id="pwr-n" type="range" min="10" max="200" step="5" value="40" />
-            </label>
-            <label class="ctrl">
-              <span>Significance level (α, two-tailed): <strong id="pwr-a-val">0.05</strong></span>
-              <select id="pwr-a">
-                <option value="0.01">0.01 (strict)</option>
-                <option value="0.05" selected>0.05 (conventional)</option>
-                <option value="0.10">0.10 (exploratory)</option>
-              </select>
-            </label>
-
-            <div class="studio-readout">
-              <div><b id="pwr-pct">—</b><span>Statistical power (1 − β)</span></div>
-              <div><b id="pwr-beta">—</b><span>Missed effect risk (β)</span></div>
-              <div><b id="pwr-overlap">—</b><span>Distribution overlap</span></div>
-            </div>
-            <p class="studio-insight" id="pwr-insight" role="status" aria-live="polite"></p>
-            <p class="studio-meta-small">Note: uses a normal approximation to the two-sample <em>t</em>-test; exact <em>t</em>-based power is slightly lower at small <em>n</em>.</p>
-          </div>
-        </div>
-        <p class="studio-footnote">Illustrative normal approximation for two independent, equally sized groups; not a substitute for an exact power analysis. Related reading: <a href="/library/effect-sizes-confidence-intervals-power/">Effect sizes, confidence intervals &amp; power →</a></p>
-      </section>
-
-      <!-- STUDIO 02: Correlation vs. Causation Explorer -->
-      <section class="studio-panel" id="correlation-studio" aria-labelledby="corr-heading">
-        <div class="studio-head">
-          <div>
-            <span class="mini-rule" style="color:var(--sage)">STUDIO 02 / RESEARCH LITERACY</span>
-            <h2 id="corr-heading">Correlation &amp; Outlier Explorer</h2>
-          </div>
-          <p class="studio-desc">Switch between four classic research patterns — then click anywhere on the plot to add an extreme outlier and watch Pearson’s <em>r</em> swing in real time.</p>
-        </div>
-
-        <div class="studio-toolbar" role="group" aria-label="Choose dataset scenario">
-          <button type="button" class="mini-btn" data-corr-preset="signal" aria-pressed="true">Moderate positive</button>
-          <button type="button" class="mini-btn" data-corr-preset="confound" aria-pressed="false">Ice cream &amp; sunburn (confounded)</button>
-          <button type="button" class="mini-btn" data-corr-preset="null" aria-pressed="false">Pure noise (null)</button>
-          <button type="button" class="mini-btn" data-corr-preset="outlier" aria-pressed="false">One-outlier illusion</button>
-          <button type="button" class="mini-btn" id="corr-confound-toggle" aria-pressed="false" hidden>Colour by season (3rd variable)</button>
-          <button type="button" class="mini-btn" id="corr-reset">Reset points</button>
-        </div>
-
-        <div class="studio-grid">
-          <div class="studio-canvas-wrap">
-            <canvas id="corr-canvas" width="680" height="320" aria-label="Interactive scatter plot of X and Y variables with best-fit regression line"></canvas>
-            <p class="canvas-hint">Click anywhere on the plot to drop a new observation.</p>
-          </div>
-          <div class="studio-controls">
-            <div class="studio-readout studio-readout--two">
-              <div><b id="corr-r">0.00</b><span>Pearson r</span></div>
-              <div><b id="corr-r2">0%</b><span>Shared variance (r²)</span></div>
-            </div>
-            <p class="studio-insight" id="corr-insight" role="status" aria-live="polite"></p>
-            <p class="studio-meta-small">Observations: <strong id="corr-count">0</strong> · Slope: <strong id="corr-slope">0.00</strong></p>
-            <div class="corr-add-row" aria-label="Add observation using keyboard">
-              <label class="ctrl-inline"><span>X</span><input id="corr-x" type="number" min="0.2" max="9.8" step="0.2" value="5.0" /></label>
-              <label class="ctrl-inline"><span>Y</span><input id="corr-y" type="number" min="0.2" max="9.8" step="0.2" value="5.0" /></label>
-              <button type="button" class="mini-btn" id="corr-add-pt">Add point</button>
-              <button type="button" class="mini-btn" id="corr-remove-pt">Remove last</button>
-            </div>
-            <p id="corr-sr-summary" class="dl-sr-only" aria-live="polite"></p>
-          </div>
-        </div>
-        <p class="studio-footnote">Related reading: <a href="/research/correlation-and-causation/">Correlation and causation →</a></p>
-      </section>
-
-      <!-- STUDIO 03: Stroop Attention Demo -->
-      <section class="studio-panel" id="stroop-studio" aria-labelledby="stroop-heading">
-        <div class="studio-head">
-          <div>
-            <span class="mini-rule" style="color:var(--accent)">STUDIO 03 / COGNITION</span>
-            <h2 id="stroop-heading">Stroop Interference Mini-Demo</h2>
-          </div>
-          <p class="studio-desc">Select the <strong>ink colour</strong> — not the word it spells. This 8-trial educational demo (4 congruent, 4 incongruent — illustrative only) shows why automatic reading competes with controlled attention. Because colour perception varies (including colour-vision deficiency), results reflect visual timing rather than ability. Not a clinical or diagnostic test.</p>
-        </div>
-
-        <div class="stroop-stage" id="stroop-stage">
-          <div id="stroop-intro">
-            <button type="button" class="dl-action dl-action--primary" id="stroop-start">Start 8-trial demo</button>
-          </div>
-
-          <div id="stroop-run" hidden>
-            <div class="stroop-progress">Trial <strong id="stroop-idx">1</strong> of 8</div>
-            <div class="stroop-word" id="stroop-word">BLUE</div>
-            <p id="stroop-sr-status" class="dl-sr-only" aria-live="polite"></p>
-            <div class="stroop-buttons">
-              <button type="button" class="stroop-btn" data-color="red" style="--c:#B83227">Red (1)</button>
-              <button type="button" class="stroop-btn" data-color="blue" style="--c:#254E7A">Blue (2)</button>
-              <button type="button" class="stroop-btn" data-color="green" style="--c:#1E5C52">Green (3)</button>
-              <button type="button" class="stroop-btn" data-color="amber" style="--c:#A36A15">Amber (4)</button>
-            </div>
-          </div>
-
-          <div id="stroop-done" hidden>
-            <div class="stroop-bars">
-              <div class="sbar"><span>Congruent mean</span><div><i id="sbar-c"></i></div><strong id="stroop-c-ms">—</strong></div>
-              <div class="sbar"><span>Incongruent mean</span><div><i id="sbar-i" style="background:var(--accent)"></i></div><strong id="stroop-i-ms">—</strong></div>
-            </div>
-            <p class="studio-insight" id="stroop-summary"></p>
-            <button type="button" class="dl-action" id="stroop-restart">Run again</button>
-          </div>
-        </div>
-        <p class="studio-footnote">Related reading: <a href="/library/executive-functions/">Executive functions →</a></p>
-      </section>
+        </section>
+      ))}
     </div>
   </main>
-
-  <script src="/scripts/studios.js" defer></script>
+  <script src="/scripts/studio-index.js" defer></script>
 </Base>
-
-<style>
-  .studio-hero {
-    background: #101A23;
-    color: #F4F0E7;
-    border-bottom: 2px solid #B03B20;
-    padding: clamp(48px, 7vw, 84px) 0;
-  }
-  .studio-hero .mini-rule { color: #E4A38D !important; }
-  .studio-hero h1 { font: 500 clamp(40px, 5.6vw, 72px)/1.02 var(--serif); letter-spacing: -0.032em; margin: 16px 0 18px; color: #F4F0E7; }
-  .studio-hero h1 em { font-style: italic; color: #E4A38D; }
-  .studio-lead { font-size: 17px; line-height: 1.65; color: rgba(244, 240, 231, 0.82); max-width: 62ch; margin: 0 0 28px; }
-  .studio-hero .dl-action { border-color: rgba(244, 240, 231, 0.35); color: #F4F0E7; background: transparent; }
-  .studio-hero .dl-action--primary { background: #F4F0E7; color: #101A23; border-color: #F4F0E7; }
-  .studio-hero .dl-action:hover { background: #B03B20; border-color: #B03B20; color: #FFFFFF; }
-  .studio-jumps { display: flex; flex-wrap: wrap; gap: 10px; }
-
-  .research-studios-title { font:500 clamp(30px,4vw,46px)/1.15 var(--serif); margin:24px 0 0; }
-  .studios-stack { display: grid; gap: 28px; padding: clamp(32px, 5vw, 56px) 0; }
-  .studio-panel {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: clamp(22px, 3.5vw, 36px);
-  }
-  .studio-head { margin-bottom: 20px; }
-  .studio-head h2 { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); margin: 8px 0 8px; }
-  .studio-desc { font-size: 15px; line-height: 1.6; color: var(--ink-soft); max-width: 68ch; margin: 0; }
-
-  .studio-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-  .studio-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.9fr); gap: 24px; align-items: start; }
-  .studio-canvas-wrap { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
-  .studio-canvas-wrap canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: #FFFFFF; cursor: crosshair; }
-  .canvas-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font: 500 14px/1 var(--mono); color: var(--muted); }
-  .canvas-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-  .canvas-hint { margin: 8px 0 0; font: 400 14px/1.3 var(--mono); color: var(--muted); }
-
-  .studio-controls { display: grid; gap: 14px; }
-  .ctrl { display: grid; gap: 6px; font: 500 14px/1.3 var(--sans); color: var(--ink); }
-  .ctrl input[type="range"] { width: 100%; accent-color: var(--cerulean); min-height: 32px; }
-  .ctrl select { min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(20, 33, 46, 0.22); background: var(--bg); }
-
-  .studio-readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .studio-readout--two { grid-template-columns: repeat(2, 1fr); }
-  .studio-readout > div { padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
-  .studio-readout b { display: block; font: 600 22px/1 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }
-  .studio-readout span { display: block; font: 500 14px/1.3 var(--mono); color: var(--muted); text-transform: uppercase; margin-top: 5px; }
-
-  .studio-insight { margin: 0; padding: 12px 14px; border-left: 3px solid var(--cerulean); background: var(--cerulean-soft); border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.55; color: var(--ink); }
-  .corr-add-row { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
-  .ctrl-inline { display: grid; gap: 4px; font: 500 14px/1 var(--mono); color: var(--muted); }
-  .ctrl-inline input { width: 76px; min-height: 44px; padding: 0 8px; border: 1px solid rgba(20, 33, 46, 0.22); border-radius: 8px; background: var(--bg); font: 500 14px/1 var(--mono); color: var(--ink); }
-  .studio-meta-small { margin: 0; font: 500 14px/1 var(--mono); color: var(--muted); }
-  .studio-footnote { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line-soft); font-size: 14px; color: var(--muted); }
-  .studio-footnote a { color: var(--accent); font-weight: 600; text-decoration: none; }
-
-  /* Stroop */
-  .stroop-stage { padding: 28px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; text-align: center; }
-  .stroop-progress { font: 500 14px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
-  .stroop-word { font: 700 clamp(44px, 7vw, 72px)/1.1 var(--sans); letter-spacing: 0.04em; margin: 12px 0 28px; }
-  .stroop-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-  .stroop-btn {
-    min-width: 126px; min-height: 48px; padding: 0 18px; border-radius: 8px;
-    border: 2px solid var(--c); background: #FFFFFF; color: var(--c); font: 600 14px/1 var(--sans);
-  }
-  .stroop-btn:hover { background: var(--c); color: #FFFFFF; }
-  .stroop-bars { display: grid; gap: 12px; max-width: 520px; margin: 0 auto 18px; text-align: left; }
-  .sbar { display: grid; grid-template-columns: 140px 1fr 70px; gap: 12px; align-items: center; font: 500 14px/1 var(--mono); }
-  .sbar div { height: 14px; background: rgba(20, 33, 46, 0.09); border-radius: 999px; overflow: hidden; }
-  .sbar i { display: block; height: 100%; width: 0%; background: var(--sage); border-radius: 999px; transition: width 0.3s ease; }
-
-  @media (max-width: 860px) {
-    .studio-grid { grid-template-columns: 1fr; }
-    .studio-readout { grid-template-columns: 1fr; }
-    .sbar { grid-template-columns: 1fr; gap: 6px; }
-  }
-</style>

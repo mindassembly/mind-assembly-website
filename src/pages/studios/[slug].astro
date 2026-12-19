@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { studios } from '../../data/studios.mjs';
+import PsychologyLab from '../../components/PsychologyLab.astro';
+import ResearchStudio from '../../components/ResearchStudio.astro';
+import EverydayStudio from '../../components/EverydayStudio.astro';
+import '../../styles/studio-library.css';
+export function getStaticPaths(){ return studios.map(studio=>({params:{slug:studio.slug},props:{studio}})); }
+const {studio} = Astro.props;
+const next = studios.filter(s=>s.category===studio.category && s.slug!==studio.slug).slice(0,2);
+---
+<Base active="Studios" title={studio.title} description={studio.description}>
+  <main id="main" class="studio-detail site-wrap">
+    <a class="studio-back" href="/studios/">← All Interactive Studios</a>
+    <header class="studio-detail-head">
+      <p class="studio-kicker">{studio.topic} · {studio.duration}</p>
+      <h1>{studio.title}</h1>
+      <p class="studio-subtitle">{studio.subtitle}</p>
+      <p>{studio.description}</p>
+    </header>
+    {studio.kind==='lab' && <PsychologyLab slug={studio.slug} />}
+    {studio.kind==='research' && <ResearchStudio slug={studio.slug} />}
+    {studio.kind==='everyday' && <EverydayStudio slug={studio.slug} />}
+    <section class="studio-notes" aria-label="About this activity">
+      <p>Illustrative learning activity, not a validated assessment. Your responses are not saved or sent by this activity.</p>
+      {studio.sources && <><h2>Research behind the activity</h2><ul>{studio.sources.map(([label,url])=><li><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul></>}
+      {studio.reading && <><h2>Continue reading</h2><ul>{studio.reading.map(([label,url])=><li><a href={url}>{label}</a></li>)}</ul></>}
+    </section>
+    <section class="studio-more"><h2>Explore another studio</h2><div class="studio-jumps">{next.map(s=><a href={'/studios/'+s.slug+'/'}>{s.title} →</a>)}</div></section>
+  </main>
+</Base>
