@@ -221,3 +221,22 @@
 .dl-btn { min-height: 44px; padding: 0 14px; border-radius: 8px; font: 600 14px/1 "Instrument Sans", sans-serif; cursor: pointer; }
 .dl-btn--ghost { flex: 1; border: 1px solid #14212E; background: #14212E; color: #FFFFFF; }
 .dl-btn--quiet { border: 1px solid rgba(20, 33, 46, 0.18); background: #FFFFFF; color: #4B5866; }
+
+/* Compact phone header: allow the wordmark to wrap, preserve 44px targets. */
+@media (max-width: 480px) {
+  .ma-header__inner { width: calc(100% - 24px); gap: 8px; min-height: 60px; }
+  .ma-header__brand { flex: 1 1 auto; min-width: 0; gap: 7px; }
+  .ma-header__brand img { width: 28px; height: 28px; flex: 0 0 28px; }
+  .ma-brand-text { min-width: 0; }
+  .ma-brand-name { white-space: normal; line-height: 1.15; letter-spacing: .07em; }
+  .ma-header__tools { gap: 4px; }
+  .ma-header__tools .ma-tool-btn { width: 44px; min-width: 44px; padding: 0; position: relative; }
+  .ma-header__tools .ma-header__toggle { padding: 0 8px; }
+  .ma-col-badge { position: absolute; top: -5px; right: -4px; font-size: 11px; padding: 2px 4px; }
+  .ma-header__nav { max-height: calc(100dvh - 65px); overflow-y: auto; }
+  .ma-header__menu { min-width: 0; }
+  .dl-cmd-input { min-width: 0; font-size: 16px; }
+  .dl-cmd-foot, .dl-col-foot { flex-wrap: wrap; }
+  .dl-col-panel { padding: 18px; }
+  .dl-col-meta { flex-wrap: wrap; }
+}
