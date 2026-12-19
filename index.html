@@ -67,80 +67,56 @@
       <section class="mn-home-hero" aria-labelledby="hero-title">
         <div class="mn-wrap mn-hero-grid">
           <div>
-            <p class="mn-kicker">Student-led psychology collective</p>
+            <p class="mn-kicker">Student-led psychology collective · Bengaluru</p>
             <h1 id="hero-title" class="mn-hero-title">Psychology is a <em>conversation.</em></h1>
-            <p class="mn-hero-lead">We read psychology carefully, interrogate the evidence together, and build open research ideas, source-linked explainers, and interactive studios.</p>
+            <p class="mn-hero-lead">Source-linked readings, <!-- HOME_CONCEPT_COUNT --> bite-sized concept cards, and interactive studios — built for students and curious readers.</p>
             <div class="mn-hero-actions">
               <a class="mn-btn mn-btn--primary" href="/explore/">Explore the library</a>
-              <a class="mn-btn mn-btn--ghost" href="/studios/">Open interactive studios</a>
-              <a class="mn-btn mn-btn--ghost" href="join.html">Get involved</a>
+              <a class="mn-hero-secondary" href="/knowledge/">Browse <!-- HOME_CONCEPT_COUNT --> concepts <span aria-hidden="true">→</span></a>
             </div>
           </div>
 
           <aside class="mn-hero-rail" aria-label="Mind Assembly activity">
             <span class="mn-kicker mn-kicker--cobalt">Current index</span>
             <div class="mn-activity">
-              <small><!-- HOME_COUNTS --></small>
+              <div class="mn-index-grid"><!-- HOME_COUNTS --></div>
               <!-- HOME_LATEST -->
               <small><strong>Project update</strong> · <time datetime="2026-12-02">2 Dec 2026</time> · <a href="/projects/body-image-and-digital-life/">Body image and digital life</a></small>
             </div>
-            <p class="mn-ear-strip"><a href="/ear/">Ear — a free listening space</a> for adults 18 and older. Speak or type at your own pace.</p>
           </aside>
         </div>
       </section>
 
-      <section class="mn-feature-band" aria-labelledby="feature-title" data-reveal>
-        <div class="mn-wrap mn-feature-grid">
-          <article class="mn-lead-story">
-            <div class="mn-lead-media">
-              <img src="assets/people-study.webp" alt="Students reading and working around a table" />
+      <section class="mn-knowledge-band" aria-labelledby="home-knowledge-title">
+        <div class="mn-wrap">
+          <div class="mn-knowledge-head">
+            <div>
+              <p class="mn-kicker mn-kicker--cobalt">Knowledge Hub</p>
+              <h2 id="home-knowledge-title"><!-- HOME_CONCEPT_COUNT --> concepts across <!-- HOME_CATEGORY_COUNT --> subject areas.</h2>
+              <p>Start with a familiar idea, discover its meaning, and explore the examples and evidence behind it.</p>
             </div>
-            <div class="mn-lead-body">
-              <p class="mn-kicker">From the library</p>
-              <h2 id="feature-title">What makes it easier to speak up?</h2>
-              <nav class="mn-lead-links" aria-label="Featured library readings">
-                <a href="/library/psychological-safety/">Read about psychological safety</a>
-                <a href="/research/psychological-safety-team-learning/">Examine the evidence on team learning</a>
-                <a href="/research/correlation-and-causation/">Correlation vs. causation</a>
-                <a href="/library/how-to-read-a-methods-section/">How to read a methods section</a>
-              </nav>
-            </div>
-          </article>
+            <a class="mn-hero-secondary" href="/knowledge/">Open full Knowledge Hub <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="mn-knowledge-filters" data-home-filters hidden role="group" aria-label="Filter featured concepts">
+            <button type="button" data-home-filter="all" aria-pressed="true">All concepts</button>
+            <button type="button" data-home-filter="Psychological concepts" aria-pressed="false">Everyday thinking</button>
+            <button type="button" data-home-filter="Social psychology and sociology" aria-pressed="false">Social psychology</button>
+            <button type="button" data-home-filter="Neuroscience" aria-pressed="false">Neuroscience</button>
+          </div>
+          <p class="mn-home-sr" id="home-concept-results" role="status" aria-live="polite"></p>
+          <div class="mn-knowledge-grid"><!-- HOME_CONCEPT_CARDS --></div>
+          <p class="mn-review-note">Introductory study notes; editorial review is pending. <a href="/editorial/">Our editorial standards</a>.</p>
+        </div>
+      </section>
 
-          <aside class="mn-ledger" aria-labelledby="take-part-title">
-            <p class="mn-kicker mn-kicker--sage">Participation ledger</p>
-            <h2 id="take-part-title">Take part</h2>
-            <ul>
-              <li>
-                <span class="mn-num">01</span>
-                <div>
-                  <a href="/ear/">Ear listening space</a>
-                  <p>A free listening space for adults 18 and older. Speak or type at your own pace.</p>
-                </div>
-              </li>
-              <li>
-                <span class="mn-num">02</span>
-                <div>
-                  <a href="join.html#community">Join the community</a>
-                  <p>Follow the conversation in our WhatsApp group.</p>
-                </div>
-              </li>
-              <li>
-                <span class="mn-num">03</span>
-                <div>
-                  <a href="join.html#writing">Pitch a piece</a>
-                  <p>Send a short outline for a psychology explainer.</p>
-                </div>
-              </li>
-              <li>
-                <span class="mn-num">04</span>
-                <div>
-                  <a href="join.html#research">Collaborate on research</a>
-                  <p>Share a research question and the input you’re looking for.</p>
-                </div>
-              </li>
-            </ul>
-          </aside>
+      <section class="mn-ear-home" aria-labelledby="ear-home-title">
+        <div class="mn-wrap mn-ear-home-inner">
+          <div>
+            <p class="mn-kicker mn-kicker--sage">Listening space · 18+</p>
+            <h2 id="ear-home-title">Need someone to listen?</h2>
+            <p>Ear is a free, one-to-one listening space for adults. Speak or type at your own pace. Not therapy, advice or emergency support.</p>
+          </div>
+          <a class="mn-btn mn-btn--ghost" href="/ear/">Visit Ear <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
@@ -173,6 +149,54 @@
               <strong>Open demo →</strong>
             </a>
           </div>
+        </div>
+      </section>
+
+      <section class="mn-feature-band" aria-labelledby="feature-title" data-reveal>
+        <div class="mn-wrap mn-feature-grid">
+          <article class="mn-lead-story">
+            <div class="mn-lead-media">
+              <img src="assets/people-study.webp" alt="Students reading and working around a table" loading="lazy" />
+            </div>
+            <div class="mn-lead-body">
+              <p class="mn-kicker">From the library</p>
+              <h2 id="feature-title">What makes it easier to speak up?</h2>
+              <nav class="mn-lead-links" aria-label="Featured library readings">
+                <a href="/library/psychological-safety/">Read about psychological safety</a>
+                <a href="/research/psychological-safety-team-learning/">Examine the evidence on team learning</a>
+                <a href="/research/correlation-and-causation/">Correlation vs. causation</a>
+                <a href="/library/how-to-read-a-methods-section/">How to read a methods section</a>
+              </nav>
+            </div>
+          </article>
+
+          <aside class="mn-ledger" aria-labelledby="take-part-title">
+            <p class="mn-kicker mn-kicker--sage">Participation</p>
+            <h2 id="take-part-title">Take part</h2>
+            <ul>
+              <li>
+                <span class="mn-num">01</span>
+                <div>
+                  <a href="join.html#community">Join the community</a>
+                  <p>Follow the conversation in our WhatsApp group.</p>
+                </div>
+              </li>
+              <li>
+                <span class="mn-num">02</span>
+                <div>
+                  <a href="join.html#writing">Pitch a piece</a>
+                  <p>Send a short outline for a psychology explainer.</p>
+                </div>
+              </li>
+              <li>
+                <span class="mn-num">03</span>
+                <div>
+                  <a href="join.html#research">Collaborate on research</a>
+                  <p>Share a research question and the input you’re looking for.</p>
+                </div>
+              </li>
+            </ul>
+          </aside>
         </div>
       </section>
 
@@ -269,5 +293,6 @@
     </footer>
     <script src="main.js" defer></script>
     <script src="assets/home-editorial.js" defer></script>
+    <script src="/scripts/home-knowledge.js" defer></script>
   </body>
 </html>

@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderSiteHeader, renderDialogueOverlays } from '../src/layouts/site-header.mjs';
+import { categories, concepts } from '../src/data/knowledge.mjs';
 
 const cwd = process.cwd();
 const out = path.join(cwd, 'public');
@@ -111,6 +112,24 @@ const latestMarkup = latest
   ? `<small><strong>Latest Library article</strong> · <time datetime="${latest.date.toISOString().slice(0, 10)}">${latest.date.toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })}</time> · <a href="/library/${encodeURIComponent(latest.id)}/">${escapeHtml(latest.title)}</a></small><br />`
   : '';
 const home = path.join(out, 'index.html');
+const indexMetrics = [
+  { count: concepts.length, label: 'Concepts', href: '/knowledge/' },
+  { count: libraryEntries.length, label: 'Library entries', href: '/explore/' },
+  { count: interactiveStudios.length, label: 'Interactive studios', href: '/studios/' },
+  { count: members.length, label: 'Members', href: '/people.html' }
+].map(({count,label,href}) => `<a class="mn-index-tile" href="${href}"><strong>${count}</strong><span>${label}</span></a>`).join('');
+const featuredConcepts = ['confirmation-bias', 'bibb-latane-and-john-darley-bystander-effect', 'neuroplasticity']
+  .map(id => concepts.find(c => c.id === id)).filter(Boolean);
+const previews = featuredConcepts.map(c => `<article class="mn-concept-card" data-home-concept="${escapeHtml(c.category)}">
+  <p class="mn-concept-category">${escapeHtml(c.category)}</p>
+  <h3>${escapeHtml(c.title)}</h3>
+  <p>${escapeHtml(c.explanation)}</p>
+  <details><summary>Show an example</summary><p>${escapeHtml(c.example)}</p><p class="mn-concept-caution">${escapeHtml(c.caution)}</p></details>
+  <a href="/knowledge/#${encodeURIComponent(c.id)}">Read full concept <span aria-hidden="true">→</span></a>
+</article>`).join('');
 fs.writeFileSync(home, fs.readFileSync(home, 'utf8')
-  .replace('<!-- HOME_COUNTS -->', `<a href="/people.html">${members.length} members</a> · <a href="/explore/">${libraryEntries.length} library entries</a> · <a href="/studios/">${interactiveStudios.length} interactive ${interactiveStudios.length === 1 ? 'studio' : 'studios'}</a>`)
+  .replaceAll('<!-- HOME_CONCEPT_COUNT -->', String(concepts.length))
+  .replaceAll('<!-- HOME_CATEGORY_COUNT -->', String(categories.length))
+  .replace('<!-- HOME_COUNTS -->', indexMetrics)
+  .replace('<!-- HOME_CONCEPT_CARDS -->', previews)
   .replace('<!-- HOME_LATEST -->', latestMarkup));
