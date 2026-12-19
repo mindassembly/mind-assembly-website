@@ -1,0 +1,120 @@
+<section class="everyday" id="everyday-studios" aria-labelledby="everyday-title">
+  <header class="everyday-intro">
+    <p class="eyebrow">Psychology in everyday life</p>
+    <h2 id="everyday-title">Try it before you read about it.</h2>
+    <p>Four short experiences for curious minds. No psychology background needed, no scores about who you are, and nothing is sent to a server or saved by these activities.</p>
+    <nav aria-label="Everyday simulations" class="ed-jumps">
+      <a href="#memory-demo">Memory</a><a href="#framing-demo">Decisions</a><a href="#rule-demo">Assumptions</a><a href="#context-demo">Social judgments</a>
+    </nav>
+  </header>
+  <noscript><p>Enable JavaScript to try the activities. You can still read the explanations and sources.</p></noscript>
+  <article class="ed-panel" id="memory-demo" aria-labelledby="memory-title">
+    <div class="ed-copy">
+      <p class="eyebrow">Memory · 1 minute</p>
+      <h3 id="memory-title">Did you really see that word?</h3>
+      <p>Read the words once, then see which ones you recognise. This is about how memories can be reconstructed, not a test of your memory ability.</p>
+      <details><summary>What's the psychology?</summary><p>Related ideas can become activated when you remember. In word-list studies, people sometimes recognise an associated word that was never shown. This short activity is an adaptation, not the original experiment.</p><a href="https://doi.org/10.1037/0278-7393.21.4.803">Roediger &amp; McDermott (1995) — original research</a></details>
+    </div>
+    <div class="ed-work" data-ed-memory>
+      <p class="ed-step" id="mem-prompt">Take a moment to read the list.</p>
+      <div id="mem-study" class="ed-words" aria-label="Words to study"></div>
+      <fieldset id="mem-options" hidden><legend>Which words did you see? Select all you remember.</legend><div id="mem-checks" class="ed-words"></div></fieldset>
+      <div class="ed-actions"><button class="ed-btn primary" type="button" id="mem-next">I'm ready</button><button class="ed-btn" type="button" id="mem-reset">New list</button></div>
+      <p class="ed-feedback" id="mem-feedback" role="status" hidden></p>
+    </div>
+  </article>
+  <article class="ed-panel" id="framing-demo" aria-labelledby="framing-title">
+    <div class="ed-copy">
+      <p class="eyebrow">Decision-making · 1 minute</p>
+      <h3 id="framing-title">Same facts, different feeling.</h3>
+      <p>Imagine choosing a delivery option for a parcel. Would you feel differently if the exact same reliability was described another way?</p>
+      <details><summary>What's the psychology?</summary><p>The framing effect describes how preferences can change when equivalent outcomes are presented differently. The parcel scenario is illustrative, not a validated measurement of framing effects.</p><a href="https://doi.org/10.1126/science.7455683">Tversky &amp; Kahneman (1981) — original research</a></details>
+    </div>
+    <div class="ed-work" data-ed-frame>
+      <p class="ed-step" id="frame-step" aria-live="polite">Description 1 of 2</p>
+      <div class="ed-frame" id="frame-copy" aria-live="polite">90 out of 100 parcels arrive on time.</div>
+      <fieldset id="frame-ratings"><legend>Would you choose this delivery option?</legend><div class="ed-actions">
+        <button type="button" class="ed-btn" data-frame-answer="Yes">Yes</button><button type="button" class="ed-btn" data-frame-answer="Unsure">Unsure</button><button type="button" class="ed-btn" data-frame-answer="No">No</button>
+      </div></fieldset>
+      <p class="ed-feedback" id="frame-feedback" role="status" hidden></p>
+      <button class="ed-btn" type="button" id="frame-reset">Start again</button>
+    </div>
+  </article>
+  <article class="ed-panel" id="rule-demo" aria-labelledby="rule-title">
+    <div class="ed-copy">
+      <p class="eyebrow">Critical thinking · 2 minutes</p>
+      <h3 id="rule-title">Can you prove yourself wrong?</h3>
+      <p>Find the hidden rule for three numbers. The example fits, but there may be more than one explanation. Try a sequence that could challenge your guess as well as one that supports it.</p>
+      <details><summary>What's the psychology?</summary><p>Confirmation-seeking can make an initial idea feel stronger without eliminating alternatives. This puzzle is inspired by Wason's hypothesis-testing task; it is about a reasoning strategy, not intelligence.</p><a href="https://doi.org/10.1080/17470216008416717">Wason (1960) — original research</a></details>
+    </div>
+    <div class="ed-work" data-ed-rule>
+      <p class="ed-step">This sequence fits the hidden rule:</p>
+      <div class="ed-number-example" aria-label="2, 4, 6"><span>2</span><span>4</span><span>6</span></div>
+      <fieldset><legend>Test three numbers</legend><div class="ed-number-inputs">
+        <label>First<input type="number" id="rule-a" step="1" min="-999" max="999" value="4"/></label>
+        <label>Second<input type="number" id="rule-b" step="1" min="-999" max="999" value="6"/></label>
+        <label>Third<input type="number" id="rule-c" step="1" min="-999" max="999" value="8"/></label>
+      </div></fieldset>
+      <div class="ed-actions"><button class="ed-btn primary" type="button" id="rule-test">Test sequence</button><button class="ed-btn" type="button" id="rule-reveal">Reveal rule</button><button class="ed-btn" type="button" id="rule-reset">Reset</button></div>
+      <p class="ed-feedback" id="rule-feedback" role="status" hidden></p>
+      <ol id="rule-history" class="ed-history" aria-label="Tested sequences"></ol>
+    </div>
+  </article>
+  <article class="ed-panel" id="context-demo" aria-labelledby="context-title">
+    <div class="ed-copy">
+      <p class="eyebrow">Social psychology · 1 minute</p>
+      <h3 id="context-title">The story behind the behaviour.</h3>
+      <p>We see someone's behaviour before we know everything about their situation. Try interpreting an everyday scene, then reveal what you didn't know.</p>
+      <details><summary>What's the psychology?</summary><p>Attribution is the process of explaining behaviour. Research shows people can underweight situational advantages or constraints. These fictional scenarios prompt reflection; there is no correct rating of a person's character.</p><a href="https://doi.org/10.1037/0022-3514.35.7.485">Ross, Amabile &amp; Steinmetz (1977) — related research</a></details>
+    </div>
+    <div class="ed-work" data-ed-context>
+      <p class="ed-step" id="context-position">Scenario 1 of 3</p>
+      <div class="ed-frame" id="context-story" aria-live="polite"></div>
+      <label for="context-slider" id="context-question">How sure are you that this reflects their personality?</label>
+      <div class="ed-scale"><span>Not sure</span><span>Very sure</span></div>
+      <input type="range" id="context-slider" min="0" max="100" step="10" value="50" aria-describedby="context-value"/>
+      <p id="context-value">50 out of 100</p>
+      <div class="ed-actions"><button type="button" class="ed-btn primary" id="context-next">Reveal context</button><button type="button" class="ed-btn" id="context-reset">Next scenario</button></div>
+      <p class="ed-feedback" id="context-feedback" role="status" hidden></p>
+    </div>
+  </article>
+</section>
+<script src="/scripts/everyday-studios.js" defer></script>
+<style>
+  .everyday{display:grid;gap:20px; scroll-margin-top:100px}
+  .everyday-intro{padding:clamp(20px,4vw,42px) 0 8px}
+  .eyebrow{font-size:14px;font-weight:700;letter-spacing:.035em;color:var(--accent);margin:0 0 .65rem}
+  .everyday-intro h2{font:500 clamp(30px,4.6vw,52px)/1.1 var(--serif);margin:0 0 12px}
+  .everyday-intro>p:not(.eyebrow){max-width:66ch;line-height:1.7}
+  .ed-jumps,.ed-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ed-jumps a,.ed-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 14px;min-height:44px;border-radius:5px;font:600 14px/1.4 var(--sans);text-decoration:none;cursor:pointer}
+  .ed-btn.primary{background:#244c46;color:#fff;border-color:#244c46}
+  .ed-btn:hover,.ed-jumps a:hover{border-color:var(--ink)}
+  .ed-btn:disabled{opacity:.6;cursor:default}
+  .ed-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(18px,4vw,42px);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3.4vw,32px);scroll-margin-top:100px}
+  .ed-copy h3{font:500 clamp(26px,3vw,36px)/1.2 var(--serif);margin:0 0 10px}
+  .ed-copy p,.ed-work p,.ed-copy details{line-height:1.65}
+  .ed-copy details{border-top:1px solid var(--line);padding-top:10px;margin-top:18px}
+  .ed-copy summary{cursor:pointer;font-weight:600;padding:8px 0}
+  .ed-work{padding:clamp(15px,2.4vw,24px);background:var(--bg);border:1px solid var(--line);border-radius:9px;min-width:0}
+  .ed-step{font-weight:600;margin-top:0}
+  .ed-words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+  .ed-words :global(span),.ed-words :global(label){padding:12px 8px;background:var(--surface);border:1px solid var(--line);border-radius:5px;text-align:center;overflow-wrap:anywhere;font-size:15px}
+  .ed-words :global(label){display:flex;gap:6px;align-items:center;text-align:left;cursor:pointer}
+  .ed-work fieldset{margin:0 0 14px;padding:0;border:0;min-width:0}
+  .ed-work legend{margin-bottom:10px;font-weight:600}
+  .ed-work input{accent-color:#244c46}
+  .ed-frame{font:500 clamp(21px,3vw,30px)/1.35 var(--serif);padding:18px;background:var(--surface);border-left:3px solid #8f3e22;margin-bottom:18px}
+  .ed-feedback{padding:12px 14px;border-left:3px solid #527264;background:var(--surface);margin:14px 0}
+  .ed-number-example,.ed-number-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 16px}
+  .ed-number-example span{padding:12px;border:1px solid var(--line);text-align:center;font-size:26px;background:var(--surface);border-radius:5px}
+  .ed-number-inputs label{font-size:14px;font-weight:600}
+  .ed-number-inputs input{display:block;width:100%;min-height:44px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:inherit;padding:6px;margin-top:4px;border-radius:4px}
+  .ed-history{max-height:140px;overflow:auto;padding-left:24px}
+  .ed-history:empty{display:none}
+  .ed-scale{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}
+  #context-slider{width:100%;min-height:44px}
+  .ed-work [hidden]{display:none!important}
+  .ed-btn:focus-visible,.ed-jumps a:focus-visible,.ed-work :global(input:focus-visible),.ed-copy summary:focus-visible{outline:3px solid #8f3e22;outline-offset:3px}
+  @media(max-width:760px){.ed-panel{grid-template-columns:1fr}.ed-words{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

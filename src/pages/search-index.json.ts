@@ -38,7 +38,11 @@ export async function GET() {
 
   const pageEntries = [
     { id: 'page/home', type: 'Page', title: 'Mind Assembly — Home', category: 'Platform', color: '#B84327', excerpt: 'Psychology is a conversation. Student-led psychology collective, library, and interactive platform.', url: '/' },
-    { id: 'page/studios', type: 'Studio', title: 'Interactive Psychology Studios', category: 'Interactive', color: '#254E7A', excerpt: 'Live statistical power simulator, correlation vs. causation explorer, and Stroop attention demo.', url: '/studios/' },
+    { id: 'page/studios', type: 'Studio', title: 'Interactive Psychology Studios', category: 'Interactive', color: '#254E7A', excerpt: 'Seven educational activities: memory, framing, assumptions, social judgments, statistical power, correlation, and Stroop attention.', url: '/studios/' },
+    { id: 'studio/memory', type: 'Studio', title: 'Did you really see that word?', category: 'Memory', color: '#254E7A', excerpt: 'Try a word recognition demo about reconstructive memory and false memories.', url: '/studios/#memory-demo' },
+    { id: 'studio/framing', type: 'Studio', title: 'Same facts, different feeling', category: 'Decision-making', color: '#254E7A', excerpt: 'Experience how framing equivalent outcomes can affect choices.', url: '/studios/#framing-demo' },
+    { id: 'studio/rule', type: 'Studio', title: 'Can you prove yourself wrong?', category: 'Critical thinking', color: '#254E7A', excerpt: 'A hidden-rule puzzle about confirmation bias and testing assumptions.', url: '/studios/#rule-demo' },
+    { id: 'studio/context', type: 'Studio', title: 'The story behind the behaviour', category: 'Social psychology', color: '#254E7A', excerpt: 'Explore attribution and social judgments by revealing situational context.', url: '/studios/#context-demo' },
     { id: 'page/explore', type: 'Page', title: 'Psychology Library', category: 'Archive', color: '#1F6346', excerpt: 'Searchable, typo-tolerant catalogue with shareable filters, accurate reading times, and domain views.', url: '/explore/' },
     { id: 'page/learning', type: 'Page', title: 'Learning Pathways', category: 'Guide', color: '#1F6346', excerpt: 'Guided sequences through the psychology library.', url: '/learning/' },
     { id: 'page/about', type: 'Page', title: 'About Mind Assembly', category: 'Collective', color: '#B84327', excerpt: 'Why we exist, questions beyond the label, knowledge and community.', url: '/about.html' },

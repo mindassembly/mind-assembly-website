@@ -93,7 +93,10 @@ console.log(`Legacy pages imported (${copied} source entries); Dialogue masthead
 
 // Generate homepage counts and latest dated Library entry from repository content.
 const articleFiles = fs.readdirSync(path.join(cwd, 'src/content/articles')).filter(name => name.endsWith('.md'));
-const interactiveStudios = ['power-studio', 'correlation-studio', 'stroop-studio'];
+const interactiveStudios = [
+  ...fs.readFileSync(path.join(cwd, 'src/pages/studios.astro'), 'utf8').matchAll(/<section\b[^>]*\bid="([\w-]+-studio)"/g),
+  ...fs.readFileSync(path.join(cwd, 'src/components/EverydayStudios.astro'), 'utf8').matchAll(/<article\b[^>]*\bid="([\w-]+-demo)"/g)
+];
 const libraryEntries = articleFiles.map(name => {
   const source = fs.readFileSync(path.join(cwd, 'src/content/articles', name), 'utf8');
   const front = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -134,6 +137,7 @@ const previews = featuredConcepts.map(({c,area,title}) => `<article class="card"
   </div>
 </article>`).join('\n');
 fs.writeFileSync(home, fs.readFileSync(home, 'utf8')
+  .replaceAll('<!-- HOME_STUDIO_COUNT -->', String(interactiveStudios.length))
   .replaceAll('<!-- HOME_CONCEPT_COUNT -->', String(concepts.length))
   .replaceAll('<!-- HOME_CATEGORY_COUNT -->', String(categories.length))
   .replace('<!-- HOME_COUNTS -->', indexMetrics)
