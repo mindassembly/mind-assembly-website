@@ -23,6 +23,23 @@ import Base from '../layouts/Base.astro';
         <p>Ear is for listening. It does not offer therapy, counselling, diagnosis, medical advice, or emergency support. This form is for arranging the conversation and is not monitored for urgent help.</p>
         <p>You can use a nickname, skip anything you don’t want to discuss, or end the conversation whenever you want.</p>
       </section>
+      <section class="ear-film" aria-labelledby="ear-film-title">
+        <div>
+          <h2 id="ear-film-title">Things we won’t say when you’re venting</h2>
+          <p>A short film about being heard without judgement or unsolicited advice.</p>
+          <details class="ear-film-text">
+            <summary>Read the on-screen text</summary>
+            <p>Sometimes, you just want someone to listen.</p>
+            <p>Things we won’t say when you’re venting: “Just stay positive.” “At least it’s not worse.” “You’re overthinking.” “You should just move on.” “Here’s what I would do.”</p>
+            <p>At Ear, you don’t have to look for a solution to have a conversation. You can simply talk.</p>
+            <p>Ear — by Mind Assembly. A free space to be heard. Ages 18 and older, voice or text. Listening only — not therapy, counselling, advice, or emergency support.</p>
+          </details>
+        </div>
+        <video controls playsinline preload="none" width="1080" height="1920" poster="/media/ear-things-we-wont-say-poster.webp" aria-labelledby="ear-film-title">
+          <source src="/media/ear-things-we-wont-say-reel.mp4" type="video/mp4" />
+          <a href="/media/ear-things-we-wont-say-reel.mp4">Watch the video</a>
+        </video>
+      </section>
       <section aria-labelledby="privacy">
         <h2 id="privacy">Your privacy matters.</h2>
         <p>Your request is personally handled by Rishab, the organiser of Ear. You can use a nickname, keep your camera off and share only what you feel comfortable sharing. Your conversations are treated with care, respect and discretion.</p>
@@ -96,5 +113,10 @@ import Base from '../layouts/Base.astro';
   .ear-button:hover { background: #843b22; }
   #ear-turnstile { margin-bottom: .85rem; }
   .ear-button:disabled { opacity: .65; }
+  .ear-content .ear-film { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); align-items: center; gap: clamp(1.25rem, 4vw, 3rem); }
+  .ear-film video { display: block; width: 100%; max-width: 19rem; height: auto; aspect-ratio: 9 / 16; margin-inline: auto; background: var(--paper); }
+  .ear-film-text { margin-top: 1rem; }
+  .ear-film-text summary { cursor: pointer; font-weight: 600; }
+  @media (max-width: 740px) { .ear-content .ear-film { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 740px) { .ear-grid { grid-template-columns: 1fr; } }
 </style>
