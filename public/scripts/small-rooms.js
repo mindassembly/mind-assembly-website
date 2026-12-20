@@ -38,7 +38,10 @@
     event.preventDefault();
     trigger = event.currentTarget;
     error.hidden = true;
-    if (!video.getAttribute('src')) video.src = video.dataset.videoSrc;
+    if (!video.getAttribute('src')) {
+      video.src = video.canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"')
+        ? video.dataset.videoSrc : video.dataset.videoWebm;
+    }
     previousOverflow = document.body.style.overflow;
     dialog.showModal();
     document.body.style.overflow = 'hidden';

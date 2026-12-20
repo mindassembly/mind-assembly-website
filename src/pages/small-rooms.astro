@@ -63,7 +63,7 @@ const film = {
       <div class="rooms-theatre-inner">
         <button class="rooms-close" type="button" data-room-close aria-label="Close film theatre">Close <span aria-hidden="true">×</span></button>
         <div class="rooms-video-frame">
-          <video id="rooms-video" controls playsinline preload="none" poster={film.poster} width="720" height="1280" aria-label={film.title} data-video-src={film.src}>
+          <video id="rooms-video" controls playsinline preload="none" poster={film.poster} width="720" height="1280" aria-label={film.title} data-video-src={film.src} data-video-webm="/media/small-rooms/ear-film.webm">
             <p>Your browser does not support video. <a href={film.src}>Open the film directly</a>.</p>
           </video>
         </div>
