@@ -3,6 +3,19 @@
   const root=document.querySelector('.intent-home');
   if(!root)return;
   const q=s=>root.querySelector(s);
+  const art=q('.ih-art'), hero=q('.ih-hero');
+  const motion=window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 721px)');
+  if(art&&hero){
+    const reset=()=>{art.style.removeProperty('--ih-x');art.style.removeProperty('--ih-y');};
+    hero.addEventListener('pointermove',event=>{
+      if(!motion.matches)return;
+      const rect=hero.getBoundingClientRect();
+      art.style.setProperty('--ih-x',((event.clientX-rect.left)/rect.width-.5)*12+'px');
+      art.style.setProperty('--ih-y',((event.clientY-rect.top)/rect.height-.5)*12+'px');
+    },{passive:true});
+    hero.addEventListener('pointerleave',reset);
+    motion.addEventListener('change',reset);
+  }
   const cards=[...root.querySelectorAll('[data-home-concept]')];
   const next=q('[data-next-concept]');
   if(cards.length&&next){
