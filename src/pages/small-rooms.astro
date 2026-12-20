@@ -15,7 +15,8 @@ const film = {
       <p class="rooms-lead">A quiet place for short films about psychology and human experience.</p>
     </header>
 
-    <section class="rooms-feature site-wrap" aria-labelledby="film-title">
+    <div class="rooms-gallery site-wrap">
+    <section class="rooms-film" data-room-film data-key="ear-film" data-title={film.title} data-category="Listening" data-poster={film.poster} data-src={film.src} data-webm="/media/small-rooms/ear-film.webm" aria-labelledby="film-title">
       <a class="rooms-door" href={film.src} data-room-open aria-label={`Watch ${film.title}`}>
         <div class="rooms-arch">
           <img src={film.poster} width="540" height="960" alt="" fetchpriority="high" />
@@ -32,7 +33,7 @@ const film = {
         <p class="rooms-desc">Sometimes a person needs to be heard rather than offered a solution. A short film about what it means to listen.</p>
         <div class="rooms-actions">
           <a class="rooms-primary" href={film.src} data-room-open>Watch film <span aria-hidden="true">→</span></a>
-          <button class="rooms-save" type="button" data-room-save aria-pressed="false" hidden><span aria-hidden="true">♡</span> <span data-save-label>Save film</span></button>
+          <button class="rooms-save" type="button" data-room-save aria-label={`Save ${film.title}`} aria-pressed="false" hidden><span aria-hidden="true">♡</span> <span data-save-label>Save film</span></button>
         </div>
         <p class="rooms-save-note" data-room-save-note hidden aria-live="polite"></p>
         <div class="rooms-related">
@@ -41,9 +42,7 @@ const film = {
           <p>One-to-one listening for adults aged 18 and older.</p>
         </div>
       </div>
-    </section>
-
-    <section class="site-wrap rooms-reflection" aria-labelledby="reflection-title">
+    <div class="rooms-reflection" aria-labelledby="reflection-title">
       <p class="rooms-kicker" id="reflection-title">A thought to take with you</p>
       <p>What does it feel like when someone listens without offering advice?</p>
       <details class="rooms-text">
@@ -58,22 +57,64 @@ const film = {
           <p>Ear — by Mind Assembly. A free space to be heard. 18+ · Voice or text. Listening only, not therapy, counselling, advice, or emergency support.</p>
         </div>
       </details>
+    </div>
     </section>
+
+    <section class="rooms-film" data-room-film data-key="pause-film" data-title="A Moment to Pause" data-category="Reflection" data-poster="/media/small-rooms/pause-poster.webp" data-src="/media/small-rooms/pause.mp4" data-webm="/media/small-rooms/pause.webm" aria-labelledby="pause-title">
+      <a class="rooms-door" href="/media/small-rooms/pause.mp4" data-room-open aria-label="Watch A Moment to Pause">
+        <div class="rooms-arch">
+          <img src="/media/small-rooms/pause-poster.webp" width="540" height="960" alt="" loading="lazy" />
+          <span class="rooms-door-shade"></span>
+          <span class="rooms-play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 5v14l11-7z"/></svg></span>
+          <span class="rooms-watch-label">Watch film</span>
+        </div>
+      </a>
+      <div class="rooms-info">
+        <p class="rooms-kicker">Reflection · 30 sec</p>
+        <h2 id="pause-title">A Moment to Pause</h2>
+        <p class="rooms-desc">A quiet invitation to spend a moment without needing to be productive or explain how you feel.</p>
+        <div class="rooms-actions">
+          <a class="rooms-primary" href="/media/small-rooms/pause.mp4" data-room-open>Watch film <span aria-hidden="true">→</span></a>
+          <button class="rooms-save" type="button" data-room-save aria-label="Save A Moment to Pause" aria-pressed="false" hidden><span aria-hidden="true">♡</span> <span data-save-label>Save film</span></button>
+        </div>
+        <p class="rooms-save-note" data-room-save-note hidden aria-live="polite"></p>
+        <div class="rooms-related">
+          <span class="rooms-kicker">A related space</span>
+          <a href="/mood/">Mood &amp; Reflection <span aria-hidden="true">↗</span></a>
+          <p>A private space to notice and reflect on how you feel.</p>
+        </div>
+      </div>
+      <div class="rooms-reflection" aria-labelledby="pause-reflection">
+        <p class="rooms-kicker" id="pause-reflection">A thought to take with you</p>
+        <p>What does a moment without expectations feel like?</p>
+        <details class="rooms-text">
+          <summary>Read the film as text</summary>
+          <div>
+            <p>Not every moment needs to be productive.</p>
+            <p>Not every feeling needs an explanation.</p>
+            <p>If you’d like, stay here for a moment.</p>
+            <p>Nothing to figure out right now.</p>
+            <p>Mind Assembly — Psychology is a conversation.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+    </div>
     <dialog class="rooms-theatre" id="rooms-theatre" aria-labelledby="theatre-title">
       <div class="rooms-theatre-inner">
         <button class="rooms-close" type="button" data-room-close aria-label="Close film theatre">Close <span aria-hidden="true">×</span></button>
         <div class="rooms-video-frame">
-          <video id="rooms-video" controls playsinline preload="none" poster={film.poster} width="720" height="1280" aria-label={film.title} data-video-src={film.src} data-video-webm="/media/small-rooms/ear-film.webm">
-            <p>Your browser does not support video. <a href={film.src}>Open the film directly</a>.</p>
+          <video id="rooms-video" controls playsinline preload="none" poster={film.poster} width="720" height="1280" aria-label={film.title} >
+            <p>Your browser does not support video. <a href={film.src} data-room-direct>Open the film directly</a>.</p>
           </video>
         </div>
         <div class="rooms-theatre-copy">
-          <p class="rooms-kicker">Small Rooms · Listening</p>
+          <p class="rooms-kicker" data-room-category>Small Rooms · Listening</p>
           <h2 id="theatre-title">{film.title}</h2>
           <p>Original short film from Mind Assembly. The words are displayed in the film.</p>
           <a href="#reflection-title" data-room-transcript>Read as text</a>
-          <a href="/ear/">Visit Ear →</a>
-          <p class="rooms-play-error" role="status" hidden>Playback could not start. Use the video controls or <a href={film.src}>open the film directly</a>.</p>
+          <a href="/ear/" data-room-related>Visit Ear →</a>
+          <p class="rooms-play-error" role="status" hidden>Playback could not start. Use the video controls or <a href={film.src} data-room-direct>open the film directly</a>.</p>
         </div>
       </div>
     </dialog>
@@ -143,4 +184,13 @@ const film = {
     .rooms-theatre-copy { padding-bottom:1rem; }
   }
   @media (prefers-reduced-motion:reduce) { .rooms-arch img,.rooms-play { transition:none; } .rooms-door:hover img,.rooms-door:focus-visible img { transform:none; } }
+  .rooms-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,7vw,7rem); border-top:1px solid #cfc3b4; padding-top:clamp(2rem,4vw,3rem); }
+  .rooms-film { min-width:0; display:flex; flex-direction:column; align-items:stretch; }
+  .rooms-film .rooms-door { width:min(100%,320px); margin:0 auto 2rem; }
+  .rooms-film .rooms-info { max-width:none; }
+  .rooms-film .rooms-info h2 { font-size:clamp(1.9rem,3.3vw,3rem); }
+  .rooms-film .rooms-reflection { margin-top:auto; padding-top:2rem; }
+  .rooms-film .rooms-reflection>p:nth-child(2) { font-size:clamp(1.25rem,2vw,1.65rem); }
+  .rooms-film .rooms-desc { min-height:3.4em; }
+  @media (max-width:700px) { .rooms-gallery { grid-template-columns:1fr; gap:2.5rem; } .rooms-film + .rooms-film { border-top:1px solid #cfc3b4; padding-top:2.5rem; } .rooms-film .rooms-door { width:min(100%,270px); } .rooms-film .rooms-desc { min-height:0; } }
 </style>

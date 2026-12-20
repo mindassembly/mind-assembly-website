@@ -1,52 +1,63 @@
 (() => {
   const dialog = document.querySelector('#rooms-theatre');
   const video = document.querySelector('#rooms-video');
-  const save = document.querySelector('[data-room-save]');
-  const note = document.querySelector('[data-room-save-note]');
   const error = document.querySelector('.rooms-play-error');
-  const key = 'ma-small-rooms-ear-film-v1';
-  let trigger;
+  let trigger, active;
   let previousOverflow = '';
-  let saved = false;
-  function renderSave(announce = false) {
-    save.setAttribute('aria-pressed', String(saved));
-    save.querySelector('[data-save-label]').textContent = saved ? 'Saved film' : 'Save film';
-    save.querySelector('[aria-hidden]').textContent = saved ? '♥' : '♡';
-    note.hidden = !saved && !announce;
-    note.textContent = saved ? 'Saved on this device only.' : 'Film removed from your saved items.';
-  }
-  if (save && note) {
+  for (const film of document.querySelectorAll('[data-room-film]')) {
+    const save = film.querySelector('[data-room-save]');
+    const note = film.querySelector('[data-room-save-note]');
+    const key = 'ma-small-rooms-' + film.dataset.key + '-v1';
+    let saved = false;
+    const render = (announce = false) => {
+      save.setAttribute('aria-pressed', String(saved));
+      save.querySelector('[data-save-label]').textContent = saved ? 'Saved film' : 'Save film';
+      save.setAttribute('aria-label', (saved ? 'Saved film: ' : 'Save film: ') + film.dataset.title);
+      save.querySelector('[aria-hidden]').textContent = saved ? '♥' : '♡';
+      note.hidden = !saved && !announce;
+      note.textContent = saved ? 'Saved on this device only.' : 'Film removed from your saved items.';
+    };
     try {
       saved = localStorage.getItem(key) === '1';
       save.hidden = false;
-      renderSave();
+      render();
       save.addEventListener('click', () => {
         try {
           if (saved) localStorage.removeItem(key);
           else localStorage.setItem(key, '1');
           saved = !saved;
-          renderSave(true);
-        } catch {
-          note.hidden = false;
-          note.textContent = 'Saving is unavailable in this browser.';
+          render(true);
+        } catch { note.hidden = false; note.textContent = 'Saving is unavailable in this browser.'; }
+      });
+      window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) {
+          try { saved = localStorage.getItem(key) === '1'; render(); } catch {}
         }
       });
-    } catch { /* Playback remains available if storage is blocked. */ }
+    } catch {}
   }
   if (!dialog || !video || typeof dialog.showModal !== 'function') return;
   function open(event) {
     event.preventDefault();
     trigger = event.currentTarget;
+    active = trigger.closest('[data-room-film]');
+    const film = active.dataset;
     error.hidden = true;
-    if (!video.getAttribute('src')) {
-      video.src = video.canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"')
-        ? video.dataset.videoSrc : video.dataset.videoWebm;
-    }
+    const src = video.canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"') ? film.src : film.webm;
+    video.poster = film.poster;
+    video.setAttribute('aria-label', film.title);
+    if (video.getAttribute('src') !== src) video.src = src;
+    else video.currentTime = 0;
+    dialog.querySelector('#theatre-title').textContent = film.title;
+    dialog.querySelector('[data-room-category]').textContent = 'Small Rooms · ' + film.category;
+    dialog.querySelectorAll('[data-room-direct]').forEach(link => link.href = film.src);
+    const related = dialog.querySelector('[data-room-related]');
+    related.href = film.key === 'ear-film' ? '/ear/' : '/mood/';
+    related.textContent = film.key === 'ear-film' ? 'Visit Ear →' : 'Visit Mood & Reflection →';
     previousOverflow = document.body.style.overflow;
     dialog.showModal();
     document.body.style.overflow = 'hidden';
-    // Start only after a deliberate press on Watch film.
-    video.play().catch(() => { error.hidden = false; });
+    video.play().catch(() => { if (dialog.open && !video.error) error.hidden = false; });
   }
   document.querySelectorAll('[data-room-open]').forEach(el => el.addEventListener('click', open));
   dialog.querySelector('[data-room-close]').addEventListener('click', () => dialog.close());
@@ -58,8 +69,8 @@
   video.addEventListener('error', () => { error.hidden = false; });
   dialog.querySelector('[data-room-transcript]').addEventListener('click', event => {
     event.preventDefault();
+    const transcript = active.querySelector('.rooms-text');
     dialog.close();
-    const transcript = document.querySelector('.rooms-text');
     transcript.open = true;
     requestAnimationFrame(() => {
       transcript.querySelector('summary').focus();
