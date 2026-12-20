@@ -38,41 +38,7 @@
       ]
     }
     </script>
-    <style>
-      .salon-opening { padding: clamp(3rem, 6vw, 5.2rem) 0; border-bottom: 1px solid rgba(28,25,22,0.14); }
-      .salon-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5.5vw, 5rem); align-items: center; }
-      .salon-eyebrow { font: 500 11.5px/1.2 var(--mono, ui-monospace, monospace); letter-spacing: 0.14em; text-transform: uppercase; color: #a65a44; margin: 0 0 1rem; }
-      .salon-title { font: 400 clamp(2.25rem, 4.1vw, 3.65rem)/1.07 var(--serif, Georgia, serif); letter-spacing: -0.025em; margin: 0 0 1.15rem; color: #1c1916; }
-      .salon-title em { font-style: italic; color: #a65a44; }
-      .salon-copy { font-size: 1.04rem; line-height: 1.68; color: #352f29; max-width: 48ch; margin: 0 0 1.8rem; }
-      .salon-links { display: flex; flex-wrap: wrap; gap: 0.85rem 1.4rem; align-items: center; }
-      .salon-links .btn-primary { min-height: 46px; padding: 0 1.5rem; }
-      .salon-text-link { font: 500 0.92rem/1 var(--sans, system-ui, sans-serif); color: #2d4235; text-decoration: none; border-bottom: 1px solid rgba(45,66,53,0.35); padding-bottom: 4px; }
-      .salon-text-link:hover { color: #a65a44; border-color: #a65a44; }
-      .salon-figure { margin: 0; }
-      .salon-figure img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; filter: sepia(0.06) contrast(1.02); }
-      .salon-figure figcaption { font: 400 12px/1.4 var(--mono, ui-monospace, monospace); color: #5d544a; margin-top: 0.65rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-
-      .ear-room { background: #1e2e24; color: #f5f0e7; padding: clamp(3.2rem, 6vw, 5rem) 0; }
-      .ear-room-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-      .ear-room-photo { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; filter: sepia(0.08) brightness(0.92); }
-      .ear-room-kicker { font: 500 11px/1.2 var(--mono, ui-monospace, monospace); letter-spacing: 0.16em; text-transform: uppercase; color: #b7c9bd; margin: 0 0 0.85rem; }
-      .ear-room h2 { font: 400 clamp(1.9rem, 3.2vw, 2.75rem)/1.12 var(--serif, Georgia, serif); letter-spacing: -0.02em; margin: 0 0 0.9rem; color: #f5f0e7; }
-      .ear-room p { font-size: 1rem; line-height: 1.68; color: rgba(245,240,231,0.82); max-width: 50ch; margin: 0 0 1.2rem; }
-      .ear-room-meta { font: 400 12px/1.6 var(--mono, ui-monospace, monospace); color: rgba(245,240,231,0.68); margin-bottom: 1.5rem; }
-      .ear-room-meta a { color: #e4b39f; }
-      .ear-room-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.5rem; background: #f5f0e7; color: #1e2e24; text-decoration: none; font: 500 0.95rem/1 var(--sans, system-ui, sans-serif); border-radius: 2px; }
-      .ear-room-btn:hover { background: #a65a44; color: #f5f0e7; }
-
-      .index-strip { padding: 1.15rem 0; border-bottom: 1px solid rgba(28,25,22,0.14); background: #ede5d8; }
-      .index-strip .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.5rem; font: 400 12.5px/1.4 var(--mono, ui-monospace, monospace); color: #352f29; }
-      .index-strip a { color: #a65a44; text-decoration: none; border-bottom: 1px solid rgba(166,90,68,0.35); }
-      .index-counts-inline { display: none; }
-
-      @media (max-width: 860px) {
-        .salon-grid, .ear-room-grid { grid-template-columns: 1fr; }
-      }
-    </style>
+    <link rel="stylesheet" href="/assets/home-intent.css" />
   </head>
   <body class="gemini-home">
     <a class="skip" href="#main">Skip to main content</a>
@@ -98,105 +64,65 @@
       </div>
     </header>
 
-    <main id="main" tabindex="-1">
-      <!-- OPENING: Photographic Editorial Salon (No stat panel, no oversized headline) -->
-      <section class="salon-opening">
-        <div class="wrap salon-grid">
-          <div>
-            <p class="salon-eyebrow">Student-led psychology collective</p>
-            <h1 class="salon-title">Psychology is a <em>conversation.</em></h1>
-            <p class="salon-copy">An independent reading room, a free adult listening space called Ear, and interactive experiences that bring psychology into everyday life.</p>
-            <div class="salon-links">
-              <a class="btn-primary" href="/explore/">Enter the library</a>
-              <a class="salon-text-link" href="/ear/">Visit Ear →</a>
-              <a class="salon-text-link" href="/studios/">Try a studio →</a>
-            </div>
-          </div>
-          <figure class="salon-figure">
-            <img src="assets/editorial-psychology-collage.png" alt="Editorial collage representing psychology readings, reflection, and dialogue at Mind Assembly" width="1200" height="900" />
-            <figcaption>
-              <span>Independent psychology publication</span>
-            </figcaption>
-          </figure>
+        <main id="main" tabindex="-1" class="intent-home">
+      <section class="ih-hero wrap">
+        <div class="ih-intro">
+          <p class="ih-eyebrow">Student-led psychology collective</p>
+          <h1>Psychology is a <em>conversation.</em></h1>
+          <p class="ih-question">What brings you here?</p>
+          <nav class="ih-paths" aria-label="Choose a path">
+            <a href="/explore/"><span><strong>I want to understand something</strong><small>Readings, concepts, learning pathways</small></span><span aria-hidden="true">→</span></a>
+            <a href="/ear/"><span><strong>I want to be heard</strong><small>A free listening space, no fixing</small></span><span aria-hidden="true">→</span></a>
+            <a href="/studios/"><span><strong>I want to try something</strong><small>Interactive psychology, hands on</small></span><span aria-hidden="true">→</span></a>
+          </nav>
+        </div>
+        <div class="ih-orb" aria-hidden="true"><div class="ih-orb-glow"></div><div class="ih-orb-ring"></div><div class="ih-orb-ring second"></div></div>
+      </section>
+      <section class="ih-films wrap" aria-labelledby="ih-films-title">
+        <div class="ih-film-copy"><p class="ih-eyebrow">Small Rooms</p><h2 id="ih-films-title">Short films about the <em>inner weather.</em></h2><p>Under a minute each. Step in when you like; leave when you need to.</p><a class="ih-button light" href="/small-rooms/">All rooms →</a></div>
+        <div class="ih-doors">
+          <a class="ih-door" href="/media/small-rooms/pause.mp4" data-film-title="A Moment to Pause" data-film-meta="Quiet · 0:30" data-film-line="Not every moment needs to be productive." data-film-webm="/media/small-rooms/pause.webm" aria-label="Watch A Moment to Pause">
+            <img src="/media/small-rooms/pause-poster.webp" alt="" width="540" height="960" loading="lazy"><span class="ih-door-copy"><small>Quiet · 0:30</small><strong>A Moment to Pause</strong><span>Watch film →</span></span>
+          </a>
+          <a class="ih-door" href="/media/small-rooms/ear-film.mp4" data-film-title="When someone is venting" data-film-meta="Heard · 0:28" data-film-line="Sometimes, you just want someone to listen." data-film-webm="/media/small-rooms/ear-film.webm" aria-label="Watch When someone is venting">
+            <img src="/media/small-rooms/ear-poster.webp" alt="" width="540" height="960" loading="lazy"><span class="ih-door-copy"><small>Heard · 0:28</small><strong>When someone is venting</strong><span>Watch film →</span></span>
+          </a>
         </div>
       </section>
-
-      <!-- EAR: Photographic Listening Room Sanctuary (Slot #2) -->
-      <section class="ear-room" id="ear">
-        <div class="wrap ear-room-grid">
-          <img class="ear-room-photo" src="assets/ear-listening-room.webp" width="1440" height="960" alt="Two chairs angled toward each other in a quiet room" />
-          <div>
-            <p class="ear-room-kicker">Ear · Free listening space · 18+</p>
-            <h2>A quiet place to be heard—without being fixed.</h2>
-            <p>One-to-one listening sessions over voice or live text, at your own pace. Listening only: Ear does not provide therapy, counselling, advice, or emergency support.</p>
-            <div class="ear-room-meta">Urgent help in India: <a href="tel:112">112</a> (Emergency) · <a href="tel:14416">14416</a> (Tele-MANAS 24/7) · <a href="tel:181">181</a> (Women Helpline)</div>
-            <a class="ear-room-btn" href="/ear/">Request a conversation →</a>
-          </div>
+      <section class="ih-ear wrap" id="ear">
+        <img src="/assets/ear-listening-room.webp" alt="Two chairs angled toward each other in a quiet room" width="1440" height="960" loading="lazy">
+        <div><p class="ih-eyebrow">Ear · Free listening space · 18+</p><h2>A quiet place to be heard—<em>without being fixed.</em></h2>
+          <p>One-to-one listening sessions over voice or live text, at your own pace. Listening only: Ear does not provide therapy, counselling, advice, or emergency support.</p>
+          <p class="ih-help">Urgent help in India: <a href="tel:112">112</a> (Emergency) · <a href="tel:14416">14416</a> (Tele-MANAS 24/7) · <a href="tel:181">181</a> (Women Helpline)</p>
+          <a class="ih-button" href="/ear/">Request a conversation →</a>
         </div>
       </section>
-
-      <!-- LATEST DISPATCH -->
-      <div class="index-strip">
-        <div class="wrap">
-          <div><!-- HOME_LATEST --></div>
-          <div class="index-counts-inline"><!-- HOME_COUNTS --></div>
-          <a href="/assembly-review/">The Assembly Review →</a>
+      <section class="ih-concept wrap" id="knowledge" aria-labelledby="ih-knowledge-title">
+        <div><p class="ih-eyebrow">Knowledge Hub</p><h2 id="ih-knowledge-title">One idea, <em>slowly.</em></h2>
+          <p>Explore source-linked study notes and practical examples.</p>
+          <button class="ih-button outline" type="button" data-next-concept hidden>Another concept ↻</button>
+          <a class="ih-text-link" href="/knowledge/">Explore the Knowledge Hub →</a>
         </div>
-      </div>
-
-      <!-- KNOWLEDGE HUB: Interactive Sample Index -->
-      <section class="kh-band" id="knowledge">
-        <div class="wrap">
-          <div class="kh-head">
-            <div>
-              <p class="kicker kicker--forest">Knowledge Hub</p>
-              <h2><!-- HOME_CONCEPT_COUNT --> concepts across <!-- HOME_CATEGORY_COUNT --> subject areas.</h2>
-              <p>Clear, source-linked study notes with built-in recall cues.</p>
-            </div>
-            <a class="btn-quiet" href="/knowledge/">Open full glossary →</a>
-          </div>
-
-          <div class="kh-filters" role="group" aria-label="Filter sample concepts" id="kh-filters" data-home-filters hidden>
-            <button type="button" class="chip" data-home-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="chip" data-home-filter="Cognitive" aria-pressed="false">Cognitive</button>
-            <button type="button" class="chip" data-home-filter="Social" aria-pressed="false">Social</button>
-            <button type="button" class="chip" data-home-filter="Biopsychology" aria-pressed="false">Biopsychology</button>
-          </div>
-          <p id="home-concept-results" role="status" class="sr-only"></p>
-          <div class="kh-grid" id="kh-grid"><!-- HOME_CONCEPT_CARDS --></div>
-          <p class="review-status">Introductory study notes; editorial review is pending. <a href="/editorial/">Our editorial standards</a>.</p>
-        </div>
+        <div class="ih-concept-deck"><span class="ih-tag">Study notes · under review</span><div data-concepts aria-live="polite"><!-- HOME_CONCEPT_CARDS --></div></div>
       </section>
-
-      <!-- CHARCOAL INTERACTIVE STUDIOS WORKBENCH -->
-      <section class="dark-band" id="studios">
-        <div class="wrap">
-          <div class="dark-head">
-            <div>
-              <p class="kicker kicker--paper">Interactive workbench</p>
-              <h2>Don’t just read the concept.<br /><em>Test how it behaves.</em></h2>
-            </div>
-            <a class="btn-light" href="/studios/">Explore all <!-- HOME_STUDIO_COUNT --> studios →</a>
-          </div>
-          <div class="studio-grid">
-            <a class="studio-cell" href="/studios/statistical-power/">
-              <span>STUDIO 01 / METHODOLOGY</span>
-              <h3>Power Simulator</h3>
-              <p>Adjust Cohen’s <em>d</em>, sample size <em>n</em>, and α to see Type I/II error regions shift live.</p>
-            </a>
-            <a class="studio-cell" href="/studios/correlation-explorer/">
-              <span>STUDIO 02 / RESEARCH</span>
-              <h3>Correlation Explorer</h3>
-              <p>Compare confounded, null, and outlier-driven plots—add or remove points to move Pearson’s <em>r</em>.</p>
-            </a>
-            <a class="studio-cell" href="/studios/stroop/">
-              <span>STUDIO 03 / COGNITION</span>
-              <h3>Stroop Mini-Demo</h3>
-              <p>Illustrative 8-trial timing task showing automatic reading vs. controlled attention.</p>
-            </a>
-          </div>
+      <section class="ih-studios wrap" id="studios" aria-labelledby="ih-studio-title">
+        <p class="ih-eyebrow">Interactive Studios</p><h2 id="ih-studio-title">Don’t just read the concept.<br><em>Test how it behaves.</em></h2>
+        <div class="ih-stroop" data-stroop>
+          <p class="ih-eyebrow">Stroop mini-demo</p>
+          <h3>Which colour is the ink?</h3><p>Choose the ink colour, not the word. Six quick rounds.</p>
+          <button type="button" class="ih-button" data-start-stroop hidden>Begin</button>
+          <noscript><p>Try the full <a href="/studios/stroop/">Stroop studio</a>.</p></noscript>
+          <div data-stroop-round hidden><p class="ih-word" data-word></p><div class="ih-options" role="group" aria-label="Choose ink colour"><button type="button" data-ink="red">Red</button><button type="button" data-ink="green">Green</button><button type="button" data-ink="blue">Blue</button></div><p data-round-status role="status"></p></div>
+          <div data-stroop-result hidden><h3 data-result></h3><p data-result-note></p><button class="ih-button outline" type="button" data-restart>Try again</button></div>
+          <a class="ih-text-link" href="/studios/stroop/">Open full Stroop studio →</a>
         </div>
+        <a class="ih-text-link" href="/studios/">Explore all interactive studios →</a>
       </section>
+      <dialog class="ih-theatre" id="ih-theatre" aria-labelledby="ih-film-title">
+        <button type="button" class="ih-button outline ih-close" data-close-film>Close ×</button>
+        <video controls playsinline preload="none" width="720" height="1280" id="ih-video"></video>
+        <div><p class="ih-eyebrow" data-film-meta></p><h2 id="ih-film-title"></h2><p data-film-line></p><a href="/small-rooms/">Explore Small Rooms →</a><p data-film-error hidden>Playback could not start. <a data-film-direct href="/small-rooms/">Open the video directly.</a></p></div>
+      </dialog>
     </main>
 
     <!-- UNIFIED CANONICAL FOOTER -->
@@ -242,6 +168,6 @@
       </div>
     </footer>
 
-    <script src="/scripts/home-knowledge.js" defer></script>
+    <script src="/scripts/home-intent.js" defer></script>
   </body>
 </html>
