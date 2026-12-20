@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+const film = {
+  title: 'When someone is venting',
+  duration: '28 sec',
+  poster: '/media/small-rooms/ear-poster.webp',
+  src: '/media/small-rooms/ear-film.mp4',
+};
+---
+<Base title="Small Rooms" description="Short films exploring our inner lives, listening, and everyday human experiences." active="">
+  <main id="main" class="rooms" aria-labelledby="rooms-title">
+    <header class="site-wrap rooms-intro">
+      <p class="rooms-kicker">Mind Assembly · Small Rooms</p>
+      <h1 id="rooms-title">Short films exploring<br class="rooms-break" /> <em>our inner lives.</em></h1>
+      <p class="rooms-lead">A quiet place for short films about psychology and human experience.</p>
+    </header>
+
+    <section class="rooms-feature site-wrap" aria-labelledby="film-title">
+      <a class="rooms-door" href={film.src} data-room-open aria-label={`Watch ${film.title}`}>
+        <div class="rooms-arch">
+          <img src={film.poster} width="540" height="960" alt="" fetchpriority="high" />
+          <span class="rooms-door-shade"></span>
+          <span class="rooms-play" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 5v14l11-7z"/></svg>
+          </span>
+          <span class="rooms-watch-label">Watch film</span>
+        </div>
+      </a>
+      <div class="rooms-info">
+        <p class="rooms-kicker">Listening · {film.duration}</p>
+        <h2 id="film-title">{film.title}</h2>
+        <p class="rooms-desc">Sometimes a person needs to be heard rather than offered a solution. A short film about what it means to listen.</p>
+        <div class="rooms-actions">
+          <a class="rooms-primary" href={film.src} data-room-open>Watch film <span aria-hidden="true">→</span></a>
+          <button class="rooms-save" type="button" data-room-save aria-pressed="false" hidden><span aria-hidden="true">♡</span> <span data-save-label>Save film</span></button>
+        </div>
+        <p class="rooms-save-note" data-room-save-note hidden aria-live="polite"></p>
+        <div class="rooms-related">
+          <span class="rooms-kicker">A related space</span>
+          <a href="/ear/">Ear · A free listening space <span aria-hidden="true">↗</span></a>
+          <p>One-to-one listening for adults aged 18 and older.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-wrap rooms-reflection" aria-labelledby="reflection-title">
+      <p class="rooms-kicker" id="reflection-title">A thought to take with you</p>
+      <p>What does it feel like when someone listens without offering advice?</p>
+      <details class="rooms-text">
+        <summary>Read the film as text</summary>
+        <div>
+          <p>Sometimes, you just want someone to listen.</p>
+          <p>Things we won’t say when you’re venting:</p>
+          <ul>
+            <li>“Just stay positive.”</li><li>“At least it’s not worse.”</li><li>“You’re overthinking.”</li><li>“You should just move on.”</li><li>“Here’s what I would do.”</li>
+          </ul>
+          <p>No fixing. No rush. At Ear, you don’t have to look for a solution to have a conversation. You can simply talk.</p>
+          <p>Ear — by Mind Assembly. A free space to be heard. 18+ · Voice or text. Listening only, not therapy, counselling, advice, or emergency support.</p>
+        </div>
+      </details>
+    </section>
+    <dialog class="rooms-theatre" id="rooms-theatre" aria-labelledby="theatre-title">
+      <div class="rooms-theatre-inner">
+        <button class="rooms-close" type="button" data-room-close aria-label="Close film theatre">Close <span aria-hidden="true">×</span></button>
+        <div class="rooms-video-frame">
+          <video id="rooms-video" controls playsinline preload="none" poster={film.poster} width="720" height="1280" aria-label={film.title} data-video-src={film.src}>
+            <p>Your browser does not support video. <a href={film.src}>Open the film directly</a>.</p>
+          </video>
+        </div>
+        <div class="rooms-theatre-copy">
+          <p class="rooms-kicker">Small Rooms · Listening</p>
+          <h2 id="theatre-title">{film.title}</h2>
+          <p>Original short film from Mind Assembly. The words are displayed in the film.</p>
+          <a href="#reflection-title" data-room-transcript>Read as text</a>
+          <a href="/ear/">Visit Ear →</a>
+          <p class="rooms-play-error" role="status" hidden>Playback could not start. Use the video controls or <a href={film.src}>open the film directly</a>.</p>
+        </div>
+      </div>
+    </dialog>
+  </main>
+  <script is:inline src="/scripts/small-rooms.js" defer></script>
+</Base>
+<style>
+  .rooms { background:#f5f0e7; color:#26221e; padding-bottom:clamp(3rem,6vw,5rem); }
+  .rooms-intro { padding-top:clamp(2.4rem,5vw,4.7rem); padding-bottom:clamp(1.8rem,3vw,2.7rem); }
+  .rooms-kicker { color:#80513f; font:600 .78rem/1.55 var(--sans,system-ui,sans-serif); text-transform:uppercase; letter-spacing:.12em; margin:0 0 .85rem; }
+  .rooms-intro h1 { font:400 clamp(2.35rem,6vw,5.6rem)/1.03 var(--serif,Georgia,serif); letter-spacing:-.045em; margin:0 0 1.15rem; max-width:950px; }
+  .rooms-intro h1 em { color:#95513d; font-weight:400; }
+  .rooms-lead { font-size:clamp(1rem,1.4vw,1.2rem); line-height:1.6; color:#514940; max-width:52ch; margin:0; }
+  .rooms-feature { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); align-items:center; gap:clamp(2rem,6vw,6rem); border-top:1px solid #cfc3b4; border-bottom:1px solid #cfc3b4; padding-block:clamp(2rem,4vw,3.4rem); }
+  .rooms-door { display:block; width:min(100%,345px); margin:0 auto; color:#fff; text-decoration:none; border-radius:50% 50% 3px 3px / 29% 29% 3px 3px; overflow:hidden; }
+  .rooms-arch { position:relative; aspect-ratio: 9/14; overflow:hidden; isolation:isolate; background:#cfc1ae; border-radius:inherit; }
+  .rooms-arch img { display:block; object-fit:cover; object-position:center; width:100%; height:100%; transition:transform .6s cubic-bezier(.2,.6,.3,1); }
+  .rooms-door-shade { position:absolute; inset:0; background:linear-gradient(transparent 64%,rgba(30,25,19,.65)); pointer-events:none; }
+  .rooms-door:hover img,.rooms-door:focus-visible img { transform:scale(1.045); }
+  .rooms-play { display:grid; place-items:center; position:absolute; left:50%; bottom:3.4rem; transform:translateX(-50%); width:58px; height:58px; border:1px solid #f8f4ed; background:#2d4235; color:#fff; border-radius:50%; transition:background .2s; }
+  .rooms-door:hover .rooms-play { background:#95513d; }
+  .rooms-watch-label { position:absolute; bottom:1.25rem; left:0; right:0; color:#fff; font-weight:600; font-size:.92rem; text-align:center; }
+  .rooms-info { max-width:540px; }
+  .rooms-info h2 { font:400 clamp(2rem,4.4vw,3.8rem)/1.1 var(--serif,Georgia,serif); letter-spacing:-.035em; margin:.1rem 0 1rem; }
+  .rooms-desc { color:#514940; font-size:1.06rem; line-height:1.7; max-width:43ch; margin:0 0 1.5rem; }
+  .rooms-actions { display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; }
+  .rooms-primary,.rooms-save { min-height:48px; display:inline-flex; align-items:center; gap:1rem; padding:.65rem 1.15rem; border:1px solid #2d4235; font:600 .94rem/1.3 var(--sans,system-ui,sans-serif); border-radius:2px; text-decoration:none; cursor:pointer; }
+  .rooms-primary { background:#2d4235; color:#fff; }
+  .rooms-primary:hover { background:#20362b; }
+  .rooms-save { background:transparent; color:#2d4235; }
+  .rooms-save[hidden], .rooms-save-note[hidden], .rooms-play-error[hidden] { display:none; }
+  .rooms-save[aria-pressed=true] { background:#e0e8df; }
+  .rooms-save-note { color:#514940; font-size:.88rem; margin:.6rem 0 0; }
+  .rooms-related { border-top:1px solid #cfc3b4; padding-top:1.4rem; margin-top:2rem; }
+  .rooms-related .rooms-kicker { display:block; margin-bottom:.45rem; }
+  .rooms-related a { color:#2d4235; font-weight:600; font-size:1.05rem; text-underline-offset:4px; }
+  .rooms-related p { font-size:.93rem; color:#514940; margin:.5rem 0 0; line-height:1.6; }
+  .rooms-reflection { padding-top:clamp(1.8rem,4vw,3rem); }
+  .rooms-reflection>p:nth-child(2) { font:400 clamp(1.38rem,2.5vw,2rem)/1.4 var(--serif,Georgia,serif); max-width:32ch; margin:0 0 1.65rem; }
+  .rooms-text { max-width:720px; border-top:1px solid #cfc3b4; border-bottom:1px solid #cfc3b4; padding:0; }
+  .rooms-text summary { padding:.9rem 0; cursor:pointer; color:#2d4235; font-weight:600; min-height:48px; }
+  .rooms-text>div { padding:.3rem 0 1rem; font-size:1rem; line-height:1.65; color:#514940; }
+  .rooms-text ul { padding-left:1.5rem; }
+  .rooms :focus-visible { outline:3px solid #95513d; outline-offset:4px; }
+  .rooms-theatre { position:fixed; inset:0; margin:0; width:100%; max-width:none; height:100%; max-height:none; padding:0; border:0; background:#28231f; color:#f5f0e7; overflow:auto; z-index:1000; }
+  .rooms-theatre:not([open]) { display:none; }
+  .rooms-theatre::backdrop { background:#17130f; }
+  .rooms-theatre-inner { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:clamp(1.7rem,5vw,5rem); align-items:center; min-height:100%; width:min(100%,1080px); margin:auto; padding:4.7rem clamp(1.2rem,5vw,4rem) 2rem; box-sizing:border-box; }
+  .rooms-close { position:absolute; top:1rem; right:clamp(1.2rem,5vw,4rem); background:transparent; border:1px solid #c9bbad; color:#f5f0e7; border-radius:2px; min-height:44px; padding:.5rem 1rem; font:500 1rem var(--sans,system-ui,sans-serif); cursor:pointer; z-index:2; }
+  .rooms-close span { margin-left:.3rem; }
+  .rooms-video-frame { display:flex; justify-content:center; min-width:0; }
+  .rooms-video-frame video { display:block; width:min(100%,calc((100vh - 125px) * .5625),400px); aspect-ratio:9/16; height:auto; object-fit:contain; background:#17130f; }
+  @supports (height: 100dvh) { .rooms-video-frame video { width:min(100%,calc((100dvh - 125px) * .5625),400px); } }
+  .rooms-theatre-copy .rooms-kicker { color:#deb19a; }
+  .rooms-theatre-copy h2 { font:400 clamp(1.9rem,4vw,3.2rem)/1.15 var(--serif,Georgia,serif); color:#f5f0e7; margin:0 0 1rem; }
+  .rooms-theatre-copy p { color:#d9cfc4; line-height:1.65; font-size:1rem; }
+  .rooms-theatre-copy a { display:block; width:fit-content; color:#f1c7ac; min-height:44px; padding:.65rem 0; text-underline-offset:4px; }
+  .rooms-theatre :focus-visible { outline:3px solid #f1c7ac; }
+  @media (max-width:700px) {
+    .rooms-break { display:none; }
+    .rooms-feature { grid-template-columns:1fr; gap:1.7rem; }
+    .rooms-door { width:min(100%,270px); }
+    .rooms-info h2 { font-size:clamp(2rem,8vw,2.8rem); }
+    .rooms-theatre-inner { grid-template-columns:1fr; gap:1.5rem; align-content:start; padding-top:4.4rem; }
+    .rooms-video-frame video { width:min(100%,340px,calc((100vh - 112px) * .5625)); }
+    @supports (height: 100dvh) { .rooms-video-frame video { width:min(100%,340px,calc((100dvh - 112px) * .5625)); } }
+    .rooms-theatre-copy { padding-bottom:1rem; }
+  }
+  @media (prefers-reduced-motion:reduce) { .rooms-arch img,.rooms-play { transition:none; } .rooms-door:hover img,.rooms-door:focus-visible img { transform:none; } }
+</style>
