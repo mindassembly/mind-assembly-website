@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+const films = [
+  { key:'ear-film', title:'When someone is venting', mood:'Heard', color:'heard', duration:'0:28', poster:'/media/small-rooms/ear-poster.webp', src:'/media/small-rooms/ear-film.mp4', webm:'/media/small-rooms/ear-film.webm', line:'Sometimes, you just want someone to listen.', related:'Ear · Free listening space', link:'/ear/', question:'What does it feel like when someone listens without offering advice?', text:['Sometimes, you just want someone to listen.','Things we won’t say when you’re venting: “Just stay positive.” “At least it’s not worse.” “You’re overthinking.” “You should just move on.” “Here’s what I would do.”','No fixing. No rush. At Ear, you don’t have to look for a solution to have a conversation. You can simply talk.','Ear — by Mind Assembly. A free space to be heard. 18+ · Voice or text. Listening only, not therapy, counselling, advice, or emergency support.'] },
+  { key:'pause-film', title:'A Moment to Pause', mood:'Quiet', color:'quiet', duration:'0:30', poster:'/media/small-rooms/pause-poster.webp', src:'/media/small-rooms/pause.mp4', webm:'/media/small-rooms/pause.webm', line:'Not every moment needs to be productive.', related:'Mood & Reflection', link:'/mood/', question:'What does a moment without expectations feel like?', text:['Not every moment needs to be productive.','Not every feeling needs an explanation.','If you’d like, stay here for a moment.','Nothing to figure out right now.','Mind Assembly — Psychology is a conversation.'] }
+];
+---
+<Base title="Small Rooms" description="Short films about the inner weather: listening, reflection and everyday experiences." active="">
+  <main id="main" class="small-rooms" aria-labelledby="rooms-title" data-mood="all">
+    <header class="sr-intro site-wrap">
+      <p class="sr-eyebrow">Spaces · Small Rooms</p>
+      <h1 id="rooms-title">Short films about the <em>inner weather.</em></h1>
+      <p>Each room is under a minute. Step in when you like; leave when you need to.</p>
+    </header>
+    <div class="sr-tools site-wrap" hidden data-sr-tools>
+      <div class="sr-moods" role="group" aria-label="Choose a mood">
+        <span class="sr-label">How are you arriving?</span>
+        <button type="button" data-mood-button="all" aria-pressed="true">All</button>
+        <button type="button" data-mood-button="heard" aria-pressed="false"><i class="sr-dot heard"></i>Wanting to be heard</button>
+        <button type="button" data-mood-button="quiet" aria-pressed="false"><i class="sr-dot quiet"></i>Need a pause</button>
+      </div>
+      <div class="sr-switch" role="group" aria-label="Film layout">
+        <button type="button" data-view="corridor" aria-pressed="true">Corridor</button>
+        <button type="button" data-view="index" aria-pressed="false">Index</button>
+      </div>
+    </div>
+    <section class="sr-corridor site-wrap" aria-label="Film corridor" data-panel="corridor">
+      {films.map((film,i) => (
+        <a class:list={['sr-door',film.color]} href={film.src} data-open={i} data-film-mood={film.color} aria-label={`Watch ${film.title}, ${film.duration}`}>
+          <img src={film.poster} alt="" width="540" height="960" loading={i===0?'eager':'lazy'} />
+          <video class="sr-motion" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+          <div class="sr-door-text"><span>{film.mood} · {film.duration}</span><h2>{film.title}</h2><p>{film.line}</p><span class="sr-enter">Watch film <span aria-hidden="true">→</span></span></div>
+        </a>
+      ))}
+      <button class="sr-all" type="button" data-view="index" hidden data-sr-all><strong>All rooms</strong><span>Open the index →</span></button>
+    </section>
+    <section class="sr-index site-wrap" aria-label="Film index" data-panel="index" hidden>
+      {films.map((film,i) => (
+        <a class:list={['sr-index-row',film.color]} href={film.src} data-open={i} data-film-mood={film.color}>
+          <span class="sr-index-num">{String(i+1).padStart(2,'0')}</span><span class="sr-index-title">{film.title}</span>
+          <span class="sr-index-mood"><i class:list={['sr-dot',film.color]}></i>{film.mood}</span><span class="sr-index-concept">{film.related}</span><span class="sr-index-time">{film.duration}</span>
+          <img class="sr-index-preview" src={film.poster} alt="" loading="lazy" width="540" height="960" />
+        </a>
+      ))}
+    </section>
+    <p class="sr-foot site-wrap">If a film stays with you, <a href="/ear/">Ear</a> is a free listening space for adults aged 18 and older.</p>
+    {films.map((film,i)=><template data-film={i} data-key={film.key} data-title={film.title} data-mood={film.mood} data-color={film.color} data-duration={film.duration} data-src={film.src} data-webm={film.webm} data-poster={film.poster} data-related={film.related} data-link={film.link} data-question={film.question}>{film.text.map(p=><p>{p}</p>)}</template>)}
+    <div class="sr-nojs site-wrap"><noscript>{films.map(film=><details><summary>Read {film.title} as text</summary>{film.text.map(p=><p>{p}</p>)}</details>)}</noscript></div>
+    <dialog id="sr-theatre" class="sr-theatre" aria-labelledby="sr-film-title">
+      <div class="sr-stage">
+        <button type="button" class="sr-close sr-pill" data-close>Close ×</button>
+        <button type="button" class="sr-prev sr-pill" data-prev aria-label="Previous room">←</button>
+        <div class="sr-frame"><video id="sr-video" width="720" height="1280" controls playsinline preload="none" aria-label="Film"></video></div>
+        <aside class="sr-details">
+          <p class="sr-meta" data-meta></p><h2 id="sr-film-title"></h2>
+          <p class="sr-related">Related space: <a data-related href="/ear/"></a></p>
+          <details data-transcript><summary>Read as text</summary><div data-text></div></details>
+          <div class="sr-reflect" data-reflection hidden><p data-question></p><label for="sr-reflection">Your reflection (optional)</label><textarea id="sr-reflection" placeholder="Write here if you like."></textarea><small>Nothing you type is saved or sent.</small></div>
+          <div class="sr-actions"><button type="button" class="sr-pill" data-keep aria-pressed="false">Keep this room</button><button type="button" class="sr-pill" data-replay>Replay</button><button type="button" class="sr-pill" data-next>Next room →</button></div>
+          <p class="sr-save-status" role="status" data-save-status></p>
+          <p data-error hidden>Playback could not start. Try the controls or <a data-direct href="#">open this film directly</a>.</p>
+        </aside>
+        <button type="button" class="sr-next sr-pill" data-next aria-label="Next room">→</button>
+      </div>
+    </dialog>
+  </main>
+  <script is:inline src="/scripts/small-rooms.js" defer></script>
+</Base>
+<style>
+  .small-rooms{--room-tint:#f5f0e7;--room-ink:#2a2420;--room-accent:#a34c32;--room-serif:var(--serif,Georgia,serif);background:color-mix(in srgb,var(--room-tint) 18%,#f5f0e7);color:var(--room-ink);transition:background .8s;min-height:65vh;padding-bottom:2.5rem}
+  .small-rooms[data-mood=heard]{--room-tint:#c78c65}.small-rooms[data-mood=quiet]{--room-tint:#a3ad91}
+  .small-rooms [hidden]{display:none!important}.sr-intro{padding-top:clamp(2rem,5vw,4.1rem);padding-bottom:1rem}.sr-eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#6e5e51;margin:0 0 .6rem}
+  .sr-intro h1{font:400 clamp(2.7rem,5.6vw,5rem)/1.06 var(--room-serif);letter-spacing:-.045em;max-width:850px;margin:0 0 1.1rem}.sr-intro h1 em{color:var(--room-accent);font-weight:400}.sr-intro>p:last-child{max-width:48ch;line-height:1.6;color:#5f5147;font-size:1.08rem}
+  .sr-tools{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;justify-content:space-between;padding-block:1rem}.sr-moods,.sr-switch{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.sr-label{font:italic 1.12rem var(--room-serif);margin-right:.35rem}
+  .sr-tools button,.sr-pill{font:500 .9rem/1.25 var(--sans,system-ui,sans-serif);color:inherit;background:transparent;border:1px solid #2a24204f;border-radius:99px;padding:.6rem .95rem;min-height:44px;cursor:pointer}.sr-tools button[aria-pressed=true]{color:#f5f0e7;background:#2a2420;border-color:#2a2420}.sr-dot{display:inline-block;width:9px;height:9px;border-radius:100%;margin-right:.4rem;background:#bd8059}.sr-dot.quiet{background:#84916f}
+  .sr-corridor{display:flex;gap:16px;align-items:flex-start;padding-block:1.8rem 3.5rem;overflow-x:auto;scroll-snap-type:x proximity}
+  .sr-door{--mx:50%;--my:50%;position:relative;display:block;flex:0 0 clamp(210px,24vw,290px);height:clamp(390px,43vw,530px);overflow:hidden;border-radius:150px 150px 14px 14px;background:#201914;color:#fff5e8;text-decoration:none;scroll-snap-align:center;transition:flex-basis .65s cubic-bezier(.2,.7,.2,1),filter .4s,opacity .4s}
+  .sr-door:nth-child(even){margin-top:48px}.sr-door:hover,.sr-door:focus-visible{flex-basis:clamp(280px,32vw,390px)}.sr-door img,.sr-door .sr-motion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sr-motion{opacity:0;transition:opacity .3s}.sr-motion.is-playing{opacity:1}
+  .sr-door::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx) var(--my),#ffe3b23d,transparent 65%),linear-gradient(transparent 33%,#1a140e42 50%,#17110eea 100%)}
+  .sr-door-text{position:absolute;z-index:2;left:20px;right:20px;bottom:24px}.sr-door-text>span:first-child{font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:#f3e4d8}.sr-door h2{font:400 clamp(1.65rem,2.7vw,2.35rem)/1.12 var(--room-serif);color:#fff6e8;margin:.5rem 0}.sr-door-text p{font:italic 1.05rem/1.4 var(--room-serif);opacity:0;max-height:0;overflow:hidden;margin:0;transition:.5s}.sr-door:hover .sr-door-text p,.sr-door:focus-visible .sr-door-text p{opacity:1;max-height:100px;margin:.5rem 0}.sr-enter{display:inline-block;font-size:.9rem;margin-top:.7rem}
+  .sr-all{align-self:center;flex:0 0 150px;min-height:240px;border:1px dashed #2a242060;background:transparent;color:inherit;display:grid;align-content:center;gap:8px;text-align:center;padding:1rem;border-radius:80px 80px 14px 14px;cursor:pointer}.sr-all strong{font:400 1.45rem var(--room-serif)}.sr-all span{font-size:.85rem}.small-rooms[data-mood=heard] [data-film-mood=quiet],.small-rooms[data-mood=quiet] [data-film-mood=heard]{filter:saturate(.4);opacity:.62}
+  .sr-index{padding-block:1.8rem 3rem}.sr-index-row{position:relative;display:grid;grid-template-columns:40px minmax(0,1.65fr) minmax(85px,.75fr) minmax(0,1.1fr) 55px;gap:14px;align-items:center;padding:1.1rem .5rem;border-top:1px solid #2a24202c;color:inherit;text-decoration:none;transition:background .3s,padding .4s}.sr-index-row:hover,.sr-index-row:focus-visible{background:#b78c6120;padding-left:1.25rem}.sr-index-row:last-child{border-bottom:1px solid #2a24202c}.sr-index-title{font:400 clamp(1.35rem,2.8vw,2rem) var(--room-serif)}.sr-index-num,.sr-index-time,.sr-index-concept,.sr-index-mood{font-size:.9rem;color:#62564b}.sr-index-preview{display:none;position:absolute;right:20%;bottom:10%;height:165px;width:auto;border-radius:60px 60px 8px 8px;box-shadow:0 12px 30px #21150e40;z-index:4;pointer-events:none}
+  @media(hover:hover) and (min-width:800px){.sr-index-row:hover .sr-index-preview{display:block}}
+  .sr-foot{font-size:.95rem;color:#66574c;line-height:1.6}.sr-foot a{color:#2d4235}.small-rooms :focus-visible{outline:3px solid #ab5437;outline-offset:4px}
+  .sr-theatre{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:0;background:#33251d;color:#f5f0e7;overflow:auto}.sr-theatre[data-color=quiet]{background:#2c3027}.sr-theatre::backdrop{background:#1a130f}.sr-stage{position:relative;min-height:100%;max-width:1200px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(1.5rem,5vw,4rem);align-items:center;padding:4.5rem clamp(2.5rem,6vw,5rem) 2rem}
+  .sr-frame{min-width:0;display:grid;place-items:center}.sr-frame video{display:block;width:min(100%,calc((100dvh - 115px)*.5625),400px);height:auto;aspect-ratio:9/16;object-fit:contain;background:#17130f;border-radius:4px}.sr-details{min-width:0;max-width:400px}.sr-meta{font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;color:#ead5c6}.sr-details h2{font:400 clamp(2rem,4vw,3.1rem)/1.1 var(--room-serif);color:#f5f0e7;margin:.4rem 0 1rem}.sr-details a{color:#f6d2ae;text-underline-offset:3px}.sr-details details{margin:1rem 0;line-height:1.6}.sr-details summary{cursor:pointer;padding:.65rem 0}.sr-pill{color:inherit;border-color:#f5f0e766}.sr-pill[aria-pressed=true]{background:#f5f0e7;color:#2a2420}.sr-close{position:absolute;right:1.2rem;top:1rem;z-index:2}.sr-prev,.sr-next{position:absolute;top:50%;z-index:2}.sr-prev{left:.8rem}.sr-next{right:.8rem}.sr-actions{display:flex;flex-wrap:wrap;gap:.5rem}.sr-save-status{min-height:1.4em;font-size:.9rem;color:#ebd5c4}.sr-reflect{border-top:1px solid #f5f0e744;padding-top:1rem;margin:1rem 0}.sr-reflect>p{font:italic 1.25rem/1.4 var(--room-serif);margin:0 0 .7rem}.sr-reflect label,.sr-reflect small{display:block;font-size:.9rem}.sr-reflect textarea{display:block;width:100%;min-height:74px;margin:.45rem 0;border:1px solid #fff6;background:#ffffff12;color:inherit;border-radius:12px;padding:.7rem;font:inherit}.sr-reflect textarea::placeholder{color:#e6d9ce}.sr-theatre :focus-visible{outline-color:#f6d2ae}
+  @media(max-width:700px){.sr-intro{padding-top:2rem}.sr-intro h1{font-size:clamp(2.55rem,10vw,3.6rem)}.sr-tools{gap:.8rem}.sr-moods{gap:.45rem}.sr-label{flex-basis:100%}.sr-corridor{flex-direction:column;align-items:center;overflow:visible;gap:18px;scroll-snap-type:none;padding-block:1rem 2.5rem}.sr-door,.sr-door:hover,.sr-door:focus-visible{flex:none;width:100%;max-width:390px;height:min(70vh,500px);border-radius:160px 160px 18px 18px;margin-top:0!important;scroll-snap-align:center}.sr-door-text p{opacity:1;max-height:100px;margin:.5rem 0}.sr-all{flex:none;width:100%;max-width:390px;min-height:110px;border-radius:18px}.sr-index-row{grid-template-columns:28px 1fr 48px;gap:4px 10px}.sr-index-mood{grid-column:2;grid-row:2}.sr-index-time{grid-column:3;grid-row:1}.sr-index-concept{display:none}.sr-stage{grid-template-columns:1fr;align-content:start;gap:1rem;padding:4.3rem 1rem 1.5rem}.sr-frame video{width:min(100%,340px,calc((100dvh - 160px)*.5625))}.sr-details{max-width:100%;border-top:1px solid #f5f0e743;padding:1rem .2rem}.sr-prev,.sr-next{display:none}.sr-details h2{font-size:2rem}}
+  @media(prefers-reduced-motion:reduce){.small-rooms,.small-rooms *{transition:none!important}.sr-door:hover,.sr-door:focus-visible{flex-basis:clamp(210px,24vw,290px)}}
+</style>

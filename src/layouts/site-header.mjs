@@ -1,7 +1,7 @@
 const groups = [
   ['Journal', [['/explore/', 'Psychology Library'], ['/knowledge/', 'Knowledge Hub'], ['/learning/', 'Learning Pathways'], ['/projects/', 'Projects & Research']]],
   ['Collective', [['/about.html', 'About'], ['/people.html', 'Our People'], ['/events/', 'Events'], ['/join.html', 'Get Involved']]],
-  ['Spaces', [['/ear/', 'Ear Listening Space'], ['/mood/', 'Mood & Reflection']]],
+  ['Spaces', [['/ear/', 'Ear Listening Space'], ['/mood/', 'Mood & Reflection'], ['/small-rooms/', 'Small Rooms']]],
 ];
 
 export function renderSiteHeader(pathname) {

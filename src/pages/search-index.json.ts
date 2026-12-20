@@ -47,6 +47,7 @@ export async function GET() {
     { id: 'page/events', type: 'Page', title: 'Events & Discussions', category: 'Programme', color: '#A36A15', excerpt: 'Journal clubs, academic conversations and past events.', url: '/events/' },
     { id: 'page/projects', type: 'Page', title: 'Projects & Research', category: 'Programme', color: '#A36A15', excerpt: 'Ongoing inquiries, essays and community outputs.', url: '/projects/' },
     { id: 'page/ear', type: 'Page', title: 'Ear — Listening Space', category: 'Wellbeing', color: '#1E5C52', excerpt: 'A free, one-to-one listening space for adults 18 and older.', url: '/ear/' },
+    { id: 'page/small-rooms', type: 'Page', title: 'Small Rooms', category: 'Short films', color: '#2d4235', excerpt: 'Short films exploring our inner lives, listening and human experience.', url: '/small-rooms/' },
     { id: 'page/mood', type: 'Page', title: 'Mood & Reflection', category: 'Wellbeing', color: '#8E3557', excerpt: 'A private personal check-in and reflection tool.', url: '/mood/' },
     { id: 'page/join', type: 'Page', title: 'Get Involved', category: 'Collective', color: '#B84327', excerpt: 'Join discussions, contribute writing or propose a project.', url: '/join.html' },
     { id: 'page/contact', type: 'Page', title: 'Contact', category: 'Collective', color: '#B84327', excerpt: 'Start a conversation or reach Mind Assembly online.', url: '/contact.html' },
