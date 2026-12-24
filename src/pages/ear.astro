@@ -42,7 +42,7 @@ import Base from '../layouts/Base.astro';
 
         <section class="ear-helplines-panel" aria-labelledby="ear-helplines">
           <h2 id="ear-helplines">India helplines</h2>
-          <p>Behind every figure is a person. If something is weighing on you, you don’t have to carry it alone.</p>
+          <p>If something is weighing on you, you don’t have to carry it alone.</p>
           <p>Ear offers scheduled listening only. It cannot provide therapy or crisis care. If you’re in immediate danger, call 112 now. Please don’t wait for an email reply.</p>
           <ul class="ear-helpline-list">
             <li><strong>Emergency services</strong> · <a href="tel:112">112</a> for immediate danger or a medical emergency.</li>
@@ -50,20 +50,7 @@ import Base from '../layouts/Base.astro';
             <li><strong>Women Helpline</strong> · <a href="tel:181">181</a> for women seeking support or information. <a href="https://www.spniwcd.wcd.gov.in/help/faqs">Unavailable in West Bengal</a>.</li>
           </ul>
           <p class="ear-helpline-links"><a href="https://www.india.gov.in/directory/helpline">National helpline directory ↗</a> · <a href="https://telemanas.mohfw.gov.in/home">Tele-MANAS website ↗</a></p>
-          <details class="ear-records">
-            <summary>2024 India data on suicide and crimes against women</summary>
-            <p>These figures come from police records compiled by the National Crime Records Bureau (NCRB). Some incidents go unreported. A decrease in recorded cases alone cannot tell us whether fewer incidents occurred.</p>
-            <h3>Deaths by suicide</h3>
-            <p>India recorded <strong>1,70,746</strong> deaths by suicide in 2024, compared with 1,71,418 in 2023. That averages about 467 a day in 2024.</p>
-            <p>The rate was 12.2 per lakh people nationwide and 16.3 per lakh across the 53 cities NCRB studied.</p>
-            <p class="ear-source">Source · <a href="https://www.ncrb.mha.gov.in/uploads/files/5-SnapshotsADSI-2024.pdf#page=4">NCRB, 2024 data · Accidental Deaths &amp; Suicides in India (PDF)</a></p>
-            <h3>Crimes against women</h3>
-            <p>Police registered <strong>4,41,534</strong> cases of crimes against women in 2024, down 1.5% from 4,48,211 in 2023.</p>
-            <p class="ear-source">Source · <a href="https://www.ncrb.mha.gov.in/uploads/files/TABLE3A12.pdf">NCRB, 2024 data · Crime in India, Table 3A.1 (PDF)</a></p>
-            <h3>Rape cases</h3>
-            <p>Of those cases, <strong>29,536</strong> were registered as rape, an average of about 81 a day in 2024.</p>
-            <p class="ear-source">Source · <a href="https://www.sci.gov.in/sci-get-pdf/?diary_no=672172025&amp;from=latest_judgements_order&amp;order_date=2026-07-20&amp;type=j#page=10">NCRB, 2024 data · Table reproduced by the Supreme Court of India (PDF)</a></p>
-          </details>
+          <p class="ear-facts"><a href="/facts-and-sources/">Facts and sources →</a> <span>India’s 2024 data on suicide and crimes against women</span></p>
         </section>
       </aside>
 
@@ -202,12 +189,9 @@ import Base from '../layouts/Base.astro';
   .ear-helpline-links { font-size: 0.88rem !important; margin-bottom: 0 !important; }
 
   #ear-helplines { scroll-margin-top: 7rem; }
-  .ear-records { border-top: 1px solid #bfb6a8; margin-top: 1.15rem; padding-top: .6rem; }
-  .ear-records summary { cursor: pointer; color: #233d30; font: 600 1rem/1.5 var(--sans); padding: .65rem 0; }
-  .ear-records h3 { font: 500 1.23rem/1.3 var(--serif); margin: 1.2rem 0 .35rem; }
-  .ear-records .ear-source { font-size: .86rem; line-height: 1.55; }
-  .ear-records a { color: #2d4235; text-underline-offset: 3px; }
-  .ear-records summary:focus-visible { outline: 2px solid #854430; outline-offset: 2px; }
+  .ear-guide .ear-facts { margin: 1rem 0 0; border-top: 1px solid #bfb6a8; padding-top: 1rem; }
+  .ear-facts a { color: #233d30; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .ear-facts span { display: block; font-size: .89rem; }
   .ear-request {
     position: sticky;
     top: 86px;
