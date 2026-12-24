@@ -39,6 +39,14 @@
     }
     </script>
     <link rel="stylesheet" href="/assets/home-intent.css" />
+    <style>
+      .intent-home .ih-ear img{height:auto}
+      .intent-home .ih-ear{padding-bottom:clamp(1.8rem,3.5vw,3rem)}
+      .intent-home .ih-facts{border-top:1px solid #cfc2b1;display:flex;align-items:center;gap:1.5rem;justify-content:space-between;padding:1.4rem 0;margin-bottom:2rem}
+      .intent-home .ih-facts p{font:italic 400 clamp(1.13rem,1.55vw,1.34rem)/1.45 var(--ih-serif);color:#51463c;margin:0;max-width:none;text-wrap:balance}
+      .intent-home .ih-facts a{flex:none;color:#90432e;text-decoration:underline;text-underline-offset:5px;font-weight:600}
+      @media(max-width:1060px){.intent-home .ih-facts{display:block;padding:1.35rem 0 0;margin-bottom:1.9rem}.intent-home .ih-facts a{margin-top:.35rem}}
+    </style>
   </head>
   <body class="gemini-home">
     <a class="skip" href="#main">Skip to main content</a>
@@ -97,6 +105,10 @@
           <a class="ih-button" href="/ear/">Request a conversation →</a>
         </div>
       </section>
+      <div class="ih-facts wrap">
+      <p>Behind every statistic is a life, a story, and an experience that deserves to be heard.</p>
+      <a class="ih-text-link" href="/facts-and-sources/">Explore the facts and sources →</a>
+      </div>
       <section class="ih-concept wrap" id="knowledge" aria-labelledby="ih-knowledge-title">
         <div><p class="ih-eyebrow">Knowledge Hub</p><h2 id="ih-knowledge-title">One idea, <em>slowly.</em></h2>
           <p>Explore source-linked study notes and practical examples.</p>
