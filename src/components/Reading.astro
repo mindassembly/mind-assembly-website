@@ -85,7 +85,7 @@ const url = route(article);
           </nav>
         </aside>
         <div>
-          <p class="article-status"><strong>Editorial status:</strong> {reviewStatus}. <a href="/editorial/">Editorial standards</a></p>
+          {article.id !== 'abstinence-violation-effect' && <p class="article-status"><strong>Editorial status:</strong> {reviewStatus}. <a href="/editorial/">Editorial standards</a></p>}
           {article.id === 'shifting-baseline-syndrome' && <BaselineLake />}
           <article class="article-prose" data-pagefind-body><Content /></article>
 
