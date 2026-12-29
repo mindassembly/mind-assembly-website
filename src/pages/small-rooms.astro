@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 const films = [
+  {"key":"disenfranchised-grief","title":"Disenfranchised Grief","mood":"Heard","color":"heard","duration":"0:30","poster":"/media/small-rooms/disenfranchised-grief.webp","src":"/media/small-rooms/disenfranchised-grief.mp4","webm":"/media/small-rooms/disenfranchised-grief.mp4","line":"Every night at 10:30, I had someone to tell about my day.","related":"Mood & Reflection","link":"/mood/","question":"What everyday ritual do you miss sharing with someone?","text":["“But you were never even together.”","“Maybe. But every night at 10:30, I had someone to tell about my day.”","“Sometimes, something good happens, and I still reach for my phone to tell her.”","“And when they ask me what I lost… I don’t know what to call it.”","Disenfranchised grief — When others don’t recognise what you’ve lost.","Mind Assembly · mindassembly.in"]},
   { key:'ear-film', title:'When someone is venting', mood:'Heard', color:'heard', duration:'0:28', poster:'/media/small-rooms/ear-poster.webp', src:'/media/small-rooms/ear-film.mp4', webm:'/media/small-rooms/ear-film.webm', line:'Sometimes, you just want someone to listen.', related:'Ear · Free listening space', link:'/ear/', question:'What does it feel like when someone listens without offering advice?', text:['Sometimes, you just want someone to listen.','Things we won’t say when you’re venting: “Just stay positive.” “At least it’s not worse.” “You’re overthinking.” “You should just move on.” “Here’s what I would do.”','No fixing. No rush. At Ear, you don’t have to look for a solution to have a conversation. You can simply talk.','Ear — by Mind Assembly. A free space to be heard. 18+ · Voice or text. Listening only, not therapy, counselling, advice, or emergency support.'] },
   { key:'pause-film', title:'A Moment to Pause', mood:'Quiet', color:'quiet', duration:'0:30', poster:'/media/small-rooms/pause-poster.webp', src:'/media/small-rooms/pause.mp4', webm:'/media/small-rooms/pause.webm', line:'Not every moment needs to be productive.', related:'Mood & Reflection', link:'/mood/', question:'What does a moment without expectations feel like?', text:['Not every moment needs to be productive.','Not every feeling needs an explanation.','If you’d like, stay here for a moment.','Nothing to figure out right now.','Mind Assembly — Psychology is a conversation.'] }
 ];
@@ -26,7 +27,7 @@ const films = [
     </div>
     <section class="sr-corridor site-wrap" aria-label="Film corridor" data-panel="corridor">
       {films.map((film,i) => (
-        <a class:list={['sr-door',film.color]} href={film.src} data-open={i} data-film-mood={film.color} aria-label={`Watch ${film.title}, ${film.duration}`}>
+        <a class:list={['sr-door',film.color]} id={film.key} href={film.src} data-open={i} data-film-mood={film.color} aria-label={`Watch ${film.title}, ${film.duration}`}>
           <img src={film.poster} alt="" width="540" height="960" loading={i===0?'eager':'lazy'} />
           <video class="sr-motion" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
           <div class="sr-door-text"><span>{film.mood} · {film.duration}</span><h2>{film.title}</h2><p>{film.line}</p><span class="sr-enter">Watch film <span aria-hidden="true">→</span></span></div>
