@@ -45,6 +45,8 @@
     dialog.dataset.color=f.color;
     q('[data-meta]').textContent=f.mood+' · '+f.duration;
     q('#sr-film-title').textContent=f.title;
+    const description=dialog.querySelector('[data-film-description]');
+    if(description){description.textContent=f.description || ''; description.hidden=!f.description;}
     q('[data-related]').textContent=f.related; q('[data-related]').href=f.link;
     q('[data-direct]').href=f.src;
     q('[data-text]').replaceChildren(t.content.cloneNode(true)); q('[data-transcript]').open=false;

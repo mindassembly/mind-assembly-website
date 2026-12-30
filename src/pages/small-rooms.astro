@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 const films = [
+  {"key":"invisible-weight","title":"The Invisible Weight","mood":"Heard","color":"heard","duration":"0:44","poster":"/media/small-rooms/invisible-weight.webp","src":"/media/small-rooms/invisible-weight.mp4","webm":"/media/small-rooms/invisible-weight.mp4","line":"You laughed with your friends. Getting through class still took everything you had.","description":"A student takes notes, laughs with friends and says “I’m fine.” His laugh can be genuine even on a hard day. The invisible weight is the effort it takes to do ordinary things when something is weighing on your mind. Sometimes even finding the words to explain it feels like too much.","related":"Ear · Free listening space","link":"/ear/","question":"On a difficult day, what would you like a friend to ask you?","text":["You attended your classes. You took notes, answered questions, and went about your day.","You laughed when everyone else laughed. And for a moment, perhaps you really meant it.","When someone asked how you were doing, you replied, “I’m fine.”","Because explaining how you actually felt seemed exhausting in itself.","And nobody noticed how much effort it took to get through the day.","Not everything we carry is visible."]},
   {"key":"disenfranchised-grief","title":"Disenfranchised Grief","mood":"Heard","color":"heard","duration":"0:30","poster":"/media/small-rooms/disenfranchised-grief.webp","src":"/media/small-rooms/disenfranchised-grief.mp4","webm":"/media/small-rooms/disenfranchised-grief.mp4","line":"Every night at 10:30, I had someone to tell about my day.","related":"Mood & Reflection","link":"/mood/","question":"What everyday ritual do you miss sharing with someone?","text":["“But you were never even together.”","“Maybe. But every night at 10:30, I had someone to tell about my day.”","“Sometimes, something good happens, and I still reach for my phone to tell her.”","“And when they ask me what I lost… I don’t know what to call it.”","Disenfranchised grief — When others don’t recognise what you’ve lost.","Mind Assembly · mindassembly.in"]},
   { key:'ear-film', title:'When someone is venting', mood:'Heard', color:'heard', duration:'0:28', poster:'/media/small-rooms/ear-poster.webp', src:'/media/small-rooms/ear-film.mp4', webm:'/media/small-rooms/ear-film.webm', line:'Sometimes, you just want someone to listen.', related:'Ear · Free listening space', link:'/ear/', question:'What does it feel like when someone listens without offering advice?', text:['Sometimes, you just want someone to listen.','Things we won’t say when you’re venting: “Just stay positive.” “At least it’s not worse.” “You’re overthinking.” “You should just move on.” “Here’s what I would do.”','No fixing. No rush. At Ear, you don’t have to look for a solution to have a conversation. You can simply talk.','Ear — by Mind Assembly. A free space to be heard. 18+ · Voice or text. Listening only, not therapy, counselling, advice, or emergency support.'] },
   { key:'pause-film', title:'A Moment to Pause', mood:'Quiet', color:'quiet', duration:'0:30', poster:'/media/small-rooms/pause-poster.webp', src:'/media/small-rooms/pause.mp4', webm:'/media/small-rooms/pause.webm', line:'Not every moment needs to be productive.', related:'Mood & Reflection', link:'/mood/', question:'What does a moment without expectations feel like?', text:['Not every moment needs to be productive.','Not every feeling needs an explanation.','If you’d like, stay here for a moment.','Nothing to figure out right now.','Mind Assembly — Psychology is a conversation.'] }
@@ -45,7 +46,7 @@ const films = [
       ))}
     </section>
     <p class="sr-foot site-wrap">If a film stays with you, <a href="/ear/">Ear</a> is a free listening space for adults aged 18 and older.</p>
-    {films.map((film,i)=><template data-film={i} data-key={film.key} data-title={film.title} data-mood={film.mood} data-color={film.color} data-duration={film.duration} data-src={film.src} data-webm={film.webm} data-poster={film.poster} data-related={film.related} data-link={film.link} data-question={film.question}>{film.text.map(p=><p>{p}</p>)}</template>)}
+    {films.map((film,i)=><template data-film={i} data-key={film.key} data-title={film.title} data-description={film.description} data-mood={film.mood} data-color={film.color} data-duration={film.duration} data-src={film.src} data-webm={film.webm} data-poster={film.poster} data-related={film.related} data-link={film.link} data-question={film.question}>{film.text.map(p=><p>{p}</p>)}</template>)}
     <div class="sr-nojs site-wrap"><noscript>{films.map(film=><details><summary>Read {film.title} as text</summary>{film.text.map(p=><p>{p}</p>)}</details>)}</noscript></div>
     <dialog id="sr-theatre" class="sr-theatre" aria-labelledby="sr-film-title">
       <div class="sr-stage">
@@ -54,7 +55,7 @@ const films = [
         <div class="sr-frame"><video id="sr-video" width="720" height="1280" controls playsinline preload="none" aria-label="Film"></video></div>
         <aside class="sr-details">
           <p class="sr-meta" data-meta></p><h2 id="sr-film-title"></h2>
-          <p class="sr-related">Related space: <a data-related href="/ear/"></a></p>
+          <p data-film-description hidden style="line-height:1.5;margin:0.8rem 0"></p><p class="sr-related">Related space: <a data-related href="/ear/"></a></p>
           <details data-transcript><summary>Read as text</summary><div data-text></div></details>
           <div class="sr-reflect" data-reflection hidden><p data-question></p><label for="sr-reflection">Your reflection (optional)</label><textarea id="sr-reflection" placeholder="Write here if you like."></textarea><small>Nothing you type is saved or sent.</small></div>
           <div class="sr-actions"><button type="button" class="sr-pill" data-keep aria-pressed="false">Keep this room</button><button type="button" class="sr-pill" data-replay>Replay</button><button type="button" class="sr-pill" data-next>Next room →</button></div>
@@ -65,7 +66,7 @@ const films = [
       </div>
     </dialog>
   </main>
-  <script is:inline src="/scripts/small-rooms.js" defer></script>
+  <script is:inline src="/scripts/small-rooms.js?v=weight1" defer></script>
 </Base>
 <style>
   .small-rooms{--room-tint:#f5f0e7;--room-ink:#2a2420;--room-accent:#a34c32;--room-serif:var(--serif,Georgia,serif);background:color-mix(in srgb,var(--room-tint) 18%,#f5f0e7);color:var(--room-ink);transition:background .8s;min-height:65vh;padding-bottom:2.5rem}
