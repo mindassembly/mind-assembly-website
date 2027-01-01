@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+const griefDefinition = "Disenfranchised grief is the grief you feel when a loss matters to you but others don’t recognise it or give you space to mourn. You might even start wondering whether you have the right to feel sad.";
 const films = [
-  {"key":"the-walk-home","title":"The Walk Home","mood":"Heard","color":"heard","duration":"1:03","poster":"/media/small-rooms/the-walk-home.webp","src":"/media/small-rooms/the-walk-home.mp4","webm":"/media/small-rooms/the-walk-home.mp4","line":"Can you grieve someone you never dated?","description":"For a year, he waited at the gate after class. When those walks ended, she missed him. Then a friend brushed it off, and she felt she had to hide how much it hurt. Kenneth Doka called this kind of loss disenfranchised grief. It can be hard to grieve openly when others don’t recognise what you’ve lost.","related":"Ear · Free listening space","link":"/ear/","question":"What would you have liked someone to say when you were missing someone?","text":["Can you grieve someone you never dated?","For a year, he waited for me outside class. We’d walk home together, taking the long way. Then we stopped talking. I still looked for him at the gate.","When I told a friend I missed him, she said, “But you two were never even together.”","I felt silly for being sad. So I stopped talking about him. I still missed him. I just felt I had to hide it.","That’s what disenfranchised grief can feel like. It’s when people around you don’t recognise your loss, so you feel you can’t grieve openly.","What would’ve helped me? Something as simple as “I know those walks meant a lot to you. Want to tell me about him?”","Your loss still matters, even if others don’t see it."]},
+  {"key":"the-walk-home","title":"The Walk Home","mood":"Heard","color":"heard","duration":"1:03","poster":"/media/small-rooms/the-walk-home.webp","src":"/media/small-rooms/the-walk-home.mp4","webm":"/media/small-rooms/the-walk-home.mp4","line":"Can you grieve someone you never dated?","description":"For a year, he waited at the gate after class. When those walks ended, she missed him. Then a friend brushed it off, and she felt she had to hide how much it hurt.","related":"Ear · Free listening space","link":"/ear/","question":"What would you have liked someone to say when you were missing someone?","text":["Can you grieve someone you never dated?","For a year, he waited for me outside class. We’d walk home together, taking the long way. Then we stopped talking. I still looked for him at the gate.","When I told a friend I missed him, she said, “But you two were never even together.”","I felt silly for being sad. So I stopped talking about him. I still missed him. I just felt I had to hide it.","That’s what disenfranchised grief can feel like. It’s when people around you don’t recognise your loss, so you feel you can’t grieve openly.","What would’ve helped me? Something as simple as “I know those walks meant a lot to you. Want to tell me about him?”","Your loss still matters, even if others don’t see it."]},
   {"key":"replaying-the-pause","title":"Replaying the Pause","mood":"Heard","color":"heard","duration":"0:35","poster":"/media/small-rooms/replaying-the-pause.webp","src":"/media/small-rooms/replaying-the-pause.mp4","webm":"/media/small-rooms/replaying-the-pause.mp4","line":"Everyone went quiet for a second. Hours later, she’s still wondering why.","description":"She remembers laughing with her friends. But once she gets home, all she can think about is the moment they went quiet. Going over a conversation again and again, looking for what you might have done wrong, is called post-event rumination. The silence was real. What caused it is still a guess.","related":"Mood & Reflection","link":"/mood/","question":"What do you remember happening, and what are you guessing other people thought?","text":["It was a good evening. We laughed so much. Then, for a second, everyone went quiet.","And now I’m home, replaying that one bit over and over.","Did I say something wrong? Was I talking too much?","I don’t know why they went quiet. But every time I replay it, I get a little more convinced it was my fault.","Post-event rumination. You replay a conversation, searching for what you might have done wrong. A pause alone doesn’t mean you did anything wrong."]},
   {"key":"invisible-weight","title":"The Invisible Weight","mood":"Heard","color":"heard","duration":"0:44","poster":"/media/small-rooms/invisible-weight.webp","src":"/media/small-rooms/invisible-weight.mp4","webm":"/media/small-rooms/invisible-weight.mp4","line":"You laughed with your friends. Getting through class still took everything you had.","description":"A student takes notes, laughs with friends and says “I’m fine.” His laugh can be genuine even on a hard day. The invisible weight is the effort it takes to do ordinary things when something is weighing on your mind. Sometimes even finding the words to explain it feels like too much.","related":"Ear · Free listening space","link":"/ear/","question":"On a difficult day, what would you like a friend to ask you?","text":["You attended your classes. You took notes, answered questions, and went about your day.","You laughed when everyone else laughed. And for a moment, perhaps you really meant it.","When someone asked how you were doing, you replied, “I’m fine.”","Because explaining how you actually felt seemed exhausting in itself.","And nobody noticed how much effort it took to get through the day.","Not everything we carry is visible."]},
   {"key":"disenfranchised-grief","title":"Disenfranchised Grief","mood":"Heard","color":"heard","duration":"0:30","poster":"/media/small-rooms/disenfranchised-grief.webp","src":"/media/small-rooms/disenfranchised-grief.mp4","webm":"/media/small-rooms/disenfranchised-grief.mp4","line":"Every night at 10:30, I had someone to tell about my day.","related":"Mood & Reflection","link":"/mood/","question":"What everyday ritual do you miss sharing with someone?","text":["“But you were never even together.”","“Maybe. But every night at 10:30, I had someone to tell about my day.”","“Sometimes, something good happens, and I still reach for my phone to tell her.”","“And when they ask me what I lost… I don’t know what to call it.”","Disenfranchised grief — When others don’t recognise what you’ve lost.","Mind Assembly · mindassembly.in"]},
@@ -47,6 +48,16 @@ const films = [
         </a>
       ))}
     </section>
+    <section class="site-wrap" id="what-is-disenfranchised-grief" aria-labelledby="grief-heading">
+      <div class="grief-note">
+        <h2 id="grief-heading">What is disenfranchised grief?</h2>
+        <p>{griefDefinition}</p>
+        <p>In <em>The Walk Home</em>, she misses the person who waited for her after class. When a friend says, “But you two were never even together,” she starts keeping that sadness to herself.</p>
+        <p>It can also happen when a close friendship ends or a pet dies and someone tells you to “just get another one.”</p>
+        <p><strong>What can help?</strong> Acknowledge what the person misses. “I know those walks meant a lot to you. Want to tell me about him?”</p>
+        <small>Kenneth J. Doka introduced the term in <cite>Disenfranchised Grief: Recognizing Hidden Sorrow</cite> (1989).</small>
+      </div>
+    </section>
     <p class="sr-foot site-wrap">If a film stays with you, <a href="/ear/">Ear</a> is a free listening space for adults aged 18 and older.</p>
     {films.map((film,i)=><template data-film={i} data-key={film.key} data-title={film.title} data-description={film.description} data-mood={film.mood} data-color={film.color} data-duration={film.duration} data-src={film.src} data-webm={film.webm} data-poster={film.poster} data-related={film.related} data-link={film.link} data-question={film.question}>{film.text.map(p=><p>{p}</p>)}</template>)}
     <div class="sr-nojs site-wrap"><noscript>{films.map(film=><details><summary>Read {film.title} as text</summary>{film.text.map(p=><p>{p}</p>)}</details>)}</noscript></div>
@@ -57,7 +68,13 @@ const films = [
         <div class="sr-frame"><video id="sr-video" width="720" height="1280" controls playsinline preload="none" aria-label="Film"></video></div>
         <aside class="sr-details">
           <p class="sr-meta" data-meta></p><h2 id="sr-film-title"></h2>
-          <p data-film-description hidden style="line-height:1.5;margin:0.8rem 0"></p><p class="sr-related">Related space: <a data-related href="/ear/"></a></p>
+          <p data-film-description hidden style="line-height:1.5;margin:0.8rem 0"></p>
+          <section data-grief-note hidden style="line-height:1.5;margin:1rem 0">
+            <h3 style="font-size:1.15rem;margin:0 0 .4rem;color:inherit">What is disenfranchised grief?</h3>
+            <p>{griefDefinition}</p>
+            <small>Term introduced by Kenneth J. Doka (1989).</small>
+          </section>
+          <p class="sr-related">Related space: <a data-related href="/ear/"></a></p>
           <details data-transcript><summary>Read as text</summary><div data-text></div></details>
           <div class="sr-reflect" data-reflection hidden><p data-question></p><label for="sr-reflection">Your reflection (optional)</label><textarea id="sr-reflection" placeholder="Write here if you like."></textarea><small>Nothing you type is saved or sent.</small></div>
           <div class="sr-actions"><button type="button" class="sr-pill" data-keep aria-pressed="false">Keep this room</button><button type="button" class="sr-pill" data-replay>Replay</button><button type="button" class="sr-pill" data-next>Next room →</button></div>
@@ -68,9 +85,15 @@ const films = [
       </div>
     </dialog>
   </main>
-  <script is:inline src="/scripts/small-rooms.js?v=weight1" defer></script>
+  <script is:inline src="/scripts/small-rooms.js?v=grief2" defer></script>
 </Base>
 <style>
+  #what-is-disenfranchised-grief{scroll-margin-top:7rem}
+  .grief-note{max-width:64ch;margin:1rem auto 3rem;padding-top:1.5rem;border-top:1px solid #b9aa98;color:#372c26;line-height:1.65}
+  .grief-note h2{font-size:clamp(1.6rem,4vw,2.35rem);line-height:1.16}
+  .grief-note p{margin:1rem 0}
+  .grief-note small{display:block;color:#66574c}
+
   .small-rooms{--room-tint:#f5f0e7;--room-ink:#2a2420;--room-accent:#a34c32;--room-serif:var(--serif,Georgia,serif);background:color-mix(in srgb,var(--room-tint) 18%,#f5f0e7);color:var(--room-ink);transition:background .8s;min-height:65vh;padding-bottom:2.5rem}
   .small-rooms[data-mood=heard]{--room-tint:#c78c65}.small-rooms[data-mood=quiet]{--room-tint:#a3ad91}
   .small-rooms [hidden]{display:none!important}.sr-intro{padding-top:clamp(2rem,5vw,4.1rem);padding-bottom:1rem}.sr-eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#6e5e51;margin:0 0 .6rem}
