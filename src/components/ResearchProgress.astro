@@ -1,0 +1,55 @@
+<div id="research-in-progress" role="region" aria-label="Research in progress">
+<div class="row">
+<span class="kicker">Research in progress</span><span class="status">Literature review</span></div>
+<div class="feature"><div class="grid"><div class="lead"><h2>Help-seeking attitudes and stigma among college students</h2><p>How does the fear of being judged relate to whether students feel comfortable asking for mental health support?</p><a href="/projects/">All projects and research →</a></div>
+<div class="timeline"><div class="item"><small>19 December 2026 · Team meeting</small><p>We chose the topic and agreed to use a quantitative study to explore the relationship between stigma and attitudes towards seeking help.</p></div>
+<div class="item"><small>In progress · Reviewing studies</small><p>We’re using a shared table to compare who took part in each study, how researchers measured stigma and what they found.</p></div>
+<div class="item"><small>Next discussion</small><p>Which questions remain unanswered? We’ll use the review to narrow our research question and choose suitable measures.</p></div></div></div>
+<details><summary>View the study plan</summary><ol><li>Topic agreed</li><li aria-current="step">Literature review</li><li>Study design</li><li>Ethics review</li><li>Data collection</li><li>Analysis</li><li>Share findings</li></ol></details></div>
+</div>
+<style>
+#research-in-progress{margin:2rem 0;scroll-margin-top:100px;line-height:1.52;color:#211e19}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lead h2{margin:0;line-height:1.12;text-wrap:balance;font-weight:400}
+.grid>div{min-width:0}
+.kicker,small{font:bold 12px/1.45 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#914734}
+.status{background:#e2eadf;color:#304d3a;border-radius:20px;font-size:14px;padding:6px 14px}
+.status:before{content:'●';margin-right:8px;font-size:10px}
+.feature{margin:16px 0 36px;background:#fcfaf5;border:1px solid #d4cbbd;border-radius:10px;padding:clamp(18px,3vw,38px)}
+.grid{display:grid;grid-template-columns:1.06fr 1fr;gap:6%}
+.lead h2{font-size:clamp(30px,3.1vw,43px);letter-spacing:-.027em}
+.lead p{color:#534a40;margin:20px 0}
+.lead a{color:#7b402e;font-weight:600;font-size:15px}
+.timeline{border-left:1px solid #ddd5c9;padding-left:9%}
+.item{position:relative;padding:0 0 21px 26px}
+.item:last-child{padding-bottom:0}
+.item:before{content:'';position:absolute;left:0;top:6px;width:10px;height:10px;border-radius:50%;background:#fcfaf5;border:1px solid #958d80}
+.item:not(:last-child):after{content:'';position:absolute;left:5px;top:20px;height:calc(100% - 16px);border-left:1px solid #c0c4b7}
+.item:first-child:before{background:#a65a44;border-color:#a65a44}
+.item:nth-child(2):before{background:#34543e;box-shadow:0 0 0 4px #dfebde;border-color:#34543e}
+.item:nth-child(2) small{color:#36583f}
+.item:last-child small{color:#675e53}
+.item p{margin:4px 0 0;font-size:15.5px;color:#50493f}
+.item small{letter-spacing:.06em}
+details{margin-top:28px;border-top:1px solid #ddd5c9;padding-top:19px}
+summary{cursor:pointer;list-style:none;color:#304c39;font-weight:600;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';float:right;font-size:21px;line-height:1}
+details[open] summary:after{content:'−'}
+ol{display:grid;grid-template-columns:repeat(7,1fr);list-style:none;padding:0;gap:6px;margin:20px 0 0}
+li{border-top:3px solid #ded7cc;padding:9px 4px;font-size:14px}
+li:first-child{border-color:#a65a44}
+li:nth-child(2){border-color:#36583f;color:#36583f;font-weight:bold}
+
+@media(max-width:760px){
+.grid{display:block}
+.timeline{margin-top:25px;padding:20px 0 0;border-left:none;border-top:1px solid #ddd5c9}
+.lead p{font-size:16px;margin:16px 0}
+.kicker,.item small{font-size:11px}
+.status{font-size:12px;padding:5px 9px}
+.feature{margin-top:12px}
+ol{grid-template-columns:1fr 1fr}
+.item p{font-size:15px}
+summary{font-size:14px}
+}
+</style>

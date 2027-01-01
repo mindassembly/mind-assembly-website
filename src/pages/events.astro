@@ -1,11 +1,13 @@
 ---
+import ResearchProgress from '../components/ResearchProgress.astro';
 import Section from '../layouts/Section.astro';
 import { discussions } from '../data/programme';
 
 const groups = ['Confirmed', 'Proposed', 'Past'] as const;
 ---
-<Section title="Events and discussions" description="Journal clubs, academic conversations and past events from Mind Assembly.">
-  {!discussions.some(event => event.status === 'Confirmed') && <p>There are currently no confirmed events.</p>}
+<Section title="Events and discussions" description="Research updates, reading circles and events from Mind Assembly.">
+  <ResearchProgress />
+  {!discussions.some(event => event.status === 'Confirmed') && <section><h2>Upcoming events</h2><p>There are currently no confirmed events.</p></section>}
   {groups.map(status => {
     const entries = discussions.filter(event => event.status === status);
     return entries.length > 0 && <section>
