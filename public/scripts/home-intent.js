@@ -27,10 +27,14 @@
   const dlg=q('#ih-theatre'),video=q('#ih-video');
   if(dlg&&video&&typeof dlg.showModal==='function'){
     let trigger,previousOverflow='';
-    root.querySelectorAll('.ih-door').forEach(a=>a.addEventListener('click',e=>{
+    root.querySelectorAll('.ih-door, .ear-intro').forEach(a=>a.addEventListener('click',e=>{
       if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
       e.preventDefault();trigger=a;previousOverflow=document.body.style.overflow;
       const f=a.dataset;
+      const link=dlg.querySelector('[data-film-line] + a');
+      const ear=a.classList.contains('ear-intro');
+      link.href=ear?'/ear/':'/small-rooms/';
+      link.textContent=ear?'Request a conversation →':'Explore Small Rooms →';
       dlg.querySelector('[data-film-meta]').textContent=f.filmMeta;
       q('#ih-film-title').textContent=f.filmTitle;
       dlg.querySelector('[data-film-line]').textContent=f.filmLine;

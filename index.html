@@ -47,7 +47,14 @@
       .intent-home .ih-facts a{flex:none;color:#90432e;text-decoration:underline;text-underline-offset:5px;font-weight:600}
       @media(max-width:1060px){.intent-home .ih-facts{display:block;padding:1.35rem 0 0;margin-bottom:1.9rem}.intent-home .ih-facts a{margin-top:.35rem}}
     </style>
-  </head>
+  <style>
+.intent-home .ih-ear .ear-intro{position:relative;display:block;width:min(100%,400px);justify-self:center;border-radius:200px 200px 16px 16px}
+.intent-home .ear-intro span{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;white-space:nowrap;background:#faf6ec;color:#22392b;padding:12px 16px;border-radius:40px;font:600 clamp(13px,2vw,15px)/1.35 system-ui;box-shadow:0 2px 14px #23160036}
+.intent-home .ear-intro b{color:#914734}
+.intent-home .ear-intro:hover span,.intent-home .ear-intro:focus-visible span{background:#2d4235;color:white}
+.intent-home .ear-intro:is(:hover,:focus-visible) b{color:inherit}
+.intent-home .ih-ear .ear-intro img{margin:auto}
+</style></head>
   <body class="gemini-home">
     <a class="skip" href="#main">Skip to main content</a>
     <header class="ed-header">
@@ -98,7 +105,10 @@
         </div>
       </section>
       <section class="ih-ear wrap" id="ear">
-        <img src="/assets/ear-listening-room.webp" alt="Two chairs angled toward each other in a quiet room" width="1440" height="960" loading="lazy">
+        <a class="ear-intro" href="/media/ear/the-idea-behind-ear.mp4" data-film-title="The idea behind Ear" data-film-meta="Ear · Part 01 · 0:30" data-film-line="A free listening space for adults aged 18 and over. Listening only, without therapy, advice or emergency support." data-film-webm="/media/ear/the-idea-behind-ear.mp4" aria-label="Watch the Ear introduction, 30 seconds">
+          <img src="/assets/ear-listening-room.webp" alt="Two chairs angled toward each other in a quiet room" width="1440" height="960" loading="lazy">
+          <span><b aria-hidden="true">▶</b> Watch the Ear intro · 0:30</span>
+        </a>
         <div><p class="ih-eyebrow">Ear · Free listening space · 18+</p><h2>A quiet place to be heard—<em>without being fixed.</em></h2>
           <p>One-to-one listening sessions over voice or live text, at your own pace. Listening only: Ear does not provide therapy, counselling, advice, or emergency support.</p>
           <p class="ih-help">Urgent help in India: <a href="tel:112">112</a> (Emergency) · <a href="tel:14416">14416</a> (Tele-MANAS 24/7) · <a href="tel:181">181</a> (Women Helpline)</p>
@@ -180,6 +190,6 @@
       </div>
     </footer>
 
-    <script src="/scripts/home-intent.js" defer></script>
+    <script src="/scripts/home-intent.js?v=ear01" defer></script>
   </body>
 </html>
