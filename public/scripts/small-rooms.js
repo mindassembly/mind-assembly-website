@@ -46,7 +46,7 @@
     q('[data-meta]').textContent=f.mood+' · '+f.duration;
     q('#sr-film-title').textContent=f.title;
     const griefNote=dialog.querySelector('[data-grief-note]');
-    if(griefNote) griefNote.hidden=!['the-walk-home','disenfranchised-grief'].includes(f.key);
+    if(griefNote) griefNote.hidden=f.key !== 'disenfranchised-grief';
     const description=dialog.querySelector('[data-film-description]');
     if(description){description.textContent=f.description || ''; description.hidden=!f.description;}
     q('[data-related]').textContent=f.related; q('[data-related]').href=f.link;
