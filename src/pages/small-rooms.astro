@@ -48,16 +48,6 @@ const films = [
         </a>
       ))}
     </section>
-    <section class="site-wrap" id="what-is-disenfranchised-grief" aria-labelledby="grief-heading">
-      <div class="grief-note">
-        <h2 id="grief-heading">What is disenfranchised grief?</h2>
-        <p>{griefDefinition}</p>
-        <p>In <em>The Walk Home</em>, she misses the person who waited for her after class. When a friend says, “But you two were never even together,” she starts keeping that sadness to herself.</p>
-        <p>It can also happen when a close friendship ends or a pet dies and someone tells you to “just get another one.”</p>
-        <p><strong>What can help?</strong> Acknowledge what the person misses. “I know those walks meant a lot to you. Want to tell me about him?”</p>
-        <small>Kenneth J. Doka introduced the term in <cite>Disenfranchised Grief: Recognizing Hidden Sorrow</cite> (1989).</small>
-      </div>
-    </section>
     <p class="sr-foot site-wrap">If a film stays with you, <a href="/ear/">Ear</a> is a free listening space for adults aged 18 and older.</p>
     {films.map((film,i)=><template data-film={i} data-key={film.key} data-title={film.title} data-description={film.description} data-mood={film.mood} data-color={film.color} data-duration={film.duration} data-src={film.src} data-webm={film.webm} data-poster={film.poster} data-related={film.related} data-link={film.link} data-question={film.question}>{film.text.map(p=><p>{p}</p>)}</template>)}
     <div class="sr-nojs site-wrap"><noscript>{films.map(film=><details><summary>Read {film.title} as text</summary>{film.text.map(p=><p>{p}</p>)}</details>)}</noscript></div>
@@ -88,11 +78,6 @@ const films = [
   <script is:inline src="/scripts/small-rooms.js?v=grief2" defer></script>
 </Base>
 <style>
-  #what-is-disenfranchised-grief{scroll-margin-top:7rem}
-  .grief-note{max-width:64ch;margin:1rem auto 3rem;padding-top:1.5rem;border-top:1px solid #b9aa98;color:#372c26;line-height:1.65}
-  .grief-note h2{font-size:clamp(1.6rem,4vw,2.35rem);line-height:1.16}
-  .grief-note p{margin:1rem 0}
-  .grief-note small{display:block;color:#66574c}
 
   .small-rooms{--room-tint:#f5f0e7;--room-ink:#2a2420;--room-accent:#a34c32;--room-serif:var(--serif,Georgia,serif);background:color-mix(in srgb,var(--room-tint) 18%,#f5f0e7);color:var(--room-ink);transition:background .8s;min-height:65vh;padding-bottom:2.5rem}
   .small-rooms[data-mood=heard]{--room-tint:#c78c65}.small-rooms[data-mood=quiet]{--room-tint:#a3ad91}
